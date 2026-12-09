@@ -6,7 +6,8 @@
 	import ImageDetails from '$lib/components/ImageDetails.svelte';
 	import PopupImage from '$lib/components/PopupImage.svelte';
 
-	let { type, video, image, date, category, title, place, location, videoUrl, price, coverage, hoveredImages, popupImages }: MediaCardProps = $props();
+
+	let { type, video, image, date, category, title, place, location, videoUrl, price, coverage, hoveredImages, popupImages, priority }: MediaCardProps = $props();
 
 	let isHovered = $state(false);
 	let openPopupVideo = $state(false);
@@ -33,9 +34,6 @@
 			{place}
 			{location}
 			{date}
-			{category}
-			{price}
-			{coverage}
 			onclose={() => openPopupVideo = false}
 		/>
 	</PopupVideo>
@@ -50,9 +48,6 @@
 			{place}
 			{location}
 			{date}
-			{category}
-			{price}
-			{coverage}
 			{popupImages}
 			onclose={() => openPopupImage = false}
 		/>
@@ -61,9 +56,9 @@
 
 <div
 	class="case"
+	role="group"
 	onmouseenter={() => isHovered = true}
 	onmouseleave={() => isHovered = false}
-	onclick={() => handleCardClick(type)}
 >
 	<MediaCard
 		{type}
@@ -75,7 +70,9 @@
 		{place}
 		{location}
 		{hoveredImages}
+		{priority}
 		play={isHovered}
+		onclick={() => handleCardClick(type)}
 	/>
 </div>
 

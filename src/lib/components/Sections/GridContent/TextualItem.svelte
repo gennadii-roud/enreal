@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { title, name, text }: GridContentItem = $props();
+	let { title, name, text }: Pick<GridContentItem, 'title' | 'name' | 'text'> = $props();
 </script>
 
 <div class="textual-item">

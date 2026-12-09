@@ -5,29 +5,34 @@
 
 	interface Props {
 		title?: string;
-		twoTextualItems?: boolean;
+		titleTag?: 'h1' | 'h2';
+    twoTextualItems?: boolean;
 		items?: GridContentItem[];
 	}
 
-	let { title, items, twoTextualItems = false }: Props = $props();
+	let { title, titleTag = 'h2', items, twoTextualItems = false }: Props = $props();
 
-	let indexMediaCard = 0;
-	let indexTextualCard = 0;
+	// Each visual/textual item gets its own grid-area number (card1, card2... / textual1, textual2...)
+	const areas = $derived.by(() => {
+		let media = 0;
+		let textual = 0;
+		return (items ?? []).map((item) => (item.type === 'textual' ? `textual${++textual}` : `card${++media}`));
+	});
 </script>
 
 <section class="grid-content" class:two-textual-items={twoTextualItems}>
 	<div class="center">
 		{#if title}
-			<Title className="hide-mobile">{title}</Title>
+			<Title tag={titleTag} className="hide-mobile">{title}</Title>
 		{/if}
 		{#if items?.length}
 			<div class="grid-content__items">
-				{#each items as item}
+				{#each items as item, i}
 					{#if item.type === "image" || item.type === "video"}
 						<div
 							class="grid-content__visual-item"
 							class:wide={item.wide}
-							style="grid-area: card{++indexMediaCard}"
+							style="grid-area: {areas[i]}"
 						>
 							<VisualItem {...item} />
 						</div>
@@ -35,10 +40,9 @@
 					{#if item.type === "textual"}
 						<div
 							class="grid-content__textual-item"
-							style="grid-area: textual{++indexTextualCard}"
+							style="grid-area: {areas[i]}"
 						>
 							<TextualItem
-								type={item.type}
 								title={item.title}
 								name={item.name}
 								text={item.text}

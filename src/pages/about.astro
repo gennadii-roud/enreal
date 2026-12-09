@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GridContent from '$lib/components/Sections/GridContent/GridContent.svelte';
+import Team from '$lib/components/Sections/Team/Team.svelte';
+import { withImageSizes } from '$lib/server/imageSizes';
+
+const teamItems = await withImageSizes([
+	{
+		image: { src: '/images/team-image-01.webp', alt: 'Anton Filonenko, EnReal co-founder and event photographer' },
+		name: 'Anton',
+		position: '(the photography creative)',
+		text: '"I began my career working within the Ministry of Digitalization and Creative Industries, where I gained experience working in structured and high-pressure environments. Later, I moved across Europe and started working on conferences, fashion shows, corporate events, and international productions. My approach is shaped by calm observation, attention to detail, and the ability to adapt naturally to different event settings."'
+	},
+	{
+		image: { src: '/images/team-image-02.webp', alt: 'Dina Deykun, EnReal co-founder and event photographer' },
+		name: 'Dina',
+		position: '(the photography creative)',
+		text: '"My background is rooted in fashion, commercial, and wedding photography. Over the years, I’ve worked as the lead photographer for fashion brands while also documenting weddings and private celebrations across Europe. Working in weddings taught me how to notice emotion, movement, and the small in-between moments that make people feel connected to an event. I bring that same natural and human approach into brand and corporate work today."'
+	},
+	{
+		image: { src: '/images/team-image-03.webp', alt: 'Ihor, EnReal videographer' },
+		name: 'Ihor',
+		position: '(the videography creative)',
+		text: '"I’ve been working with video for more than 10 years. Over the years, I’ve worked behind the scenes of live shows, events, and productions in many different environments. That experience taught me how to adapt quickly, work calmly under pressure, and focus on the details that make a film feel natural and alive."'
+	}
+]);
+
+const eventPhoto = 'Event photographed by the EnReal team';
+
+const gridContentItems: GridContentItem[] = await withImageSizes([
+	{ type: 'image', image: { src: '/images/grid-content-image-01.webp', alt: eventPhoto } },
+	{ type: 'image', image: { src: '/images/grid-content-image-02.webp', alt: eventPhoto } },
+	{ type: 'image', image: { src: '/images/grid-content-image-03.webp', alt: eventPhoto } },
+	{ type: 'image', wide: true, image: { src: '/images/grid-content-image-04.webp', alt: eventPhoto } },
+	{
+		type: 'textual',
+		title: 'EnReal was created to simplify that process',
+		text: '<p>EnReal started after years of working at events across Europe and feeling like the process had become unnecessarily complicated. Too many people involved, too much pressure, too little communication — and somehow the most important part, the atmosphere of the event itself, often got lost along the way.</p><p>We wanted to build something simpler. A small and reliable team that creates honest visual coverage without making the production feel heavy.</p>'
+	},
+	{ type: 'image', image: { src: '/images/grid-content-image-05.webp', alt: eventPhoto } },
+	{ type: 'image', image: { src: '/images/grid-content-image-06.webp', alt: eventPhoto } },
+	{
+		type: 'textual',
+		title: 'Who we are',
+		text: '<p>EnReal was founded by Dina Deykun and Anton Filonenko together with a videography partner. After years of working across international events, conferences, and productions throughout Europe, we kept noticing the same problems. Too many layers. Unclear communication. So we created EnReal - a small team of two photographers and a videographer.</p><p>We are based in Prague and have covered events in Berlin, Barcelona, Vienna, Geneva, Stockholm, Gdańsk, Athens and Istanbul for clients such as DHL, Dell, Meta, UNICEF and GE Vernova.</p>'
+	},
+	{ type: 'image', wide: true, image: { src: '/images/grid-content-image-07.webp', alt: eventPhoto } },
+	{ type: 'image', wide: true, image: { src: '/images/grid-content-image-08.webp', alt: eventPhoto } },
+	{ type: 'image', image: { src: '/images/grid-content-image-09.webp', alt: eventPhoto } },
+	{ type: 'image', wide: true, image: { src: '/images/grid-content-image-10.webp', alt: eventPhoto } }
+]);
+---
+
+<Layout
+	title="About EnReal | Event Photography & Videography Studio in Europe"
+	description="Meet EnReal: a Prague-based team of two photographers and a videographer covering conferences, brand, diplomatic and fashion events across Europe."
+	ogImage="about"
+	pageType="AboutPage"
+	breadcrumb="About"
+	logoDark
+>
+	<GridContent twoTextualItems title="About EnReal" titleTag="h1" items={gridContentItems} />
+	<Team title="Our team" items={teamItems} />
+</Layout>

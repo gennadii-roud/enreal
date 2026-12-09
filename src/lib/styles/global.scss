@@ -6,6 +6,16 @@
   --placeholder: rgba(0, 0, 0, .2);
   --success: #A3DA64;
   --white: #fff;
+
+  // Type scale: every font-size on the site uses one of these steps
+  --fs-xs: 1.4rem;  // 14px: captions, labels, small print
+  --fs-s: 1.6rem;   // 16px: body text, buttons, form fields
+  --fs-m: 2rem;     // 20px: lead text, footer and dropdown links
+  --fs-l: 2.4rem;   // 24px: card titles, quotes, small headings
+  --fs-xl: 3.2rem;  // 32px: mobile titles, menu links
+  --fs-2xl: 4.2rem; // 42px: popup and card titles
+  --fs-3xl: 5.2rem; // 52px: large headings
+  --fs-4xl: 6.2rem; // 62px: page and section titles, prices
 }
 
 html {
@@ -42,55 +52,83 @@ body {
   position: fixed;
 }
 
+// Sections are direct children of <main>, or wrapped in an <astro-island> when the section is hydrated,
+// and Astro may insert a hydration <script> between two sections. Position-based spacing therefore
+// looks at the children of <main>, ignores scripts, and styles the section inside an island.
+$gaps: ('', 'script + ');
+$prev-with-bg: ('.section--with-bg', 'astro-island:has(> .section--with-bg)');
+$next-with-bg: ('.section--with-bg', 'astro-island > .section--with-bg');
+
+@mixin page-section($child-selector) {
+  .main > #{$child-selector}.section,
+  .main > astro-island#{$child-selector} > .section {
+    @content;
+  }
+}
+
+$after-with-bg: ();
+$before-with-bg: ();
+@each $gap in $gaps {
+  @each $prev in $prev-with-bg {
+    $after-with-bg: append($after-with-bg, '.main > #{$prev} + #{$gap}.section', comma);
+    $after-with-bg: append($after-with-bg, '.main > #{$prev} + #{$gap}astro-island > .section', comma);
+  }
+  @each $next in $next-with-bg {
+    $before-with-bg: append($before-with-bg, '.main > .section:has(+ #{$gap}#{$next})', comma);
+    $before-with-bg: append($before-with-bg, '.main > astro-island:has(+ #{$gap}#{$next}) > .section', comma);
+  }
+}
+
 .section {
   padding: 2rem 0;
 
   @include media(laptop-up) {
     padding: 4rem 0;
   }
+}
 
-  &:first-child {
-    &.packages {
-      padding-top: 11rem;
+.main > .section.packages:nth-child(1 of :not(script)),
+.main > astro-island:nth-child(1 of :not(script)) > .section.packages {
+  padding-top: 11rem;
 
-      @include media(laptop-up) {
-        padding-top: 15rem;
-      }
-    }
+  @include media(laptop-up) {
+    padding-top: 15rem;
   }
+}
 
-  &:nth-child(2) {
-    padding-top: 4rem;
+@include page-section(':nth-child(2 of :not(script))') {
+  padding-top: 4rem;
 
-    @include media(laptop-up) {
-      padding-top: 8rem;
-    }
+  @include media(laptop-up) {
+    padding-top: 8rem;
   }
+}
 
-  &:last-child {
-    padding-bottom: 4rem;
+@include page-section(':nth-last-child(1 of :not(script))') {
+  padding-bottom: 4rem;
 
-    @include media(laptop-up) {
-      padding-bottom: 8rem;
-    }
+  @include media(laptop-up) {
+    padding-bottom: 8rem;
   }
+}
 
-  .section--with-bg + & {
-    padding-top: 4rem;
+#{$after-with-bg} {
+  padding-top: 4rem;
 
-    @include media(laptop-up) {
-      padding-top: 8rem;
-    }
+  @include media(laptop-up) {
+    padding-top: 8rem;
   }
+}
 
-  &:has(+ .section--with-bg) {
-    padding-bottom: 4rem;
+#{$before-with-bg} {
+  padding-bottom: 4rem;
 
-    @include media(laptop-up) {
-      padding-bottom: 8rem;
-    }
+  @include media(laptop-up) {
+    padding-bottom: 8rem;
   }
+}
 
+.section {
   &--with-bg {
     padding: 4rem 0;
 
@@ -98,4 +136,100 @@ body {
       padding: 8rem 0;
     }
   }
+}
+
+// WYSIWYG STYLES
+
+.wysiwyg-content {
+  @include media(laptop-up) {
+    font-size: var(--fs-m);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    margin: 2rem 0;
+
+    @include media(laptop-up) {
+      margin: 3rem 0;
+    }
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h1,
+  h2 {
+    font-size: var(--fs-2xl);
+    line-height: 1.5;
+
+    @include media(laptop-up) {
+      font-size: var(--fs-3xl);
+      line-height: 1.5;
+    }
+  }
+
+  h3 {
+    font-size: var(--fs-l);
+    line-height: 1.5;
+
+    @include media(laptop-up) {
+      font-size: var(--fs-xl);
+    }
+  }
+
+  h4 {
+    font-size: var(--fs-m);
+    line-height: 1.5;
+
+    @include media(laptop-up) {
+      font-size: var(--fs-l);
+    }
+  }
+
+  p,
+  ul {
+    &:not(:first-child) {
+      margin-top: 1.5rem;
+    }
+
+    &:not(:last-child) {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  a {
+
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: 1.25em;
+
+    li {
+      &:not(:last-child) {
+        margin-bottom: 0.2rem;
+      }
+    }
+  }
+
+  img {
+    border-radius: 0.8rem;
+    display: block;
+    margin: 2.5rem 0;
+    overflow: hidden;
+
+    @include media(laptop-up) {
+      border-radius: 1.5rem;
+      margin: 4rem 0;
+    }
+  }
+}
+
+// Cross-document fade between pages (replaces the SvelteKit layout transition, no JS needed)
+@view-transition {
+  navigation: auto;
 }

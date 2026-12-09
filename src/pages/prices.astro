@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Faq from '$lib/components/Sections/Faq/Faq.svelte';
+import Packages from '$lib/components/Sections/Packages/Packages.svelte';
+import { packagesData } from '$lib/data/packagesData';
+import { faq } from '$lib/data/faq';
+import { faqSchema, packagesSchema } from '$lib/seo/schema';
+
+const faqItems = [
+	{
+		question: 'What is included in your pricing?',
+		answer:
+			'Each package includes event coverage, professional editing, and delivery of final materials depending on the selected photo, video, or combined option.'
+	},
+	faq.travel,
+	{
+		question: 'Do prices change depending on the country?',
+		answer: 'No, pricing stays consistent regardless of location within Europe.'
+	},
+	{
+		question: 'Can we customize a package?',
+		answer: 'Yes, custom packages are available based on your event structure, schedule, and specific deliverables.'
+	},
+	faq.turnaround,
+	{
+		question: 'Do you offer multi-day event pricing?',
+		answer: 'Yes, multi-day coverage is available and can be arranged as part of standard or custom packages.'
+	},
+	{
+		question: 'Can we add extra services?',
+		answer:
+			'Yes, add-ons such as drone footage, extended coverage, a second photographer, or 30 express photos within 12 hours can be included depending on the package.'
+	}
+];
+---
+
+<Layout
+	title="Event Photography & Videography Pricing in Europe - EnReal"
+	description="Event photography from €950, video from €1,100, photo + video from €1,950 for 4 hours. Travel across Europe included, edited photos in three days."
+	ogImage="prices"
+	breadcrumb="Prices"
+	schema={[packagesSchema(Astro.site!), faqSchema(faqItems)]}
+>
+	<Packages
+		client:load
+		videoUrl="/videos/blur.mp4"
+		titleLeft={true}
+		title="Event photo & video prices"
+		titleTag="h1"
+		text="Our pricing stays consistent regardless of the event size, venue, or location. Travel across Europe is included in every package."
+		note="Custom packages available on request"
+		cards={packagesData}
+		ctaText="Create unforgettable moments. <i>Preserve the feeling, the atmosphere, and the energy of the day - not just the timeline.</i>"
+		ctaButton={{ url: '#', label: 'check availability', color: 'white' }}
+	/>
+	<Faq client:visible title="Your questions answered" items={faqItems} />
+</Layout>

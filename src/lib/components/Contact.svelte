@@ -13,10 +13,14 @@
 			<div class="contact__item">
 				<p class="contact__label">{item.label}</p>
 				<div class="contact__links">
-					{#each item.links as link}
-						<a href={link.url} onclick={() => opened = false} aria-label="Go to social media" target="_blank" rel="nofollow noopener">
-							{link.linkLabel}
-						</a>
+					{#each item.links as link (link.linkLabel)}
+						{#if !link.url}
+							<span>{link.linkLabel}</span>
+						{:else if link.url.startsWith('http')}
+							<a href={link.url} onclick={() => opened = false} target="_blank" rel="noopener noreferrer">{link.linkLabel}</a>
+						{:else}
+							<a href={link.url} onclick={() => opened = false}>{link.linkLabel}</a>
+						{/if}
 					{/each}
 				</div>
 			</div>

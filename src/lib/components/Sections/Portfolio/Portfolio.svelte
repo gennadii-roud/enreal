@@ -17,9 +17,9 @@
 			<PortfolioTop {title} {text} />
 		{/if}
 		<div class="portfolio__items">
-			{#each cases as item}
+			{#each cases as item, i}
 				<div class="portfolio__item">
-					<Case {...item} />
+					<Case {...item} priority={i < 2} />
 				</div>
 			{/each}
 		</div>

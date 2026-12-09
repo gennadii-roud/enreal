@@ -17,19 +17,23 @@
   let oncloseClick = () => {  
     onclose?.();  
   };
+	const onkeydown = (event: KeyboardEvent) => {
+		if (event.key === 'Escape') onclose?.();
+	};
 </script>
+
+<svelte:window {onkeydown} />
 
 <NoScroll />
 
 <div class="popup">
-	<div
-		class="overlay"
-		transition:fade
-		onclick={oncloseClick}
-	>
-	</div>
+	<!-- Mouse shortcut only: keyboard users close with Escape or the close button -->
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<div class="overlay" role="presentation" transition:fade onclick={oncloseClick}></div>
 	<div
 		class="popup__inner"
+		role="dialog"
+		aria-modal="true"
 		bind:clientHeight={popupHeight}
 		transition:fly={{ y: popupHeight }}
 	>
@@ -75,7 +79,6 @@
       }
     }
 
-    &__content {}
 
     &__button-close {
       position: inherit;

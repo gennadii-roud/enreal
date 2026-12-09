@@ -45,10 +45,14 @@
 							{#if item.type === 'submenu'}
 								<div
 									class="mobile-menu__item"
-									onclick={() => toggleSubmenu(i)} aria-label="Open submenu"
 									class:active={activeItem === i}
 								>
-									<button class="mobile-menu__button">
+									<button
+										type="button"
+										class="mobile-menu__button"
+										aria-expanded={activeItem === i}
+										onclick={() => toggleSubmenu(i)}
+									>
 										{item.labelMobile}
 									</button>
 									{#if activeItem === i}
@@ -140,10 +144,6 @@
       outline: none;
       padding: .5rem 0;
       text-decoration: none;
-
-			&.active {
-				flex-direction: column;
-			}
     }
 
     &__icon {

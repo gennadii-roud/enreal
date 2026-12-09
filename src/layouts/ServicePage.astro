@@ -1,0 +1,76 @@
+---
+// Shared template for the four event service pages (conference, brand events, diplomatic events, fashion shows).
+import Layout from './Layout.astro';
+import Cta from '$lib/components/Cta.svelte';
+import Faq from '$lib/components/Sections/Faq/Faq.svelte';
+import HeroSimple from '$lib/components/Sections/HeroSimple/HeroSimple.svelte';
+import InfoSection from '$lib/components/Sections/InfoSection/InfoSection.svelte';
+import Packages from '$lib/components/Sections/Packages/Packages.svelte';
+
+import { packagesData } from '$lib/data/packagesData';
+import { withImageSizes } from '$lib/server/imageSizes';
+import { faqSchema, serviceSchema } from '$lib/seo/schema';
+import type { OgImageName } from '$lib/seo/ogImages';
+
+interface Section {
+	title: string;
+	text: string;
+	image: ImageAttributes;
+}
+
+interface Props {
+	path: string;
+	title: string;
+	description: string;
+	ogImage: OgImageName;
+	breadcrumb: string;
+	serviceName: string;
+	serviceType: string;
+	hero: { title: string; text: string; image: ImageAttributes };
+	cta: string;
+	sections: Section[];
+	packagesCta: string;
+	faqItems: { question: string; answer: string }[];
+}
+
+const { path, title, description, ogImage, breadcrumb, serviceName, serviceType, hero, cta, sections, packagesCta, faqItems } =
+	Astro.props;
+
+const [heroImage, ...sectionImages] = await withImageSizes([hero.image, ...sections.map((section) => section.image)]);
+---
+
+<Layout
+	{title}
+	{description}
+	{ogImage}
+	{breadcrumb}
+	preloadImage={heroImage.src}
+	preloadSrcset={heroImage.srcset}
+	schema={[serviceSchema(Astro.site!, { path, name: serviceName, serviceType, description }), faqSchema(faqItems)]}
+>
+	<HeroSimple small image={heroImage} title={hero.title} text={hero.text} />
+	<Cta text={cta} />
+	{
+		sections.map((section, i) => (
+			<InfoSection
+				inverted={i % 2 === 1}
+				image={sectionImages[i]}
+				title={section.title}
+				text={section.text}
+				button={{ label: 'Check availability' }}
+			/>
+		))
+	}
+	<Packages
+		client:visible
+		videoUrl="/videos/blur.mp4"
+		titleLeft={true}
+		title="Prices"
+		text="No matter the venue, your name, or where you come from - our pricing stays the same for everyone."
+		note="Custom packages available on request"
+		cards={packagesData}
+		ctaText={packagesCta}
+		ctaButton={{ url: '#', label: 'check availability', color: 'white' }}
+	/>
+	<Faq client:visible title="Your questions answered" items={faqItems} />
+</Layout>

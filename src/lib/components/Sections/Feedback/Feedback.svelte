@@ -4,7 +4,6 @@
 	import ImageDetails from '$lib/components/ImageDetails.svelte';
 	import PopupImage from '$lib/components/PopupImage.svelte';
 
-	// import openPopupImage from '$lib/stores/openPopupImage';
 	let openPopupImage = $state(false);
 
 	interface Props {
@@ -49,9 +48,7 @@
 				<Testimonials {testimonials} />
 			{/if}
 			{#if card}
-				<div onclick={handleImageClick}>
-					<MediaCard {...card} />
-				</div>
+				<MediaCard {...card} onclick={handleImageClick} />
 			{/if}
 		</div>
 	</div>

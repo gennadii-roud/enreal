@@ -2,12 +2,13 @@
 	import Cta from "$lib/components/Cta.svelte";
 	import Title from "$lib/components/Title.svelte";
 	import PackageCard from "$lib/components/Sections/Packages/PackageCard.svelte";
+	import Video from "$lib/components/Video.svelte";
 
   interface Props {
 		videoUrl?: string;
     videoPoster?: string;
     title?: string;
-    titleTag?: string;
+    titleTag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'div';
     text?: string;
     note?: string;
     titleLeft?: boolean;
@@ -25,7 +26,7 @@
 >
   {#if videoUrl}
 		<div class="packages__background">
-			<video src={videoUrl} poster={videoPoster} autoplay muted playsinline loop></video>
+			<Video src={videoUrl} poster={videoPoster} />
 		</div>
 	{/if}
   <div class="center">
@@ -175,7 +176,6 @@
       }
     }
 
-    &__item {}
 
     :global(.cta) {
       margin-top: 4rem;

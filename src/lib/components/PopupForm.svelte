@@ -14,22 +14,36 @@
 	let { children, onclose }: Props = $props();
 
 	let popupHeight = $state(0);
+	let dialog: HTMLDivElement | undefined = $state();
+
+	// Move focus into the dialog so keyboard and screen reader users land in the form
+	$effect(() => {
+		dialog?.focus();
+	});
+
+	const onkeydown = (event: KeyboardEvent) => {
+		if (event.key === 'Escape') onclose?.();
+	};
   let oncloseClick = () => {  
     onclose?.();  
   };
 </script>
 
+<svelte:window {onkeydown} />
+
 <NoScroll />
 
 <div class="popup">
-	<div
-		class="overlay"
-		transition:fade
-    onclick={oncloseClick}
-	>
-	</div>
+	<!-- Mouse shortcut only: keyboard users close with Escape or the close button -->
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<div class="overlay" role="presentation" transition:fade onclick={oncloseClick}></div>
 	<div
 		class="popup__inner"
+		role="dialog"
+		aria-modal="true"
+		aria-label="Contact form"
+		tabindex="-1"
+		bind:this={dialog}
 		bind:clientHeight={popupHeight}
 		transition:fly={{ y: popupHeight }}
 	>
@@ -89,5 +103,8 @@
         right: 5.6rem;
       }
     }
+  }
+  .popup__inner:focus {
+    outline: none;
   }
 </style>

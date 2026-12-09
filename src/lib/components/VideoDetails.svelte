@@ -7,34 +7,30 @@
 	interface Props {
 		title?: string;
 		videoUrl?: string;
+		place?: string;
 		location?: string;
 		date?: string;
 		onclose?: () => void;
 	}
 
-	let { title, videoUrl, location, date, onclose }: Props = $props();
-	let mediaId: string = $state('');
+	let { title, videoUrl, place, location, date, onclose }: Props = $props();
+
+	const mediaId = $derived(videoUrl?.match(/medias\/([a-z0-9]+)/)?.[1] ?? '');
+
+	// Add a script once per page, however many times the popup opens
+	function loadScript(src: string, type?: string) {
+		if (document.querySelector(`script[src="${src}"]`)) return;
+		const script = document.createElement('script');
+		script.src = src;
+		script.async = true;
+		if (type) script.type = type;
+		document.head.appendChild(script);
+	}
 
 	onMount(() => {
-		const script = document.createElement('script');
-		script.src = 'https://fast.wistia.com/player.js';
-		script.async = true;
-		document.head.appendChild(script);
-	});
-
-	$effect(() => {
-		if (videoUrl) {
-			const match = videoUrl.match(/medias\/([a-z0-9]+)/);
-			mediaId = match ? match[1] : '';
-
-			if (mediaId) {
-				const mediaScript = document.createElement('script');
-				mediaScript.src = `https://fast.wistia.com/embed/${mediaId}.js`;
-				mediaScript.async = true;
-				mediaScript.type = 'module';
-				document.head.appendChild(mediaScript);
-			}
-		}
+		if (!mediaId) return;
+		loadScript('https://fast.wistia.com/player.js');
+		loadScript(`https://fast.wistia.com/embed/${mediaId}.js`, 'module');
 	});
 
 	let oncloseClick = () => {
@@ -60,8 +56,8 @@
 		{/if}
 		<div class="video-details__info-inner">
 			<div class="video-details__details">
-				{#if location}
-					<div>{location}</div>
+				{#if place || location}
+					<div>{[place, location].filter(Boolean).join(', ')}</div>
 				{/if}
 				{#if date}
 					<div>{date}</div>

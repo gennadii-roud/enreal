@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Button from '$lib/components/Button.svelte';
 	import Image from '$lib/components/Image.svelte';
 	import Title from '$lib/components/Title.svelte';
 	import Video from '$lib/components/Video.svelte';
@@ -9,9 +10,11 @@
 		title?: string;
 		text?: string;
 		small?: boolean;
+		/** Opens the contact form */
+		button?: LinkData;
 	}
 
-	let { video, image, title, text, small }: Props = $props();
+	let { video, image, title, text, small, button }: Props = $props();
 </script>
 
 <section
@@ -23,7 +26,7 @@
 			<Video src={video.src} />
 		{/if}
 		{#if image}
-			<Image data={image} />
+			<Image data={image} priority />
 		{/if}
 	</div>
 	<div class="center">
@@ -32,8 +35,15 @@
 				{#if title}
 					<Title tag="h1">{@html title}</Title>
 				{/if}
-				{#if text}
-					<div class="hero-simple__text">{@html text}</div>
+				{#if text || button}
+					<div class="hero-simple__text">
+						{#if text}{@html text}{/if}
+						{#if button}
+							<div class="hero-simple__button">
+								<Button color={button.color ?? 'white'} data-open-form>{button.label}</Button>
+							</div>
+						{/if}
+					</div>
 				{/if}
 			</div>
 		</div>
@@ -130,6 +140,10 @@
         justify-content: space-between;
         width: 100%;
       }
+    }
+
+    &__button {
+      margin-top: 2rem;
     }
 
     &__text {

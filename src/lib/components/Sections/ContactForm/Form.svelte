@@ -3,9 +3,7 @@
 	import Loader from '$lib/components/Loader.svelte';
 	import preventDefault from '$lib/utils/preventDefault';
 	import validEmail from '$lib/utils/validEmail';
-	import { error } from '@sveltejs/kit';
 	import { slide } from 'svelte/transition';
-	import { goto } from '$app/navigation';
 	import { onDestroy } from 'svelte';
 
 	import openPopupForm from '$lib/stores/openPopupForm';
@@ -20,10 +18,11 @@
 
 	let errors: string[] = $state([]);
 	let errorMessage: string = $state('');
-	// let successMessage: string = $state('');
+	let successMessage: string = $state('');
 	let processing: boolean = $state(false);
 
-	const submitUrl = 'api/contact';
+	const submitUrl = '/api/contact';
+	const fallbackEmail = 'hi@enreal.studio';
 
 	const validate = () => {
 		errors = [];
@@ -50,65 +49,51 @@
 	const handleSubmit = async () => {
 		if (processing) return;
 
-		processing = true;
 		errorMessage = '';
-		// successMessage = '';
+		successMessage = '';
 
 		validate();
+		if (errors.length) return;
 
-		if (errors.length > 0) {
-			processing = false;
+		if (!submitUrl) {
+			errorMessage = `The form is not available right now. Please email us at ${fallbackEmail}.`;
 			return;
 		}
 
-		// const formData = $derived({
-		// 	date: date.trim(),
-		// 	email: email.trim(),
-		// 	name: name.trim(),
-		// 	location: location.trim(),
-		// 	message: message.trim(),
-		// 	packageDescription: $requestData.description,
-		// 	packagePrice: $requestData.totalPrice,
-		// 	packageCoverage: $requestData.coverage,
-		// 	packageAddons: $requestData.additionalFeatures
-		// });
-		//
-		// console.log('Form data:', formData);
+		processing = true;
+
+		const formData = {
+			date: date.trim(),
+			email: email.trim(),
+			name: name.trim(),
+			location: location.trim(),
+			phone: phone.trim(),
+			message: message.trim(),
+			packageDescription: $requestData.description,
+			packagePrice: $requestData.totalPrice,
+			packageCoverage: $requestData.coverage,
+			packageAddons: $requestData.additionalFeatures
+		};
 
 		try {
 			const response = await fetch(submitUrl, {
 				method: 'POST',
 				headers: {
-					'Content-Type': 'application/json'
+					'Content-Type': 'application/json',
+					Accept: 'application/json'
 				},
-				body: JSON.stringify({
-					date: date.trim(),
-					email: email.trim(),
-					name: name.trim(),
-					location: location.trim(),
-					phone: phone.trim(),
-					message: message.trim(),
-					packageDescription: $requestData.description,
-					packagePrice: $requestData.totalPrice,
-					packageCoverage: $requestData.coverage,
-					packageAddons: $requestData.additionalFeatures
-				})
+				body: JSON.stringify(formData)
 			});
 
 			if (!response.ok) {
-				error(response.status, 'Failed to submit form');
+				throw new Error(`Form submission failed with status ${response.status}`);
 			}
 
-			// successMessage = 'Thank you. Your message has been sent';
-
-			// setTimeout(async () => {
-				openPopupForm.set(false);
-				await goto('/thank-you');
-				resetForm();
-			// }, 2000);
-
-		} catch (err) {
-			errorMessage = 'An error occurred while sending your message. Please try again.';
+			successMessage = 'Thank you. Your message has been sent';
+			resetForm();
+			window.location.assign('/thank-you');
+		} catch {
+			errorMessage = `An error occurred while sending your message. Please try again or email us at ${fallbackEmail}.`;
 		} finally {
 			processing = false;
 		}
@@ -131,45 +116,52 @@
 			{$requestData.coverage?.number}h coverage
 			{#if $requestData.additionalFeatures.length},{/if}
 			{#if $requestData.additionalFeatures.length}
-				{$requestData.additionalFeatures.map(f => f.name).join(', ')}
+				{$requestData.additionalFeatures.map((f: { name: string }) => f.name).join(', ')}
 			{/if}
 		{:else}
-			<div>Tell us a bit about your plans using the form below - or just send us an email to <a
-				href="mailto:hi@etats.studio" aria-label="Send email to hi@enreal.studio">hi@enreal.studio</a></div>
+			<div>Tell us a bit about your plans using the form below - or just send us an email to <a href="mailto:hi@enreal.studio">hi@enreal.studio</a></div>
 		{/if}
 	</div>
 
-	<form class="form__main" novalidate>
+	<form class="form__main" novalidate onsubmit={preventDefault(handleSubmit)}>
 		<div class="form__fields">
 			<Field
 				inputType="text"
 				label="Event date"
 				className="half-width"
-				placeholder="Your event date"
+				name="date"
+				placeholder="e.g. 14 June 2027, or month and year"
 				bind:value={date}
 				error={errors.includes("date")}
+				errorText="Please add your event date (an approximate one is fine)"
 				required
 			/>
 			<Field
 				inputType="text"
-				label="Event Location <i>(optional)</i>"
+				label="Event location <i>(optional)</i>"
 				className="half-width"
-				placeholder="Event location"
+				name="location"
+				placeholder="City or venue"
 				bind:value={location}
 				error={errors.includes("location")}
 			/>
 			<Field
 				inputType="email"
 				label="Email"
+				name="email"
+				autocomplete="email"
 				placeholder="Email"
 				bind:value={email}
 				error={errors.includes("email")}
+				errorText="Please enter a valid email address"
 				required
 			/>
 			<Field
 				inputType="text"
 				label="Name"
 				className="half-width"
+				name="name"
+				autocomplete="name"
 				placeholder="Your full name"
 				bind:value={name}
 			/>
@@ -177,12 +169,15 @@
 				inputType="tel"
 				label="Phone"
 				className="half-width"
-				placeholder="+44 7711 223344"
+				name="phone"
+				autocomplete="tel"
+				placeholder="+420 775 150 338"
 				bind:value={phone}
 			/>
 			<Field
 				inputType="textarea"
 				label="Message <i>(optional)</i>"
+				name="message"
 				placeholder="Message"
 				bind:value={message}
 			/>
@@ -197,7 +192,6 @@
 				class="form__button"
 				type="submit"
 				disabled={processing}
-				onclick={preventDefault(handleSubmit)}
 			>
 				<span class="form__button-label">
 					Send request
@@ -205,15 +199,15 @@
 			</button>
 		</div>
 		{#if errorMessage}
-			<div class="form__error-message" transition:slide>
+			<div class="form__error-message" role="alert" transition:slide>
 				{errorMessage}
 			</div>
 		{/if}
-		<!--{#if successMessage}-->
-		<!--	<div class="form__success-message" transition:slide>-->
-		<!--		{successMessage}-->
-		<!--	</div>-->
-		<!--{/if}-->
+		{#if successMessage}
+			<div class="form__success-message" role="status" transition:slide>
+				{successMessage}
+			</div>
+		{/if}
 	</form>
 </div>
 
@@ -278,11 +272,11 @@
       font: 500 1.6rem / 1 'Google Sans Flex', sans-serif;
       justify-content: center;
       max-width: 100%;
-      min-height: 4.2rem;
-      min-width: 21.5rem;
+      min-height: 3.6rem;
+      min-width: 18rem;
       outline: none;
       overflow: hidden;
-      padding: 1.1rem 1.3rem;
+      padding: .9rem 1.8rem;
       position: relative;
       text-align: center;
       text-decoration: none;

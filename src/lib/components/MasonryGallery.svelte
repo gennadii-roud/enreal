@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Masonry from 'svelte-bricks';
 	import Image from './Image.svelte';
-	import { v4 as uuidv4 } from 'uuid';
 
 	interface Props {
 		items?: ImageAttributes[];
@@ -12,7 +11,7 @@
 	let itemsWithIds = $derived(
 		items.map((item) => ({
 			...item,
-			id: uuidv4()
+			id: crypto.randomUUID()
 		}))
 	);
 

@@ -1,7 +1,11 @@
+// Google Sans Flex, subset to Latin + Latin Extended and trimmed to the axes the site uses (wght 400-700 + opsz).
+// Other axes are pinned to their defaults (wdth 100, GRAD 0, ROND 0, slnt 0). 1.8 MB -> 96 KB.
+// The full original file is in git history (static/fonts/googlesansflex-variable.woff2) if more glyphs or axes are needed.
+
 @font-face {
 	font-display: swap;
 	font-family: 'Google Sans Flex';
 	font-style: normal;
 	font-weight: 400 700;
-	src: url('/fonts/googlesansflex-variable.woff2') format('woff2-variations');
+	src: url('/fonts/googlesansflex-latin.woff2') format('woff2');
 }

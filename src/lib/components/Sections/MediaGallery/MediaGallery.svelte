@@ -6,8 +6,6 @@
 	import PopupImage from '$lib/components/PopupImage.svelte';
 	import ImageDetails from '$lib/components/ImageDetails.svelte';
 
-	// import openPopupVideo from '$lib/stores/openPopupVideo';
-	// import openPopupImage from '$lib/stores/openPopupImage';
 
 	let openPopupVideo = $state(false);
 	let openPopupImage = $state(false);
@@ -41,9 +39,6 @@
 			place={selectedItem.place}
 			location={selectedItem.location}
 			date={selectedItem.date}
-			category={selectedItem.category}
-			price={selectedItem.price}
-			coverage={selectedItem.coverage}
 			popupImages={selectedItem.popupImages}
 			onclose={() => openPopupImage = false}
 		/>
@@ -60,9 +55,6 @@
 			place={selectedItem.place}
 			location={selectedItem.location}
 			date={selectedItem.date}
-			category={selectedItem.category}
-			price={selectedItem.price}
-			coverage={selectedItem.coverage}	
 			onclose={() => openPopupVideo = false}
 		/>
 	</PopupVideo>
@@ -78,6 +70,7 @@
 				{#each items as item, i}
 					<div
 						class="media-gallery__item"
+						role="group"
 						onmouseenter={() => activeIndex = i}
 						onmouseleave={() => activeIndex = null}
 					>

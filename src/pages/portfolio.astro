@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Portfolio from '$lib/components/Sections/Portfolio/Portfolio.svelte';
+import { casesData } from '$lib/data/casesData';
+import { withImageSizes } from '$lib/server/imageSizes';
+
+const cases = (await withImageSizes(casesData)) as MediaCardProps[];
+const firstImage = cases.find((item) => item.image?.src)?.image;
+---
+
+<Layout
+	title="Event Photography & Videography Portfolio in Europe - EnReal"
+	description="Event photography and videography for DHL, Dell, Meta, UNICEF, Zscaler and more - conferences and brand events in Berlin, Barcelona, Vienna and beyond."
+	ogImage="portfolio"
+	pageType="CollectionPage"
+	breadcrumb="Portfolio"
+	preloadImage={firstImage?.src}
+	preloadSrcset={firstImage?.srcset}
+	logoDark
+>
+	<Portfolio
+		client:load
+		title="Photo + video works"
+		text="We pay attention to light, emotions, and the small details that often go unnoticed. We move with the flow of the day without interrupting moments or forcing them."
+		{cases}
+	/>
+</Layout>

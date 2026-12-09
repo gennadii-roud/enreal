@@ -2,7 +2,6 @@
 	import Button from '$lib/components/Button.svelte';
 	import Image from '$lib/components/Image.svelte';
 	import Title from '$lib/components/Title.svelte';
-	import openPopupForm from '$lib/stores/openPopupForm';
 
 	interface Props {
 		title?: string;
@@ -28,13 +27,13 @@
 			</div>
 			<div class="info-section__info">
 				{#if title}
-					<Title tag="h1">{@html title}</Title>
+					<Title tag="h2">{@html title}</Title>
 				{/if}
 				{#if text}
 					<div class="info-section__text">{@html text}</div>
 				{/if}
 				{#if button}
-					<Button color={button.color} onclick={() => openPopupForm.set(true)}>{button.label}</Button>
+					<Button color={button.color} data-open-form>{button.label}</Button>
 				{/if}
 			</div>
 		</div>
@@ -95,12 +94,8 @@
         }
 
         .button {
-          min-width: 31.2rem;
+          min-width: 20rem;
 					width: fit-content;
-
-          @media(max-width: 401px) {
-            min-width: 100%;
-          }
         }
 
         ul {

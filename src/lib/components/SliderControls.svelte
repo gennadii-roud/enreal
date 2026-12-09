@@ -82,7 +82,6 @@
 			}
 		}
 
-    &__prev {}
 
 		&__next {
       :global(svg) {

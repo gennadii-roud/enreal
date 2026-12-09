@@ -6,6 +6,9 @@
       image?: ImageAttributes;
       title?: string;
       text?: string;
+      /** Page this item describes; the image, title and a "Learn more" link point to it */
+      url?: string;
+      linkLabel?: string;
     }[];
 	}
 
@@ -19,16 +22,25 @@
         {#each items as item}
           <div class="image-content__item">
             <div class="image-content__item-image">
-              {#if item.image}                
-                <Image data={item.image} />                            
+              {#if item.image}
+                {#if item.url}
+                  <a href={item.url} tabindex="-1" aria-hidden="true"><Image data={item.image} /></a>
+                {:else}
+                  <Image data={item.image} />
+                {/if}
               {/if}
             </div>
             <div class="image-content__item-content">
 							{#if item.title}
-                <h2 class="image-content__item-title">{item.title}</h2>
+                <h2 class="image-content__item-title">
+                  {#if item.url}<a href={item.url}>{item.title}</a>{:else}{item.title}{/if}
+                </h2>
               {/if}
               {#if item.text}
                 <div class="image-content__item-text">{@html item.text}</div>
+              {/if}
+              {#if item.url}
+                <a class="image-content__item-link" href={item.url}>{item.linkLabel ?? 'Learn more'}<span class="visually-hidden"> about {item.title?.toLowerCase()}</span></a>
               {/if}
             </div>         
           </div>
@@ -87,6 +99,29 @@
       margin-bottom: 1rem;
       font-size: 2.4rem;
 			font-weight: 600;
+    }
+
+    &__item-title a {
+      color: inherit;
+      text-decoration: none;
+      transition: opacity .2s;
+
+      &:hover {
+        opacity: .6;
+      }
+    }
+
+    &__item-link {
+      display: inline-block;
+      font-style: italic;
+      margin-top: 1.4rem;
+      text-decoration: underline;
+      text-underline-offset: .3rem;
+      transition: opacity .2s;
+
+      &:hover {
+        opacity: .6;
+      }
     }
 
     &__item-text {

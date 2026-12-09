@@ -1,0 +1,101 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+
+const faqItems = [
+	{
+		question: 'What do you cover at diplomatic events?',
+		answer:
+			'We cover official meetings, summits, ceremonies, press moments, and institutional gatherings, focusing on key interactions and protocol-driven situations.'
+	},
+	{
+		question: 'Do you understand diplomatic protocol?',
+		answer:
+			'Yes, we are experienced in formal environments and always follow protocol rules, hierarchy, and access restrictions without interruption.'
+	},
+	{
+		question: 'Can you work in high-security or restricted environments?',
+		answer:
+			'Yes, we have experience working in embassies, ministries, and controlled environments where discretion and compliance are essential.'
+	},
+	{
+		question: 'Do you provide images for official use quickly?',
+		answer:
+			'Yes. With the express add-on, 30 edited photos are delivered within 12 hours for press releases and official channels. The full edited set follows within three days.'
+	},
+	{
+		question: 'Do you cover multi-day diplomatic programs?',
+		answer:
+			'Yes, we cover multi-day conferences and summits with consistent documentation across all official sessions and engagements.'
+	},
+	{
+		question: 'Do you travel across Europe for diplomatic assignments?',
+		answer:
+			'Yes, we are based in Prague and work across Europe depending on the assignment, including official state and institutional events. Travel costs are included in every package.'
+	}
+];
+---
+
+<ServicePage
+	path="/diplomatic-events"
+	title="Diplomatic Event Photography & Videography in Europe - EnReal"
+	description="Discreet photography and videography for embassies, ministries and international organisations across Europe. Protocol-aware coverage from Prague."
+	ogImage="diplomaticEvents"
+	breadcrumb="Diplomatic event photography"
+	serviceName="Diplomatic event photography & videography"
+	serviceType="Diplomatic and institutional event photography and videography"
+	hero={{
+		title: 'Diplomatic event photography & videography across Europe',
+		text: '<p>Diplomatic meetings, official ceremonies, high-level summits, and institutional events through photography and videography.</p>',
+		image: { src: '/images/service-hero-image-diplomatic-events.webp', alt: 'Official diplomatic reception photographed by EnReal' }
+	}}
+	cta="We create photo and video coverage of diplomatic events across Europe. <i>Capture what happened. Keep the context. Preserve the moment. So you remember the event - not just the protocol.</i>"
+	sections={[
+		{
+			title: 'Diplomatic <br>photography',
+			image: { src: '/images/service-diplomatic-events-image-01.webp', alt: 'Diplomats at an official meeting photographed by EnReal' },
+			text: `
+				<p>We understand the sensitivity, protocol, and structure of diplomatic environments. That’s why we focus on photography that delivers accuracy, discretion, and consistency.</p>
+				<ul>
+					<li>Discreet, highly professional photographers experienced in formal settings</li>
+					<li>Strict respect for protocol, hierarchy, and restricted access environments</li>
+					<li>Careful, non-intrusive coverage of key moments and official interactions</li>
+					<li>Reliable, consistent imagery suitable for institutional use, archives, and official communications</li>
+				</ul>
+				<p>Photography that documents without disruption, and preserves the integrity of the event.</p>
+			`
+		},
+		{
+			title: 'Diplomatic <br>videography',
+			image: { src: '/images/service-diplomatic-events-image-02.webp', alt: 'Videographer filming an official ceremony' },
+			text: `
+				<p>Diplomatic events require more than recording. They require precise video coverage with full respect for protocol and context.</p>
+				<p>We focus on capturing official meetings, ceremonies, receptions, and bilateral engagements as they happen. Structured coverage that reflects the formality and significance of each moment, delivered with discretion and control.</p>
+				<p>Whether your event takes place in major capitals or smaller institutional venues, we work across Europe. No unnecessary complexity. No operational friction. No disruptions.</p>
+				<p>Consistent, high-quality video coverage aligned with diplomatic and institutional standards.</p>
+			`
+		},
+		{
+			title: 'How we work<br> in official settings',
+			image: {
+				src: '/images/cases/korean-embassy-in-czech-republic/korean-embassy-in-czech-republic-50.webp',
+				alt: 'Event at the Korean Embassy in the Czech Republic, photographed by EnReal'
+			},
+			text: `
+				<p>Before the event we confirm the programme, your protocol contact and any access requirements, and agree which moments must be covered: arrivals, greetings, speeches, signings and official group photos.</p>
+				<p>During the event we keep to the agreed positions, stay out of the principals’ sightlines and follow the protocol officer’s lead. If a moment is closed to cameras, it stays closed.</p>
+				<p>Images for press releases and official channels can be ready within 12 hours with the express add-on. The full edited set follows within three days, organised for your archive and communications team.</p>
+			`
+		},
+		{
+			title: 'Institutional events<br> we’ve covered',
+			image: { src: '/images/cases/the-civics-innovation-hub/the-civics-innovation-hub-19.webp', alt: 'The Civics Innovation Hub event in Gdańsk, Poland, photographed by EnReal' },
+			text: `
+				<p>Our institutional work includes events for the Korean Embassy in the Czech Republic, projects for UNICEF across the Czech Republic, WOAH in Geneva, and The Civics Innovation Hub at the European Solidarity Centre in Gdańsk.</p>
+				<p>We are based in Prague and travel to official events anywhere in Europe, with travel costs included in every package.</p>
+				<p><a href="/portfolio">See the full portfolio</a> or <a href="/prices">compare packages</a>.</p>
+			`
+		}
+	]}
+	packagesCta="Quiet coverage of diplomatic events across Europe. <i>Focused on protocol, precision, and timing of key official moments as they unfold.</i>"
+	{faqItems}
+/>

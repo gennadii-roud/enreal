@@ -11,7 +11,7 @@
 
 <div class="portfolio-top">
 	{#if title}
-		<Title>{title}</Title>
+		<Title tag="h1">{title}</Title>
 	{/if}
 	{#if text}
 		<div class="portfolio-top__text">{text}</div>

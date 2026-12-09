@@ -9,29 +9,59 @@
 
 	let { opened = $bindable(false), mainNav }: Props = $props();
 
-	let activeDropdown: MainNavProps | null = $state(null);
+	// Index of the open submenu (indexes, not objects: $state would proxy the object and break === checks)
+	let activeDropdown: number | null = $state(null);
 </script>
 
 <nav
 	class="header-nav hide-mobile"
 	aria-label="Header navigation"
 	onmouseleave={() => activeDropdown = null}
+	onfocusout={(e) => {
+		if (!e.currentTarget.contains(e.relatedTarget as Node)) activeDropdown = null;
+	}}
 >
 	{#if mainNav?.length}
-		{#each mainNav as link}
-			<a
-				href={link.url}
-				class="header-nav__link"
-				onclick={(e) => handleNavigation(e, link)}
-				onmouseover={() => activeDropdown = link.submenu ? link : null}
-			>
-				{link.labelDesktop}
-			</a>
+		{#each mainNav as link, i (link.labelDesktop)}
+			{#if link.submenu}
+				<button
+					type="button"
+					class="header-nav__link"
+					aria-expanded={activeDropdown === i}
+					aria-controls="header-dropdown-{i}"
+					onclick={() => activeDropdown = activeDropdown === i ? null : i}
+					onmouseover={() => activeDropdown = i}
+					onfocus={() => activeDropdown = i}
+				>
+					{link.labelDesktop}
+				</button>
+			{:else if link.url}
+				<a
+					href={link.url}
+					class="header-nav__link"
+					onmouseover={() => activeDropdown = null}
+					onfocus={() => activeDropdown = null}
+				>
+					{link.labelDesktop}
+				</a>
+			{:else}
+				<button
+					type="button"
+					class="header-nav__link"
+					onclick={(e) => handleNavigation(e, link)}
+					onmouseover={() => activeDropdown = null}
+					onfocus={() => activeDropdown = null}
+				>
+					{link.labelDesktop}
+				</button>
+			{/if}
 		{/each}
-	{/if}
 
-	{#if activeDropdown?.submenu}
-		<Dropdown items={activeDropdown.submenu} />
+		{#each mainNav as link, i (link.labelDesktop)}
+			{#if link.submenu}
+				<Dropdown id="header-dropdown-{i}" open={activeDropdown === i} items={link.submenu} />
+			{/if}
+		{/each}
 	{/if}
 </nav>
 

@@ -11,55 +11,74 @@
 		date,
 		title,
 		location,
-		hoveredImages,
-		onclick
+    priority,
+    hoveredImages,
+    onclick
 	}: MediaCardProps = $props();
 
-	let currentImageIndex = $state(0);
-	let intervalId: ReturnType<typeof setInterval> | null = null;
-	let isHovered = $state(false);
+  let currentImageIndex = $state(0);
+  let intervalId: ReturnType<typeof setInterval> | null = null;
+  let isHovered = $state(false);
 
-	function startSlides() {
-		if (!hoveredImages || hoveredImages.length === 0) return;
+  function startSlides() {
+    if (!hoveredImages || hoveredImages.length === 0) return;
+    
+    isHovered = true;
+    currentImageIndex = 1;
+    intervalId = setInterval(() => {
+      currentImageIndex = (currentImageIndex + 1) % hoveredImages.length;
+    }, 1000); 
+  }
 
-		isHovered = true;
-		currentImageIndex = 1;
-		intervalId = setInterval(() => {
-			currentImageIndex = (currentImageIndex + 1) % hoveredImages.length;
-		}, 1000);
-	}
+  function stopSlides() {
+    if (intervalId) {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+    isHovered = false;
+    currentImageIndex = 0;
+  }
 
-	function stopSlides() {
-		if (intervalId) {
-			clearInterval(intervalId);
-			intervalId = null;
-		}
-		isHovered = false;
-		currentImageIndex = 0;
-	}
+  const currentImage = $derived(
+    type === 'image' && isHovered && hoveredImages && hoveredImages.length > 0
+      ? hoveredImages[currentImageIndex]
+      : image
+  );
 
-	const currentImage = $derived(
-		type === 'image' && isHovered && hoveredImages && hoveredImages.length > 0
-			? hoveredImages[currentImageIndex]
-			: image
-	);
+  // Cover images have no alt in the data, so describe them from the card title and location
+  const fallbackAlt = $derived([title, location].filter(Boolean).join(', '));
+
+  // When the card opens a popup, its media acts as a button (focusable, Enter/Space to open)
+  const buttonProps = $derived(
+    onclick ? { role: 'button', tabindex: 0, 'aria-label': `Open ${title ?? 'project'}` } : {}
+  );
+
+  function onkeydown(event: KeyboardEvent) {
+    if (!onclick || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    (onclick as () => void)();
+  }
 </script>
 
 <div class="media-card">
 	{#if type === 'image' && currentImage?.src}
-		<div
-			class="media-card__media"
-			onmouseenter={startSlides}
-			onmouseleave={stopSlides}
-			onclick={onclick}
-		>
-			<Image data={currentImage} />
-		</div>
-	{/if}
+    <div
+      class="media-card__media"
+      {...buttonProps}
+      onmouseenter={startSlides}
+      onmouseleave={stopSlides}
+      {onclick}
+      {onkeydown}
+    >
+      <Image data={currentImage} alt={currentImage?.alt || fallbackAlt} {priority} />
+    </div>
+  {/if}
 	{#if type === 'video' && video?.src}
 		<div
 			class="media-card__media"
-			onclick={onclick}
+			{...buttonProps}
+			{onclick}
+			{onkeydown}
 		>
 			<Video src={video.src} {play} />
 			<div class="media-card__play">{@html icon}</div>

@@ -2,12 +2,12 @@
 	import Image from '$lib/components/Image.svelte';
 	import Video from '$lib/components/Video.svelte';
 
-	let { type, image, video }: GridContentItem = $props();
+	let { type, image, video, priority }: GridContentItem = $props();
 </script>
 
 <div class="visual-item">
 	{#if type === 'image' && image}
-		<Image data={image} className="full-image" />
+		<Image data={image} className="full-image" {priority} />
 	{/if}
 	{#if type === 'video' && video?.src}
 		<Video src={video.src} />

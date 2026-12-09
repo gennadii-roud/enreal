@@ -209,7 +209,6 @@
 			}
     }
 
-		&__image {}
 
     &__button-close-wrapper {
 			@include media(mobile) {

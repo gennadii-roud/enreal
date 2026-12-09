@@ -8,7 +8,7 @@
 	import icon from '$lib/svg/hand.svg?raw';
 	import logo from '$lib/svg/logo.svg?raw';
 
-	import { handleNavigation } from '$lib/utils/handleNavigation';
+	const services = mainNav.flatMap((item) => item.submenu ?? []);
 </script>
 
 <footer class="footer">
@@ -20,18 +20,26 @@
 			{#if mainNav?.length}
 				<nav class="footer__nav">
 					{#each mainNav as item, i}
-						{#if item.url || item.type === 'popup'}
-							<a
-								href={item.url}
-								class="footer__nav-link"
-								onclick={(e) => handleNavigation(e, item)}
-							>
+						{#if item.url}
+							<a href={item.url} class="footer__nav-link">
 								{item.labelMobile}
 							</a>
+						{:else if item.type === 'popup'}
+							<!-- Opened by the layout's [data-open-form] handler, the footer itself ships no JS -->
+							<button type="button" class="footer__nav-link" data-open-form>
+								{item.labelMobile}
+							</button>
 						{/if}
 						{#if i === mainNav.length - 2}
 							<div class="footer__nav-icon">{@html icon}</div>
 						{/if}
+					{/each}
+				</nav>
+			{/if}
+			{#if services.length}
+				<nav class="footer__services" aria-label="Services">
+					{#each services as service (service.url)}
+						<a href={service.url} class="footer__services-link">{service.label}</a>
 					{/each}
 				</nav>
 			{/if}
@@ -47,6 +55,7 @@
 					<a
 						href={footerData.link.url}
 						target={footerData.link.targetBlank ? "_blank" : "_self"}
+						rel={footerData.link.targetBlank ? "noopener" : undefined}
 						class="footer__bottom-link"
 					>
 						{footerData.link.label}
@@ -61,6 +70,22 @@
   .footer {
     background-color: var(--black);
     color: var(--white);
+
+    &__services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2.4rem;
+      font-size: 1.6rem;
+      font-style: italic;
+    }
+
+    &__services-link {
+      transition: opacity .2s;
+
+      &:hover {
+        opacity: .6;
+      }
+    }
 
     &__inner {
       display: grid;
@@ -114,7 +139,11 @@
     }
 
     &__nav-link {
-			cursor: pointer;
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
       display: inline-flex;
       font-size: 3.2rem;
       line-height: 1.1;

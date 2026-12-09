@@ -13,10 +13,15 @@
   import logoMobile from '$lib/svg/logo-mobile.svg?raw';
   import logoMinified from '$lib/svg/logo-minified.svg?raw';
 
-  import logoDark from '$lib/stores/logoDark';
 	import openPopupForm from '$lib/stores/openPopupForm';
 
   import {scrollDisabled} from '$lib/components/NoScroll.svelte';
+
+  interface Props {
+    logoDark?: boolean;
+  }
+
+  let { logoDark = false }: Props = $props();
 
   const maxScroll = 30;
 	const minScale = 0.3;
@@ -54,7 +59,7 @@
 	class="header"
 	class:header-mobile-menu={mobileMenuOpened}
   class:header-minified={headerMinified}
-  class:logo-dark={$logoDark}
+  class:logo-dark={logoDark}
 >
 	<div class="center">
 		<div class="header__inner">	  
@@ -76,7 +81,19 @@
         <div class="header__logo-minified" class:visible={showMinifiedLogo}>{@html logoMinified}</div>
       </a>  
         
-			<MenuButton bind:opened={mobileMenuOpened} />
+			<div class="header__actions">
+				{#if !mobileMenuOpened}
+					<button
+						type="button"
+						class="header__contact hide-tablet-up"
+						aria-haspopup="dialog"
+						onclick={() => openPopupForm.set(true)}
+					>
+						contact
+					</button>
+				{/if}
+				<MenuButton bind:opened={mobileMenuOpened} />
+			</div>
 			<HeaderNav {mainNav} />
 		</div>
 	</div>
@@ -143,6 +160,29 @@
           transform: translateY(2rem);
         }
       }
+    }
+
+    &__actions {
+      display: flex;
+      gap: .6rem;
+    }
+
+    &__contact {
+      align-items: center;
+      appearance: none;
+      background-color: var(--black);
+      border: none;
+      border-radius: .3rem;
+      color: var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      font-weight: 700;
+      justify-content: center;
+      line-height: 1;
+      margin-bottom: .3rem;
+      min-height: 3.8rem;
+      padding: .9rem 1.3rem;
+      pointer-events: auto;
     }
 
     &__logo-container {

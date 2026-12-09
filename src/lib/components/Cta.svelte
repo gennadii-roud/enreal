@@ -1,6 +1,5 @@
 <script lang="ts">
-	import Button from '$lib/components/Button.svelte';
-	import openPopupForm from '$lib/stores/openPopupForm';
+	import Button from "$lib/components/Button.svelte";
 
 	interface Props {
 		text?: string;
@@ -10,8 +9,8 @@
 
 	let { text, button, nested = false }: Props = $props();
 
-	const parentTag = nested ? 'div' : 'section';
-	const parentClass = nested ? '' : 'section';
+	const parentTag = $derived(nested ? 'div' : 'section');
+	const parentClass = $derived(nested ? '' : 'section');
 </script>
 
 <svelte:element this={parentTag} class={`cta ${parentClass}`}>
@@ -23,7 +22,7 @@
 			{#if button && !nested}
 				<Button url={button.url} color={button.color}>{button.label}</Button>
 			{:else if button && nested}
-				<Button color={button.color} onclick={() => openPopupForm.set(true)}>{button.label}</Button>
+				<Button color={button.color} data-open-form>{button.label}</Button>
 			{/if}
 		</div>
 	</div>
@@ -75,11 +74,7 @@
 
     :global(.button) {
       margin-top: 2.3rem;
-      min-width: 31.2rem;
-
-      @media(max-width: 401px) {
-        min-width: 100%;
-      }
+      min-width: 20rem;
     }
   }
 </style>

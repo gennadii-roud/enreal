@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { v4 as uuid } from 'uuid';
 
   interface Props {
 	  inputType?: any;
@@ -9,14 +8,19 @@
 	  required?: boolean;
     error?: boolean;
 	  placeholder?: string;
+	  name?: string;
+	  autocomplete?: HTMLInputElement['autocomplete'];
+	  /** Shown (and announced) when error is true */
+	  errorText?: string;
   }
 
-  let { inputType, label, className, placeholder, value = $bindable(''), required, error }: Props = $props();
+  let { inputType, label, className, placeholder, name, autocomplete, errorText, value = $bindable(''), required, error }: Props = $props();
 
   const type = $derived(inputType?.toLowerCase());
   const visible = $derived(type && ['text', 'email', 'textarea', 'tel'].includes(type))
 
-	const id = uuid();
+	const id = $props.id();
+	const errorId = `${id}-error`;
 </script>
 
 {#if visible}
@@ -27,6 +31,7 @@
     {#if type === 'textarea'}
       <textarea
 				{id}
+				{name}
 				bind:value={value}
 				class="field__textarea"
 				{placeholder}
@@ -35,11 +40,18 @@
       <input
         {id}
 				{type}
+				{name}
+				{autocomplete}
 				bind:value={value}
         class="field__input"
         {required}
+				aria-invalid={error ? 'true' : undefined}
+				aria-describedby={error && errorText ? errorId : undefined}
 				{placeholder}
       />
+    {/if}
+    {#if error && errorText}
+      <div class="field__error" id={errorId}>{errorText}</div>
     {/if}
   </div>
 {/if}
@@ -64,6 +76,12 @@
 			}
 		}
 
+		&__error {
+			color: var(--error);
+			font-size: 1.4rem;
+			margin-top: .6rem;
+		}
+
 		&__input,
 		&__textarea {
       border: 1px solid currentColor;
@@ -84,6 +102,7 @@
 
 		&__input {
 			-moz-appearance: textfield;
+			appearance: textfield;
 			height: 5rem;
 
 			&::-webkit-outer-spin-button,

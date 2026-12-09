@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThankYou from '$lib/components/ThankYou.svelte';
+---
+
+<Layout title="Page not found - EnReal" description="The page you are looking for does not exist." noindex>
+	<ThankYou
+		title="Page not found"
+		text="The page may have moved. Try our <a href='/portfolio'>portfolio</a>, <a href='/prices'>prices</a> or one of our services: <a href='/conference'>conferences</a>, <a href='/brand-events'>brand events</a>, <a href='/diplomatic-events'>diplomatic events</a> and <a href='/fashion-shows'>fashion shows</a>."
+		link={{ url: '/', label: 'Back To Home Page' }}
+	/>
+</Layout>

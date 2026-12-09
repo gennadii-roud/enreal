@@ -9,6 +9,7 @@
 
   let { description, isPopular, coverage, includeList, additionalFeatures, note, label, message }: PackageCardProps = $props();
 
+  const groupId = $props.id();
   let selectedCoverageIndex = $state<number>(0);
   let selectedFeatures = $state<Set<string>>(new Set());
 
@@ -51,7 +52,7 @@
   function openRequestForm() {
     openPopupForm.set(true);
     requestData.set({
-      description,
+      description: description ?? null,
       totalPrice,
       coverage: coverage?.[selectedCoverageIndex] || null,
       additionalFeatures: additionalFeatures?.filter(feature => selectedFeatures.has(feature.name)) || []
@@ -89,13 +90,14 @@
 		{/if}
 
     {#if coverage && coverage.length > 0}
-      <div class="package-card__coverage">
+      <fieldset class="package-card__coverage">
+        <legend class="visually-hidden">{description} - coverage hours</legend>
         {#each coverage as item, i}
           <div class="package-card__coverage-item">
             <label>
               <input
                 type="radio"
-                name=""
+                name="coverage-{groupId}"
                 value={i}
                 bind:group={selectedCoverageIndex}
                 checked={i === 0}
@@ -105,7 +107,7 @@
             </label>
           </div>
         {/each}
-      </div>
+      </fieldset>
     {/if}
 
     {#if selectedIncludeList.length > 0}
@@ -119,8 +121,8 @@
 
   <div class="package-card__bottom">
     {#if additionalFeatures && additionalFeatures.length > 0}
-      <div class="package-card__feature-items">
-        <div class="package-card__feature-title">Possible add ons</div>
+      <fieldset class="package-card__feature-items">
+        <legend class="package-card__feature-title">Possible add-ons</legend>
 
         {#each additionalFeatures as feature}
           <div class="package-card__feature-item">
@@ -135,7 +137,7 @@
             </label>
           </div>
         {/each}
-      </div>
+      </fieldset>
     {/if}
     <Button onclick={openRequestForm}>check availability</Button>
   </div>
@@ -209,6 +211,14 @@
       margin-bottom: 1.4rem;
 		}
 
+    fieldset {
+      border: 0;
+      margin-left: 0;
+      margin-right: 0;
+      min-width: 0;
+      padding: 0;
+    }
+
     &__coverage {
       display: flex;
       flex-direction: column;
@@ -255,6 +265,8 @@
     }
 
     &__feature-title {
+      display: block;
+      width: 100%;
       border-bottom: 1px solid rgba(0, 0, 0, .2);
       font-style: italic;
       margin-bottom: 1.4rem;

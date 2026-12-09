@@ -1,0 +1,100 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { faq } from '$lib/data/faq';
+
+const faqItems = [
+	{
+		question: 'What do you focus on at conferences?',
+		answer:
+			'We focus on key moments that define the event - speakers, audience reactions, discussions, and the overall atmosphere - capturing how the conference unfolds.'
+	},
+	{
+		question: 'Do you only shoot large conferences?',
+		answer:
+			'No, we work with all scales - from small executive summits to large international expos. The approach stays the same regardless of size.'
+	},
+	{
+		question: 'How do you work during live sessions?',
+		answer:
+			'We work quietly in the background to avoid disrupting speakers or attendees. The goal is to stay present without being noticeable.'
+	},
+	faq.turnaround,
+	{
+		question: 'Can you work across multi-day conferences?',
+		answer:
+			'Yes, we regularly cover multi-day events and adjust coverage to ensure continuity across all sessions and activities.'
+	},
+	{
+		question: 'What is included in the final delivery?',
+		answer:
+			'All packages include professionally selected and edited photos and/or videos depending on the chosen format, delivered in high quality and ready for use in marketing, PR, and social media.'
+	},
+	{
+		question: 'Can the coverage be adapted to the event schedule?',
+		answer:
+			'Yes, we adapt to the conference or event program to ensure we don’t miss key sessions, speakers, and important moments throughout the schedule.'
+	},
+	faq.europe
+];
+---
+
+<ServicePage
+	path="/conference"
+	title="Conference Photography & Videography in Europe - EnReal"
+	description="Conference photography and videography across Europe from €950. Keynotes, audience and networking, a same-day reel and edited photos within three days."
+	ogImage="conference"
+	breadcrumb="Conference photography"
+	serviceName="Conference photography & videography"
+	serviceType="Conference photography and videography"
+	hero={{
+		title: 'Conference<br> photography & videography in Europe',
+		text: '<p>Professional photo and video coverage of conferences across Europe.</p><p>We document how conferences actually unfold.</p><p>Speakers. Audience. Space. The rhythm of the day.</p>',
+		image: { src: '/images/service-hero-image-conference.webp', alt: 'Conference audience and stage photographed by EnReal' }
+	}}
+	cta="Create a clear visual record of your conference through photography and videography. <i>Focused on key moments, speakers, interactions, and the overall atmosphere as it unfolds naturally.</i>"
+	sections={[
+		{
+			title: 'Conference<br> photography',
+			image: { src: '/images/service-conference-image-01.webp', alt: 'Keynote speaker photographed during a conference session' },
+			text: `
+				<p>We understand the fast pace of conferences. That’s why we focus on photography that delivers clarity, speed, and consistency.</p>
+				<ul>
+					<li>Edited photos within three days, 30 express photos within 12 hours on request</li>
+					<li>Discreet, professional photographers who blend into your event</li>
+					<li>Consistent, brand-aligned imagery across multi-day or multi-location events</li>
+					<li>Flexible coverage from intimate executive summits to large-scale expos</li>
+				</ul>
+				<p>Photography that works in real time and after the event. Built for teams who move fast.</p>
+			`
+		},
+		{
+			title: 'Conference<br> videography',
+			image: { src: '/images/service-conference-image-02.webp', alt: 'Videographer filming a conference panel' },
+			text: `
+				<p>We provide structured video coverage of conferences across Europe. That’s why we focus on videography that delivers clarity, consistency, and control.</p>
+				<p>We capture keynote presentations, audience interaction, and the natural flow of the event in a clear, structured format. From live moments to full event coverage, our videography provides a complete visual record for marketing, PR, and internal use.</p>
+				<p>Consistent, reliable video coverage wherever your event takes place.</p>
+			`
+		},
+		{
+			title: 'How we cover<br> a conference',
+			image: { src: '/images/cases/zscaler/zscaler-21.webp', alt: 'Zscaler conference in Stockholm, Sweden, photographed by EnReal' },
+			text: `
+				<p>Before the event we go through the programme with you and mark what has to be covered: keynotes, panels, sponsors, award moments and the people your team needs photographed.</p>
+				<p>On the day the photographer moves between the stage, the audience and the networking areas, so you get speakers and reactions as well as the atmosphere in the hallways. The videographer records the keynotes and short interviews with speakers and attendees.</p>
+				<p>Video packages include a vertical reel delivered on the same day, so your team can post while the conference is still running. The full edited gallery follows within three days: 150+ photos for four hours of coverage, 350+ for eight hours and 500+ for twelve.</p>
+			`
+		},
+		{
+			title: 'Conferences we’ve<br> covered in Europe',
+			image: { src: '/images/cases/tanium/tanium-18.webp', alt: 'Tanium conference in Frankfurt, Germany, photographed by EnReal' },
+			text: `
+				<p>Recent conference work includes Dell and Qualcomm at Mobile World Congress 2025 in Barcelona, Meta at ICLR in Vienna, ICEF Digital Day in Berlin, and events for Zscaler in Stockholm, Tanium in Frankfurt, LSX in Basel and DXG Wolters Kluwer in Geneva.</p>
+				<p>We are based in Prague and travel to conferences anywhere in Europe. Travel costs are already included in every package, so a conference in Lisbon or Warsaw costs the same as one in Prague.</p>
+				<p><a href="/portfolio">See the full portfolio</a> or <a href="/prices">compare packages</a>.</p>
+			`
+		}
+	]}
+	packagesCta="We document conferences across Europe with a focus on clarity and natural rhythm. <i>Keynotes, participant conversations, and real moments - all captured without interference.</i>"
+	{faqItems}
+/>

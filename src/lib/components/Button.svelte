@@ -7,6 +7,7 @@
 		className?: string;
 		tabindex?: number | undefined;
 		onclick?: ((e: MouseEvent) => void) | (() => void);
+		[key: `data-${string}`]: unknown;
 	}
 
 	let {
@@ -18,6 +19,7 @@
 		targetBlank = false,
 		tabindex,
 		onclick,
+		...rest
 	}: Props = $props();
 
 	let attributes = $derived.by(() => {
@@ -36,11 +38,14 @@
 	});
 
 	const tag = $derived(attributes?.href ? 'a' : 'button')
+	const type = $derived(tag === 'button' ? 'button' : undefined)
 </script>
 
 <svelte:element
 	this={tag || 'button'}
+	{type}
 	{...attributes}
+	{...rest}
 	onclick={onclick}
 	class={`button button--${color} ${className || ''}`}
 >	
@@ -106,40 +111,16 @@
 		&--black {
 			background-color: var(--black);
 			color: var(--white);
-
-			&:not(:disabled),
-			&:not(.disabled) {
-				&:hover,
-				&:focus {
-					
-				}
-			}
 		}
 
 		&--white {
       background-color: var(--white);
 			color: var(--black);
-
-			&:not(:disabled),
-			&:not(.disabled) {
-				&:hover,
-				&:focus {
-					
-				}
-			}
 		}
 
 		&--transparent {
 			background-color: transparent;
 			color: var(--black);
-
-			&:not(:disabled),
-			&:not(.disabled) {
-				&:hover,
-				&:focus {
-					
-				}
-			}
 		}
 	}
 </style>

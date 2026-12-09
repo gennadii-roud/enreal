@@ -1,3 +1,4 @@
+/** @type {MainNavProps[]} */
 export const mainNav = [
 	{
 		labelMobile: 'View our work',

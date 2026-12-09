@@ -6,11 +6,16 @@
 	let { onclick }: Props = $props();
 </script>
 
-<div class="close-btn" onclick={onclick}></div>
+<button type="button" class="close-btn" aria-label="Close" {onclick}></button>
 
 <style lang="scss">
   .close-btn {
+		appearance: none;
+		background: none;
+		border: none;
 		color: var(--black);
+		display: block;
+		padding: 0;
     cursor: pointer;
     height: 3rem;
     position: relative;

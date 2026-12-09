@@ -1,0 +1,89 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { faq } from '$lib/data/faq';
+
+const faqItems = [
+	{
+		question: 'What do you cover at brand events?',
+		answer:
+			'At brand events, we focus on engaging, shareable moments that turn attendees into active participants - capturing how people experience and interact with the brand in real time.'
+	},
+	{
+		question: 'Can the content be used for ads and social media?',
+		answer: 'Yes, all materials are suitable for social media, advertising campaigns, and internal communication.'
+	},
+	{
+		question: 'How do you approach brand events on site?',
+		answer: 'We observe real interactions between people and the brand and capture authentic reactions without staging.'
+	},
+	faq.turnaround,
+	{
+		question: 'What do you focus on at brand events?',
+		answer:
+			'We focus on the key moments that define the brand experience - presentations, audience reactions, and interactions - capturing how people engage with the brand in real time.'
+	},
+	faq.europe
+];
+---
+
+<ServicePage
+	path="/brand-events"
+	title="Brand Event Photography & Videography in Europe - EnReal"
+	description="Brand event and product launch photography and videography across Europe. Same-day reels, edited photos within three days, travel included."
+	ogImage="brandEvents"
+	breadcrumb="Brand event photography"
+	serviceName="Brand event photography & videography"
+	serviceType="Brand event photography and videography"
+	hero={{
+		title: 'Brand event photography & videography across Europe',
+		text: '<p>Coverage of brand activations, product launches, and marketing events through photography and videography.</p> <p>Focused on key moments, audience interaction, and brand presence - delivered with consistency and a clean visual style.</p>',
+		image: { src: '/images/service-hero-image-brand-events.webp', alt: 'Guests at a brand activation photographed by EnReal' }
+	}}
+	cta="Capture brand events through photography and videography. <i>Consistent coverage that reflects the tone and identity of your brand.</i>"
+	sections={[
+		{
+			title: 'Brand event photography',
+			image: { src: '/images/service-brand-events-image-01.webp', alt: 'Product launch photographed at a brand event' },
+			text: `
+				<p>We understand the fast-moving nature of brand events and activations. That’s why we focus on photography that delivers speed, clarity, and consistency.</p>
+				<ul>
+					<li>Edited photos within three days, 30 express photos within 12 hours for social media, campaigns, and PR</li>
+					<li>Discreet, professional photographers who work quietly within your brand environment</li>
+					<li>Consistent, brand-aligned visuals across multi-day activations and multiple locations</li>
+					<li>Flexible coverage - from intimate influencer gatherings to large-scale experiential events</li>
+				</ul>
+				<p>Photography built to support active campaigns and fast decision-making.</p>
+			`
+		},
+		{
+			title: 'Brand event videography',
+			image: { src: '/images/service-brand-events-image-02.webp', alt: 'Videographer filming guests at a brand event' },
+			text: `
+				<p>Your brand event requires more than documentation. It requires complete photo and video coverage.</p>
+				<p>We focus on capturing product launches, activations, and live audience interactions as they happen. From structured brand moments to real engagement on the ground, our videography provides a reliable visual record for marketing, social media, and campaign use.</p>
+				<p>Whether your activation takes place in Berlin, Paris, Amsterdam, or a smaller city off the radar, we’ve got it covered. We work across all EU countries. No additional travel costs. No hidden fees. No logistical friction.</p>
+				<p>Consistent, high-quality video coverage wherever your brand appears.</p>
+			`
+		},
+		{
+			title: 'How we work<br> at brand events',
+			image: { src: '/images/cases/redken/redken-23.webp', alt: 'Redken brand event in Berlin, Germany, photographed by EnReal' },
+			text: `
+				<p>We start with your brief: the products, people and partners that need to be seen, and where the content will be used - press, website, paid social or internal channels.</p>
+				<p>On site we capture the set-up and the details before guests arrive, the product moments and speeches, and above all how people react to the brand. We don’t stage scenes; we look for the moments that happen anyway and frame them well.</p>
+				<p>For campaigns that run during the event, the express add-on delivers 30 edited photos within 12 hours and video packages include a vertical reel on the same day. The full edited selection follows within three days, ready for PR, websites and ads.</p>
+			`
+		},
+		{
+			title: 'Brand events<br> across Europe',
+			image: { src: '/images/cases/usercentrics/usercentrics-10.webp', alt: 'Usercentrics event in Prague, Czech Republic, photographed by EnReal' },
+			text: `
+				<p>We have covered brand events for Redken and GE Vernova in Berlin, Usercentrics and WHIEDA’s first year in Europe in Prague, Betby at ICE in Barcelona, and DHL and Avalanche in Istanbul.</p>
+				<p>We are based in Prague and travel to activations anywhere in Europe. Travel costs are included in every package, so the price stays the same wherever your brand is.</p>
+				<p><a href="/portfolio">See the full portfolio</a> or <a href="/prices">compare packages</a>.</p>
+			`
+		}
+	]}
+	packagesCta="We document what happens during real events. <i>No staging, just real moments as they unfold on site.</i>"
+	{faqItems}
+/>

@@ -1,8 +1,16 @@
 name = "enreal"
 compatibility_date = "2026-04-14"
 
-main = ".svelte-kit/cloudflare/_worker.js"
+# Static site from `astro build` + a small Worker for the contact form (worker/index.ts).
+# Requests to /api/* run the Worker first; everything else is served straight from ./dist.
+main = "worker/index.ts"
 
 [assets]
-directory = ".svelte-kit/cloudflare"
+directory = "./dist"
 binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+# Secret (set once with `npx wrangler secret put RESEND_API_KEY`):
+# RESEND_API_KEY

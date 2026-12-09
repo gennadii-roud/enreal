@@ -1,0 +1,97 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+
+const faqItems = [
+	{
+		question: 'What do you cover during fashion events?',
+		answer:
+			'We cover runway shows, backstage moments, designer presentations, fittings, front-row guests, and afterparties, focusing on both energy and detail.'
+	},
+	{
+		question: 'Do you work during fashion week schedules?',
+		answer:
+			'Yes, we are experienced with fast-paced fashion week environments and adapt to tight schedules, multiple shows, and quick turnarounds.'
+	},
+	{
+		question: 'Can you shoot backstage as well as runway?',
+		answer: 'Yes, we cover both backstage preparation and runway shows to capture the full story behind the collection.'
+	},
+	{
+		question: 'Do you provide fast delivery for press and media?',
+		answer:
+			'Yes. With the express add-on, 30 edited photos are delivered within 12 hours for press and social media, and video packages include a vertical reel on the same day. The full gallery follows within three days.'
+	},
+	{
+		question: 'Do you travel across Europe for fashion events?',
+		answer:
+			'Yes, we cover fashion events across Europe including Paris, Milan, Berlin, Amsterdam, and emerging fashion locations. Travel costs are included in every package.'
+	},
+	{
+		question: 'What makes your approach different for fashion events?',
+		answer:
+			'We focus on atmosphere and narrative - capturing not just the runway, but the full experience of the collection and its environment.'
+	}
+];
+---
+
+<ServicePage
+	path="/fashion-shows"
+	title="Fashion Show Photography & Videography in Europe - EnReal"
+	description="Runway, backstage and fashion week photography and videography across Europe. Editorial images, same-day reels and express delivery for press."
+	ogImage="fashionShows"
+	breadcrumb="Fashion show photography"
+	serviceName="Fashion show photography & videography"
+	serviceType="Fashion show photography and videography"
+	hero={{
+		title: 'Fashion show photography & videography across Europe',
+		text: '<p>Professional photo and video coverage of fashion shows, backstage moments, presentations, and fashion week events across Europe.</p>',
+		image: { src: '/images/service-hero-image-fashion-shows.webp', alt: 'Model on the runway at a fashion show photographed by EnReal' }
+	}}
+	cta="Focused on capturing style, movement, and atmosphere as they happen, <i>with precise and consistent visual coverage.</i>"
+	sections={[
+		{
+			title: 'Fashion show photography',
+			image: { src: '/images/service-fashion-shows-image-01.webp', alt: 'Runway look photographed at a fashion show' },
+			text: `
+				<p>We understand the fast pace and high standards of fashion shows. That’s why we focus on photography that delivers speed, precision, and editorial consistency.</p>
+				<ul>
+					<li>30 express photos within 12 hours for media, press, and social platforms</li>
+					<li>Discreet, professional photographers experienced in runway and backstage environments</li>
+					<li>Consistent, editorial-quality imagery aligned with your brand and collection</li>
+					<li>Flexible coverage from backstage preparations to runway highlights and afterparties</li>
+				</ul>
+				<p>Photography that supports both immediate publication and long-term brand use.</p>
+			`
+		},
+		{
+			title: 'Fashion show videography',
+			image: { src: '/images/service-fashion-shows-image-02.webp', alt: 'Backstage preparation filmed before a fashion show' },
+			text: `
+				<p>Fashion shows require more than coverage. They require structured video documentation with a clear visual identity.</p>
+				<p>We capture runway presentations, backstage preparation, front-row reactions, and the full atmosphere of your show. From motion on the runway to detail-driven backstage energy, our videography provides a complete visual record of your collection for media, campaigns, and brand communication.</p>
+				<p>Whether your show takes place in Paris, Milan, Berlin, or an emerging fashion destination, we’ve got you covered. We work across all EU countries. No additional travel costs. No hidden fees. No logistical complexity.</p>
+				<p>Consistent, high-quality video coverage wherever your show happens.</p>
+			`
+		},
+		{
+			title: 'How we cover<br> a show',
+			image: { src: '/images/image-content-04.webp', alt: 'Fashion show runway photographed by EnReal' },
+			text: `
+				<p>Shows move fast, so we plan positions with you before the doors open: a fixed spot at the end of the runway for full-length looks, and - with a second photographer - another angle for movement and detail.</p>
+				<p>We arrive early for backstage: hair, make-up, fittings and the last checks before the first look. After the show we stay for the guests, the designer’s walk and the afterparty, so the gallery tells the whole story of the collection, not only the runway.</p>
+				<p>Video follows the same plan, with a vertical reel on the same day for social media and an aftermovie that shows the collection, the guests and the room.</p>
+			`
+		},
+		{
+			title: 'Our background<br> in fashion',
+			image: { src: '/images/team-image-02.webp', alt: 'Dina Deykun, EnReal co-founder and photographer' },
+			text: `
+				<p>Dina Deykun, one of our founders, worked as lead photographer for fashion brands before EnReal, and Anton Filonenko has covered fashion shows and international productions across Europe.</p>
+				<p>That background is why we treat a show as editorial work: light, movement and styling come first, and every look is photographed so it can be used by the brand, the press and the people who made it.</p>
+				<p>We are based in Prague and travel to shows anywhere in Europe, with travel costs included. <a href="/about">Meet the team</a> or <a href="/prices">compare packages</a>.</p>
+			`
+		}
+	]}
+	packagesCta="We follow the flow of fashion events. <i>Movement, details, and atmosphere without interruption - captured as it happens.</i>"
+	{faqItems}
+/>

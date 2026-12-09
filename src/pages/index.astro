@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cta from '$lib/components/Cta.svelte';
+import Faq from '$lib/components/Sections/Faq/Faq.svelte';
+import Feedback from '$lib/components/Sections/Feedback/Feedback.svelte';
+import HeroMain from '$lib/components/Sections/HeroMain/HeroMain.svelte';
+import ImageContent from '$lib/components/Sections/ImageContent/ImageContent.svelte';
+import Logos from '$lib/components/Sections/Logos/Logos.svelte';
+import MediaGallery from '$lib/components/Sections/MediaGallery/MediaGallery.svelte';
+import Packages from '$lib/components/Sections/Packages/Packages.svelte';
+
+import { packagesData } from '$lib/data/packagesData';
+import { faqItems, feedbackCard, imageContentItems, logoItems, mediaGalleryItems, testimonials } from '$lib/data/home';
+import { withImageSizes } from '$lib/server/imageSizes';
+import { faqSchema } from '$lib/seo/schema';
+
+const [logos, gallery, card, imageContent] = await Promise.all([
+	withImageSizes(logoItems),
+	withImageSizes(mediaGalleryItems),
+	withImageSizes(feedbackCard),
+	withImageSizes(imageContentItems)
+]);
+---
+
+<Layout
+	title="Event Photography & Videography Studio in Europe - EnReal"
+	description="Prague-based event photography and videography studio covering conferences, brand events, diplomatic events and fashion shows across Europe."
+	ogImage="home"
+	preloadImage="/videos/posters/main-video.webp"
+	schema={[faqSchema(faqItems)]}
+>
+	<HeroMain
+		video={{ src: '/videos/main-video.mp4' }}
+		title="We’re an event <br> photography and videography <br> studio in Europe"
+		text="Based in Prague, we cover photography and videography for events across Europe. We work with what’s already there: light, space, people - capturing key moments and details as they happen. Just clear and consistent documentation of the event."
+	/>
+	<Logos text="Clients we’ve worked with" items={logos} />
+	<Cta
+		text="We create photo and video for conferences, brand events, diplomatic meetings, and fashion shows. <i>Clear documentation without unnecessary effects - key moments, atmosphere, and the people who matter.</i>"
+	/>
+	<MediaGallery client:visible title="FILMS + PHOTO" items={gallery} />
+	<Feedback client:visible {card} {testimonials} />
+	<Cta
+		text="We work with events at every scale - from intimate gatherings to large productions - anywhere in Europe. <i>Recently in Berlin, Barcelona, Vienna, Geneva, Stockholm, Athens and Istanbul, with travel included in every package.</i>"
+		button={{ url: '/portfolio', label: 'view all work', color: 'transparent' }}
+	/>
+	<ImageContent items={imageContent} />
+	<Packages
+		client:visible
+		videoUrl="/videos/blur.mp4"
+		titleLeft={true}
+		title="Packages"
+		text="Our pricing stays consistent - regardless of venue, background, or location."
+		note="Custom packages available on request"
+		cards={packagesData}
+		ctaText="Create unforgettable moments. <i>Preserve the feeling, the atmosphere, and the energy of the day - not just the timeline.</i>"
+		ctaButton={{ url: '#', label: 'check availability', color: 'white' }}
+	/>
+	<Faq client:visible title="Your questions answered" items={faqItems} />
+</Layout>
