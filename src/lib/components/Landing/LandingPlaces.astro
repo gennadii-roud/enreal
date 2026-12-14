@@ -1,0 +1,161 @@
+---
+// "Where we work": a card for every city that has its own landing page (/locations/<slug>), the other cities
+// from the portfolio as a line of text, and a link to the locations hub. Built from the portfolio data
+// (src/lib/server/locations.ts), so a new city page shows up here by itself.
+import Image from '$lib/components/Image.svelte';
+import { videoPoster } from '$lib/server/cases';
+import { withImageSizes } from '$lib/server/imageSizes';
+import { getLocations } from '$lib/server/locations';
+
+interface Props {
+	heading?: string;
+	text?: string;
+}
+
+const {
+	heading = 'Where we work',
+	text = 'The same team travels to your event anywhere in Europe, with travel included in every package. These cities have their own page with the venues and events we have covered there.'
+} = Astro.props;
+
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
+
+const cities = (await getLocations()).flatMap((country) => country.cities);
+const withPage = cities.filter((city) => city.url);
+const others = cities.filter((city) => !city.url && !city.countryWide).map((city) => city.name);
+
+// Each card shows the cover of the city's first case (or its video poster)
+const images = await withImageSizes(
+	withPage.map((city) => {
+		const item = city.cases[0];
+		return {
+			src: (item.type === 'video' ? videoPoster(item.video?.src) : item.image?.src) ?? '',
+			alt: `${item.title}, ${city.name}`
+		};
+	}) as ImageAttributes[]
+);
+---
+
+{
+	withPage.length > 0 && (
+		<section class="landing-places section">
+			<div class="center">
+				<div class="landing-places__top">
+					<h2 class="landing-heading">{heading}</h2>
+					<p class="landing-places__text">{text}</p>
+				</div>
+				<ul class="landing-places__list">
+					{withPage.map((city, i) => (
+						<li>
+							<a href={city.url} class="landing-places__card">
+								<div class="landing-places__image">
+									<Image data={images[i]} sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw" className="full-image" />
+								</div>
+								<h3 class="landing-places__city">{city.name}</h3>
+								<span class="landing-places__meta">
+									{city.country} · {plural(city.cases.length, 'project')}
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+				<p class="landing-places__more">
+					{others.length > 0 && <span>Also in {others.join(', ')} and more. </span>}
+					<a href="/locations" class="landing-link">
+						All locations →
+					</a>
+				</p>
+			</div>
+		</section>
+	)
+}
+
+<style lang="scss">
+	.landing-places {
+		&__top {
+			display: grid;
+			gap: 2rem;
+			margin-bottom: 3rem;
+
+			.landing-heading {
+				margin-bottom: 0;
+			}
+
+			@include media(laptop-up) {
+				align-items: start;
+				column-gap: 6rem;
+				grid-template-columns: minmax(0, 1fr) auto;
+				margin-bottom: 5rem;
+			}
+		}
+
+		&__text {
+			line-height: 1.4;
+			max-width: 42rem;
+		}
+
+		&__list {
+			display: grid;
+			gap: 3rem 1.5rem;
+			grid-template-columns: repeat(2, 1fr);
+			list-style: none;
+			padding: 0;
+
+			@include media(tablet-up) {
+				grid-template-columns: repeat(3, 1fr);
+			}
+
+			@include media(laptop-up) {
+				grid-template-columns: repeat(6, 1fr);
+			}
+		}
+
+		&__card {
+			display: grid;
+			gap: 0.4rem;
+		}
+
+		&__image {
+			aspect-ratio: 4 / 3;
+			border-radius: 0.5rem;
+			margin-bottom: 0.8rem;
+			overflow: hidden;
+
+			:global(img) {
+				transition: transform 0.6s ease;
+			}
+		}
+
+		&__city {
+			font-size: var(--fs-l);
+			font-weight: 500;
+			line-height: 1.15;
+		}
+
+		&__meta {
+			color: var(--grey);
+			font-size: var(--fs-xs);
+		}
+
+		&__more {
+			color: var(--grey);
+			font-size: var(--fs-s);
+			line-height: 1.4;
+			margin-top: 3rem;
+
+			.landing-link {
+				color: var(--black);
+			}
+		}
+
+		@media (hover: hover) {
+			&__card:hover &__image :global(img) {
+				transform: scale(1.04);
+			}
+
+			&__card:hover &__city {
+				text-decoration: underline;
+				text-underline-offset: 0.12em;
+			}
+		}
+	}
+</style>

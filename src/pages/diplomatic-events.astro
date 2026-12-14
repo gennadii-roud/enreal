@@ -30,72 +30,99 @@ const faqItems = [
 	{
 		question: 'Do you travel across Europe for diplomatic assignments?',
 		answer:
-			'Yes, we are based in Prague and work across Europe depending on the assignment, including official state and institutional events. Travel costs are included in every package.'
+			'Yes, we work across Europe, including official state and institutional events. Travel costs are included in every package, so the price is the same wherever the event takes place.'
 	}
 ];
 ---
 
 <ServicePage
 	path="/diplomatic-events"
-	title="Diplomatic Event Photography & Videography in Europe - EnReal"
-	description="Discreet photography and videography for embassies, ministries and international organisations across Europe. Protocol-aware coverage from Prague."
+	title="Diplomatic Event Photography & Video in Europe - EnReal"
+	description="Discreet photography and videography for embassies, ministries and international organisations across Europe. Protocol-aware coverage, travel included."
 	ogImage="diplomaticEvents"
 	breadcrumb="Diplomatic event photography"
 	serviceName="Diplomatic event photography & videography"
 	serviceType="Diplomatic and institutional event photography and videography"
 	hero={{
-		title: 'Diplomatic event photography & videography across Europe',
-		text: '<p>Diplomatic meetings, official ceremonies, high-level summits, and institutional events through photography and videography.</p>',
+		title: 'Diplomatic event photography and videography in Europe',
+		intro:
+			'We photograph and film receptions, national days, conferences and cultural programmes for embassies and international organisations across Europe. Recent work includes the Korean Embassy and the Embassy of Mexico in Prague, UNICEF in the Czech Republic and WOAH in Geneva. Protocol comes first.',
 		image: { src: '/images/service-hero-image-diplomatic-events.webp', alt: 'Official diplomatic reception photographed by EnReal' }
 	}}
-	cta="We create photo and video coverage of diplomatic events across Europe. <i>Capture what happened. Keep the context. Preserve the moment. So you remember the event - not just the protocol.</i>"
-	sections={[
-		{
-			title: 'Diplomatic <br>photography',
-			image: { src: '/images/service-diplomatic-events-image-01.webp', alt: 'Diplomats at an official meeting photographed by EnReal' },
-			text: `
-				<p>We understand the sensitivity, protocol, and structure of diplomatic environments. That’s why we focus on photography that delivers accuracy, discretion, and consistency.</p>
-				<ul>
-					<li>Discreet, highly professional photographers experienced in formal settings</li>
-					<li>Strict respect for protocol, hierarchy, and restricted access environments</li>
-					<li>Careful, non-intrusive coverage of key moments and official interactions</li>
-					<li>Reliable, consistent imagery suitable for institutional use, archives, and official communications</li>
-				</ul>
-				<p>Photography that documents without disruption, and preserves the integrity of the event.</p>
-			`
-		},
-		{
-			title: 'Diplomatic <br>videography',
-			image: { src: '/images/service-diplomatic-events-image-02.webp', alt: 'Videographer filming an official ceremony' },
-			text: `
-				<p>Diplomatic events require more than recording. They require precise video coverage with full respect for protocol and context.</p>
-				<p>We focus on capturing official meetings, ceremonies, receptions, and bilateral engagements as they happen. Structured coverage that reflects the formality and significance of each moment, delivered with discretion and control.</p>
-				<p>Whether your event takes place in major capitals or smaller institutional venues, we work across Europe. No unnecessary complexity. No operational friction. No disruptions.</p>
-				<p>Consistent, high-quality video coverage aligned with diplomatic and institutional standards.</p>
-			`
-		},
-		{
-			title: 'How we work<br> in official settings',
-			image: {
-				src: '/images/cases/korean-embassy-in-czech-republic/korean-embassy-in-czech-republic-50.webp',
-				alt: 'Event at the Korean Embassy in the Czech Republic, photographed by EnReal'
+	coverage={{
+		heading: 'What we cover for embassies and organisations',
+		items: [
+			{
+				title: 'Receptions and national days',
+				image: { src: '/images/cases/korean-embassy-in-czech-republic/korean-embassy-in-czech-republic-16.webp', alt: 'Speech at the Korean Embassy reception in Prague' },
+				text: 'Arrivals, greetings, speeches, toasts and the cultural programme. We photographed the Korean Embassy’s evening reception in a historic hall in Prague in 2025: each speech from the floor, overview shots of the full hall, then the guests and the craft workshop.',
+				case: 'korean-embassy-in-czech-republic'
 			},
-			text: `
-				<p>Before the event we confirm the programme, your protocol contact and any access requirements, and agree which moments must be covered: arrivals, greetings, speeches, signings and official group photos.</p>
-				<p>During the event we keep to the agreed positions, stay out of the principals’ sightlines and follow the protocol officer’s lead. If a moment is closed to cameras, it stays closed.</p>
-				<p>Images for press releases and official channels can be ready within 12 hours with the express add-on. The full edited set follows within three days, organised for your archive and communications team.</p>
-			`
-		},
-		{
-			title: 'Institutional events<br> we’ve covered',
-			image: { src: '/images/cases/the-civics-innovation-hub/the-civics-innovation-hub-19.webp', alt: 'The Civics Innovation Hub event in Gdańsk, Poland, photographed by EnReal' },
-			text: `
-				<p>Our institutional work includes events for the Korean Embassy in the Czech Republic, projects for UNICEF across the Czech Republic, WOAH in Geneva, and The Civics Innovation Hub at the European Solidarity Centre in Gdańsk.</p>
-				<p>We are based in Prague and travel to official events anywhere in Europe, with travel costs included in every package.</p>
-				<p><a href="/portfolio">See the full portfolio</a> or <a href="/prices">compare packages</a>.</p>
-			`
-		}
-	]}
+			{
+				title: 'International conferences',
+				image: { src: '/images/cases/woah/woah-16.webp', alt: 'Panel at the WOAH Global Conference on Biological Threat Reduction in Geneva' },
+				text: 'Plenaries, panels and side sessions with delegations from many countries, photographed so speakers and their roles are clear. We covered WOAH’s Global Conference on Biological Threat Reduction in Geneva in October 2025.',
+				case: 'woah'
+			},
+			{
+				title: 'UN agencies and non-profits',
+				image: { src: '/images/cases/unicef/unicef-18.webp', alt: 'UNICEF event in the Czech Republic' },
+				text: 'Conferences, workshops and public events for humanitarian organisations. We have photographed events for UNICEF across the Czech Republic since 2024, including the CESTY conference on refugee youth and the Czech labour market.',
+				case: 'unicef'
+			},
+			{
+				title: 'Study trips and civic programmes',
+				image: { src: '/images/cases/the-civics-innovation-hub/the-civics-innovation-hub-17.webp', alt: 'CIVIC SCOUTS AT WORK study trip at the European Solidarity Centre in Gdańsk' },
+				text: 'Small groups, site visits and workshops over several days. We photographed the CIVIC SCOUTS AT WORK study trip by THE CIVICS Innovation Hub at the European Solidarity Centre in Gdańsk in October 2024.',
+				case: 'the-civics-innovation-hub'
+			},
+			{
+				title: 'Cultural programmes abroad',
+				image: { src: '/images/cases/caligula-ivan-franko-theatre/caligula-ivan-franko-theatre-25.webp', alt: 'Caligula by the Ivan Franko National Theatre at Divadlo Komedie, Prague' },
+				text: 'Theatre, music and exhibitions that present a country abroad. We photographed Caligula by the Ivan Franko National Theatre of Kyiv at Divadlo Komedie in Prague, part of the Month of Ukraine festival in March 2025.',
+				case: 'caligula-ivan-franko-theatre'
+			}
+		]
+	}}
+	gallery={{ heading: 'Our diplomatic and institutional work', cases: ['korean-embassy-in-czech-republic', 'woah', 'the-civics-innovation-hub'] }}
+	feedbackCase="unicef"
+	steps={{
+		heading: 'How we work in official settings',
+		items: [
+			{
+				icon: 'list',
+				title: 'Programme and protocol',
+				text: 'Before the event we confirm the programme, your protocol contact and any access requirements, and agree which moments must be covered: arrivals, greetings, speeches, signings and group photos.'
+			},
+			{
+				icon: 'shield',
+				title: 'Discreet on the day',
+				text: 'We keep to the agreed positions, stay out of the principals’ sightlines and follow the protocol officer’s lead. If a moment is closed to cameras, it stays closed.'
+			},
+			{
+				icon: 'clock',
+				title: 'Ready for the press',
+				text: 'Images for press releases and official channels within 12 hours with the express add-on. The full edited set follows within three days, organised for your archive and communications team.'
+			},
+			{
+				icon: 'chat',
+				title: 'Captions agreed',
+				text: 'Captions and publishing rules are agreed in advance, so names, titles and the order of guests are right before anything is published.'
+			}
+		]
+	}}
+	highlight={{
+		label: 'From our insights',
+		title: 'A thank-you from the Ambassador of Mexico',
+		image: { src: '/images/insights/mexican-independence-day-prague.webp', alt: 'Mariachi band at the Mexican Independence Day reception at Kaiserštejn Palace, Prague' },
+		text: 'On 14 September 2026 the Embassy of Mexico in the Czech Republic celebrated the 216th anniversary of Mexican Independence at Kaiserštejn Palace in Prague. A few weeks later the Ambassador, Berenice Díaz Ceballos, wrote to thank us for the way the photos captured the atmosphere, emotions and special moments of the evening.',
+		link: { url: '/insights/mexican-independence-day-prague', label: 'Read the letter' }
+	}}
 	packagesCta="Quiet coverage of diplomatic events across Europe. <i>Focused on protocol, precision, and timing of key official moments as they unfold.</i>"
-	{faqItems}
+	more={{
+		heading: 'More institutional and conference work',
+		cases: ['caligula-ivan-franko-theatre', 'dxg-wolters-kluwer', 'ge-vernova', 'lsx']
+	}}
+	faq={{ title: 'FAQ: diplomatic event photography', items: faqItems }}
+	ctaText="Planning a reception, a national day or an official visit? Send us the date, the venue and your protocol contact, and we'll check our availability and send a quote with travel already included."
 />

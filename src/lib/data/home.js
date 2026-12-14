@@ -19,7 +19,7 @@ export const logoItems = [
 ];
 
 /** @type {MediaCardProps[]} */
-export const mediaGalleryItems = [findCase('DHL'), findCase('Icef Digital Day Berlin'), findCase('Avalanche')];
+export const mediaGalleryItems = [findCase('DHL'), findCase('ICEF Digital Day Berlin'), findCase('Avalanche')];
 
 export const feedbackCard = findCase('Woah');
 
@@ -73,6 +73,7 @@ export const faqItems = [
 			'We stay unobtrusive and work in the background. The goal is to capture atmosphere, interactions, and key moments without interrupting the flow of the event.'
 	},
 	faq.turnaround,
+	faq.leadTime,
 	{
 		question: 'Can you adapt to different event formats?',
 		answer:
@@ -80,20 +81,46 @@ export const faqItems = [
 	}
 ];
 
+// Real client words: Google reviews (trimmed to one or two sentences, … marks a cut) and the Ambassador of Mexico's letter
+const GOOGLE_REVIEWS = 'https://maps.google.com/?cid=8178046344021146119';
+const googleReview = { label: 'Google review', url: GOOGLE_REVIEWS };
+
+/** @type {TestimonialsProps[]} */
 export const testimonials = [
 	{
 		quote:
-			'Thank you for the photos! We barely noticed you working, yet the result exceeded expectations. The atmosphere of the conference was captured perfectly.',
-		author: 'Anna, Conference Organizer'
+			'I was very pleased with your work and truly appreciated the way you captured the atmosphere, emotions, and special moments of the evening.',
+		author: 'Berenice Díaz Ceballos, Ambassador of Mexico to the Czech Republic',
+		source: { label: 'Letter of thanks', url: '/insights/mexican-independence-day-prague' }
 	},
 	{
 		quote:
-			'The team was present all evening but never intrusive. The shots from our brand event feel natural and alive. Exactly what we needed for PR.',
-		author: 'Maria, Marketing Manager'
+			'We highly appreciate the professional approach, reliability, flexibility, excellent communication and high quality of the photographs.',
+		author: 'Radim Zak, ICMPD',
+		source: googleReview
 	},
 	{
 		quote:
-			'Our conference had many moving parts, but you managed to capture it all. Speakers, audience, and atmosphere - every detail feels authentic. We’ll definitely work together again.',
-		author: 'David, Event Coordinator'
+			'We have had the pleasure of collaborating with EnReal Studio on several photography projects at our hotel… The final results not only met but truly exceeded our expectations.',
+		author: 'Hilton Prague Atrium',
+		source: googleReview
+	},
+	{
+		quote:
+			'We’ve been working with this photographer for three years now and are always delighted with the results! A true professional we can trust to capture our agency’s events.',
+		author: 'Daria Kostenko',
+		source: googleReview
+	},
+	{
+		quote:
+			'A highly professional, reliable and talented photographer with a great eye for detail and the ability to capture genuine emotions and the atmosphere of every event.',
+		author: 'Anna Kurnytska',
+		source: googleReview
+	},
+	{
+		quote:
+			'Anton has photographed several of our events, and I always love how the pictures turn out. He captures people and emotions beautifully, and nothing feels forced.',
+		author: 'Mariia Zhevak',
+		source: googleReview
 	}
 ];

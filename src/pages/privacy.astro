@@ -1,0 +1,103 @@
+---
+// Basic privacy policy for the contact form. Owner to review before publishing (2026-12-14).
+import Layout from '../layouts/Layout.astro';
+
+const updated = '14 December 2026';
+---
+
+<Layout
+	title="Privacy policy - EnReal Studio"
+	description="How EnReal Studio handles the details you send through our contact form: what we collect, why, who processes it and how to ask for deletion."
+	breadcrumb="Privacy policy"
+	logoDark
+>
+	<article class="privacy section">
+		<div class="center">
+			<div class="privacy__inner wysiwyg-content">
+				<h1>Privacy policy</h1>
+				<p class="privacy__updated">Last updated: {updated}</p>
+
+				<p>
+					This policy explains how EnReal Studio ("we", "us"), an event photography and videography studio based at
+					Davidovičova 1675/2, 198 00 Prague, Czech Republic, handles personal data sent through this website. If you have
+					any question, write to <a href="mailto:hi@enreal.studio">hi@enreal.studio</a>.
+				</p>
+
+				<h2>What we collect</h2>
+				<p>
+					When you send a request through our contact or availability form, we receive the details you enter: your event
+					date, email address and, if you add them, your name, phone number, event location, message and the package you
+					selected. We use no analytics or advertising cookies on this website.
+				</p>
+
+				<h2>Why we use it</h2>
+				<p>
+					We use these details only to answer your request, check our availability and prepare an offer, and, if you book
+					us, to plan and deliver the work. The legal basis is the steps you ask us to take before entering into a contract
+					with us (Article 6(1)(b) GDPR).
+				</p>
+
+				<h2>Who processes it</h2>
+				<p>
+					Form submissions are sent to our inbox by email through Resend (Resend, Inc.), which acts as our processor. The
+					website is hosted on Cloudflare. We do not sell your data or share it for marketing. Video players on some case
+					pages are provided by Wistia and load only on those pages.
+				</p>
+
+				<h2>How long we keep it</h2>
+				<p>
+					We keep enquiry emails for as long as needed to handle your request and any booking that follows, and then for
+					no longer than accounting and legal obligations require. Enquiries that do not lead to a booking are deleted
+					within two years.
+				</p>
+
+				<h2>Your rights</h2>
+				<p>
+					You can ask us for a copy of your data, to correct it or to delete it, and you can object to how we use it.
+					Write to <a href="mailto:hi@enreal.studio">hi@enreal.studio</a> and we will reply within 30 days. You can also
+					complain to the Czech data protection authority, the Office for Personal Data Protection (Úřad pro ochranu
+					osobních údajů, <a href="https://uoou.gov.cz/en" target="_blank" rel="noopener noreferrer">uoou.gov.cz</a>).
+				</p>
+			</div>
+		</div>
+	</article>
+</Layout>
+
+<style lang="scss">
+	.privacy {
+		padding-top: 11rem;
+
+		@include media(laptop-up) {
+			padding-top: 15rem;
+		}
+
+		// One readable column in the middle of the page
+		&__inner {
+			margin-inline: auto;
+			max-width: 72rem;
+
+			h1 {
+				font-size: var(--fs-2xl);
+				font-weight: 500;
+				letter-spacing: -0.02em;
+				line-height: 1.05;
+				margin-bottom: 1rem;
+			}
+
+			h2 {
+				font-size: var(--fs-l);
+				font-weight: 500;
+				margin: 3.2rem 0 1rem;
+			}
+
+			a {
+				text-decoration: underline;
+			}
+		}
+
+		&__updated {
+			color: var(--grey);
+			margin-bottom: 3rem;
+		}
+	}
+</style>

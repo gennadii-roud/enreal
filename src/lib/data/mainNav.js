@@ -11,24 +11,29 @@ export const mainNav = [
 		url: '/about'
 	},
 	{
-		labelMobile: 'Our services',
-		labelDesktop: 'services',
-		type: 'submenu',
-		submenu: [
-			{ label: 'Conferences', url: '/conference' },
-			{ label: 'Brand events', url: '/brand-events' },
-			{ label: 'Diplomatic events', url: '/diplomatic-events' },
-			{ label: 'Fashion shows', url: '/fashion-shows' }
-		]
-	},
-	{
 		labelMobile: 'Discover packages',
-		labelDesktop: 'prices',
+		labelDesktop: 'packages',
 		url: '/prices'
 	},
 	{
-		labelMobile: 'Check your date',
+		labelMobile: 'Our services',
+		labelDesktop: 'services',
+		url: '/services'
+	},
+	{
+		labelMobile: 'Our locations',
+		labelDesktop: 'locations',
+		url: '/locations'
+	},
+	{
+		labelMobile: 'Read our insights',
+		labelDesktop: 'insights',
+		url: '/insights'
+	},
+	{
+		labelMobile: 'Contact us',
 		labelDesktop: 'contact',
-		type: 'popup'
+		url: '/contact',
+		cta: true
 	}
 ];

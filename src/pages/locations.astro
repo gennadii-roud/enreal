@@ -1,0 +1,354 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '$lib/components/Button.svelte';
+import CtaCard from '$lib/components/CtaCard.astro';
+import Image from '$lib/components/Image.svelte';
+import PortfolioTop from '$lib/components/Sections/Portfolio/PortfolioTop.svelte';
+import { caseUrl, videoPoster } from '$lib/server/cases';
+import { eventPhotos, getLocations, getTravelCities, type City } from '$lib/server/locations';
+import { withImageSizes } from '$lib/server/imageSizes';
+
+// How many project cards each city shows; the rest are listed as text links under them
+const CARDS_PER_CITY = 3;
+
+const countries = await getLocations();
+const cities = countries.flatMap((country) => country.cities);
+
+// Smaller places (and country-wide work) share one last row, "Other locations": city cases first, country-wide last
+const others = cities.filter((city) => city.other);
+const otherRow: City[] = others.length
+	? [
+			{
+				name: 'Other locations',
+				slug: 'other',
+				country: '',
+				cases: [...others.filter((city) => !city.countryWide), ...others.filter((city) => city.countryWide)].flatMap((city) => city.cases),
+				countryWide: false,
+				other: true
+			}
+		]
+	: [];
+
+// Card images for every row, in one pass so sizes are read once
+const rows = await Promise.all(
+	[...cities.filter((city) => !city.other), ...otherRow].map(async (city) => {
+		// The "Other locations" row shows all its projects as cards
+		const shown = city.slug === 'other' ? city.cases : city.cases.slice(0, CARDS_PER_CITY);
+		const images = await withImageSizes(
+			shown.map((item) => ({
+				...(item.type === 'video' ? { src: videoPoster(item.video?.src) } : item.image),
+				alt: `${item.title}, ${item.location}`
+			})) as ImageAttributes[]
+		);
+		return { city, shown, images, rest: city.cases.slice(shown.length) };
+	})
+);
+
+// Cities we travel to but have no project in yet: three photos from other events instead of project cards
+const travelRows = await Promise.all(
+	getTravelCities().map(async (city) => {
+		return { city, photos: await withImageSizes(await eventPhotos(city.name)) };
+	})
+);
+const cityRows = rows.filter((row) => row.city.slug !== 'other');
+const otherRows = rows.filter((row) => row.city.slug === 'other');
+
+const description = `Event photography and videography in ${cities
+	.filter((city) => !city.other)
+	.toSorted((a, b) => b.cases.length - a.cases.length)
+	.slice(0, 6)
+	.map((city) => city.name)
+	.join(', ')} and across Europe. Travel included in every package.`;
+---
+
+<Layout
+	title="Event Photography & Videography Locations in Europe - EnReal"
+	{description}
+	ogImage="portfolio"
+	pageType="CollectionPage"
+	breadcrumb="Locations"
+	preloadImage={rows[0]?.images[0]?.src}
+	preloadSrcset={rows[0]?.images[0]?.srcset}
+	logoDark
+>
+	<section class="locations section">
+		<div class="center">
+			<div class="locations__top">
+				<PortfolioTop
+					title="Locations"
+					text="We work across Europe. The same team travels to your event, and travel is included in every package."
+				/>
+			</div>
+
+			<ol class="locations__list">
+				{
+					[...cityRows, ...travelRows, ...otherRows].map((row) => 'photos' in row ? (
+						<li class="locations__row" id={row.city.slug}>
+							<div class="locations__place">
+								<h2 class="locations__city">
+									{row.city.url ? <a href={row.city.url}>{row.city.name}</a> : row.city.name}
+								</h2>
+								<span class="locations__country">{row.city.country}</span>
+								{row.city.url && (
+									<div class="locations__guide">
+										<Button url={row.city.url} label="Discover more" aria-label={`Event photography in ${row.city.name}`} />
+									</div>
+								)}
+							</div>
+
+							<div class="locations__work">
+								<ul class="locations__cards">
+									{row.photos.map((photo) => (
+										<li>
+											<a href={caseUrl(photo.slug)} class="locations__card" aria-label={photo.alt}>
+												<div class="locations__image">
+													<Image data={photo} sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 100vw" className="full-image" />
+												</div>
+											</a>
+										</li>
+									))}
+								</ul>
+								<p class="locations__more">
+									We cover conferences, corporate and brand events in {row.city.name}. Travel is included in every package.
+								</p>
+							</div>
+						</li>
+					) : (({ city, shown, images, rest }) => (
+						<li class="locations__row" id={city.slug}>
+							<div class="locations__place">
+								<h2 class="locations__city">
+									{city.url ? <a href={city.url}>{city.name}</a> : city.name}
+								</h2>
+								{city.country && <span class="locations__country">{city.country}</span>}
+								{city.url && (
+									<div class="locations__guide">
+										<Button url={city.url} label="Discover more" aria-label={`Event photography in ${city.name}`} />
+									</div>
+								)}
+							</div>
+
+							<div class="locations__work">
+								<ul class="locations__cards">
+									{shown.map((item, i) => (
+										<li>
+											<a href={caseUrl(item.slug)} class="locations__card">
+												<div class="locations__image">
+													<Image data={images[i]} sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 100vw" className="full-image" />
+												</div>
+												<h3 class="locations__card-title">{item.title}</h3>
+												<span class="locations__card-date">
+													{(city.slug === 'other' ? [item.location, item.date] : [item.date]).filter(Boolean).join(' · ')}
+												</span>
+											</a>
+										</li>
+									))}
+								</ul>
+
+								{rest.length > 0 && (
+									<p class="locations__more">
+										Also in {city.name}:{' '}
+										{rest.map((item, i) => (
+											<Fragment>
+												<a href={caseUrl(item.slug)}>{item.title}</a>{i < rest.length - 1 && ', '}
+											</Fragment>
+										))}
+									</p>
+								)}
+							</div>
+						</li>
+					))(row))
+				}
+			</ol>
+
+			<div class="locations__travel">
+				<h2 class="locations__travel-title">Your city is not on the list?</h2>
+				<div class="locations__travel-text">
+					<p>
+						These are the places we have already worked, not the limit. We cover events anywhere in Europe, and travel
+						costs are included in every package, so the price is the same in Prague, Berlin or Barcelona.
+					</p>
+					<p>
+						Edited photos arrive within three days wherever the event takes place. See our <a href="/prices">packages</a>, browse
+						the <a href="/portfolio">full portfolio</a> or read about our <a href="/services">services</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<CtaCard text="Planning an event somewhere in Europe? Tell us the city and the date, and we'll check our availability." />
+</Layout>
+
+<style lang="scss">
+	.locations {
+		padding-top: 11rem;
+
+		@include media(laptop-up) {
+			padding-top: var(--page-top);
+		}
+
+		&__top {
+			margin-bottom: 3rem;
+
+			@include media(laptop-up) {
+				margin-bottom: 5rem;
+			}
+		}
+
+		&__list {
+			border-bottom: 1px solid var(--grey-light);
+			list-style: none;
+			padding: 0;
+		}
+
+		&__row {
+			border-top: 1px solid var(--grey-light);
+			display: grid;
+			gap: 2rem;
+			padding: 2.4rem 0 3.2rem;
+			scroll-margin-top: 8rem;
+
+			@include media(laptop-up) {
+				column-gap: 3rem;
+				grid-template-columns: 4fr 9fr;
+				padding: 3.2rem 0 5rem;
+			}
+		}
+
+		&__place {
+			align-content: start;
+			display: grid;
+			gap: 1rem;
+		}
+
+		&__country {
+			align-items: center;
+			color: var(--grey);
+			display: flex;
+			flex-wrap: wrap;
+			font-size: var(--fs-xs);
+			gap: 1rem;
+		}
+
+		&__city {
+			font-size: var(--fs-xl);
+			font-weight: 600;
+			letter-spacing: -0.02em;
+			line-height: 1.05;
+
+			@include media(laptop-up) {
+				font-size: var(--fs-2xl);
+			}
+		}
+
+		&__city a {
+			@media (hover: hover) {
+				&:hover {
+					text-decoration: underline;
+					text-underline-offset: 0.1em;
+				}
+			}
+		}
+
+		// Link to the city's landing page, shown only for cities that have one
+		&__guide {
+			justify-self: start;
+			margin-top: 1.6rem;
+		}
+
+		&__cards {
+			display: grid;
+			gap: 2rem 1.5rem;
+			list-style: none;
+			padding: 0;
+
+			@include media(tablet-up) {
+				grid-template-columns: repeat(3, 1fr);
+			}
+		}
+
+		&__card {
+			display: grid;
+			gap: 0.6rem;
+		}
+
+		&__image {
+			aspect-ratio: 4 / 3;
+			border-radius: 0.5rem;
+			margin-bottom: 0.6rem;
+			overflow: hidden;
+
+			:global(img) {
+				transition: transform 0.6s ease;
+			}
+		}
+
+		&__card-title {
+			font-size: var(--fs-l);
+			font-weight: 500;
+			line-height: 1.15;
+		}
+
+		&__card-date {
+			color: var(--grey);
+			font-size: var(--fs-xs);
+		}
+
+		&__more {
+			color: var(--grey);
+			line-height: 1.5;
+			margin-top: 2rem;
+
+			a {
+				color: var(--black);
+				text-decoration: underline;
+				text-underline-offset: 0.15em;
+			}
+		}
+
+		@media (hover: hover) {
+			&__card:hover &__image :global(img) {
+				transform: scale(1.04);
+			}
+
+			&__card:hover &__card-title {
+				text-decoration: underline;
+				text-underline-offset: 0.12em;
+			}
+		}
+
+		&__travel {
+			display: grid;
+			gap: 2rem;
+			padding-top: 6rem;
+
+			@include media(laptop-up) {
+				column-gap: 3rem;
+				grid-template-columns: 4fr 9fr;
+				padding-top: 10rem;
+			}
+		}
+
+		&__travel-title {
+			font-size: var(--fs-xl);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			line-height: 1.05;
+		}
+
+		&__travel-text {
+			font-size: var(--fs-m);
+			line-height: 1.4;
+			max-width: 70rem;
+
+			p + p {
+				margin-top: 1.5rem;
+			}
+
+			a {
+				text-decoration: underline;
+				text-underline-offset: 0.15em;
+			}
+		}
+	}
+</style>

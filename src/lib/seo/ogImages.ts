@@ -8,7 +8,8 @@ export const ogImages = {
 	conference: '/images/shared-images/shared-preview-image-services-conferences.jpg',
 	brandEvents: '/images/shared-images/shared-preview-image-services-brand-events.jpg',
 	diplomaticEvents: '/images/shared-images/shared-preview-image-services-diplomatic-events.jpg',
-	fashionShows: '/images/shared-images/shared-preview-image-services-fashion-shows.jpg'
+	fashionShows: '/images/shared-images/shared-preview-image-services-fashion-shows.jpg',
+	commercial: '/images/service-hero-image-commercial.webp'
 } as const;
 
 export type OgImageName = keyof typeof ogImages;

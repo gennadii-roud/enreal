@@ -130,7 +130,7 @@
 				label="Event date"
 				className="half-width"
 				name="date"
-				placeholder="e.g. 14 June 2027, or month and year"
+				placeholder="e.g. 14 June 2027"
 				bind:value={date}
 				error={errors.includes("date")}
 				errorText="Please add your event date (an approximate one is fine)"
@@ -171,7 +171,7 @@
 				className="half-width"
 				name="phone"
 				autocomplete="tel"
-				placeholder="+420 775 150 338"
+				placeholder="Optional, with country code"
 				bind:value={phone}
 			/>
 			<Field
@@ -246,7 +246,7 @@
 
     &__error-message,
     &__success-message {
-      font-size: 1.5rem;
+      font-size: 1.7rem;
       padding: 1rem;
       text-align: center;
     }
@@ -269,18 +269,17 @@
       color: var(--white);
       cursor: pointer;
       display: inline-flex;
-      font: 500 1.6rem / 1 'Google Sans Flex', sans-serif;
+      font: 500 1.7rem / 1 'Google Sans Flex', sans-serif;
       justify-content: center;
       max-width: 100%;
-      min-height: 3.6rem;
-      min-width: 18rem;
+      // Same size as the shared Button component: width follows the label
+      min-height: 4.2rem;
       outline: none;
       overflow: hidden;
-      padding: .9rem 1.8rem;
+      padding: 1.1rem 1.3rem;
       position: relative;
       text-align: center;
       text-decoration: none;
-      text-transform: uppercase;
       transition: all .2s ease-out, background-color .2s, color .2s;
 
       &::before {

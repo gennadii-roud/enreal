@@ -1,0 +1,72 @@
+---
+// One case told in a paragraph, photo on the left: "Case highlight" on service and location pages.
+import Image from '$lib/components/Image.svelte';
+
+interface Props {
+	title: string;
+	text: string;
+	/** Already sized with withImageSizes */
+	image: ImageAttributes;
+	link: { url: string; label: string };
+	label?: string;
+}
+
+const { title, text, image, link, label = 'Case highlight' } = Astro.props;
+---
+
+<section class="landing-highlight section">
+	<div class="center landing-highlight__inner">
+		<a href={link.url} class="landing-highlight__image" tabindex="-1" aria-hidden="true">
+			<Image data={image} sizes="(min-width: 1024px) 50vw, 100vw" className="full-image" />
+		</a>
+		<div class="landing-highlight__content">
+			<span class="landing-highlight__label">{label}</span>
+			<h2 class="landing-heading">{title}</h2>
+			<p>{text}</p>
+			<a href={link.url} class="landing-link">{link.label} →</a>
+		</div>
+	</div>
+</section>
+
+<style lang="scss">
+	.landing-highlight {
+		&__inner {
+			display: grid;
+			gap: 3rem;
+
+			@include media(laptop-up) {
+				align-items: center;
+				column-gap: 6rem;
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+
+		&__image {
+			aspect-ratio: 4 / 3;
+			border-radius: 0.5rem;
+			display: block;
+			overflow: hidden;
+		}
+
+		&__content {
+			display: grid;
+			justify-items: start;
+			line-height: 1.4;
+
+			.landing-heading {
+				margin-bottom: 2.4rem;
+			}
+
+			p {
+				font-size: var(--fs-m);
+				margin-bottom: 2.4rem;
+			}
+		}
+
+		&__label {
+			color: var(--grey);
+			font-size: var(--fs-xs);
+			margin-bottom: 1.6rem;
+		}
+	}
+</style>

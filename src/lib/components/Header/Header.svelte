@@ -19,9 +19,11 @@
 
   interface Props {
     logoDark?: boolean;
+    /** "Back to the list" link shown next to the logo on inner pages (a case, an article) */
+    back?: { url: string; label: string };
   }
 
-  let { logoDark = false }: Props = $props();
+  let { logoDark = false, back }: Props = $props();
 
   const maxScroll = 30;
 	const minScale = 0.3;
@@ -80,17 +82,14 @@
 
         <div class="header__logo-minified" class:visible={showMinifiedLogo}>{@html logoMinified}</div>
       </a>  
+
+      {#if back}
+        <a href={back.url} class="header__back hide-mobile" class:minified={showMinifiedLogo}>← {back.label}</a>
+      {/if}
         
 			<div class="header__actions">
 				{#if !mobileMenuOpened}
-					<button
-						type="button"
-						class="header__contact hide-tablet-up"
-						aria-haspopup="dialog"
-						onclick={() => openPopupForm.set(true)}
-					>
-						contact
-					</button>
+					<a href="/contact" class="header__contact hide-tablet-up">contact</a>
 				{/if}
 				<MenuButton bind:opened={mobileMenuOpened} />
 			</div>
@@ -148,6 +147,7 @@
       align-items: flex-end;
       display: flex;
       justify-content: space-between;
+      position: relative;
 
       @include media(laptop-up) {
         align-items: flex-start;
@@ -167,12 +167,64 @@
       gap: .6rem;
     }
 
+    // Same look as the nav buttons. Sits right of the full logo where there is room (wide screens),
+    // and moves next to the small logo once the page scrolls
+    &__back {
+      align-items: center;
+      background-color: rgba(235, 235, 235, 0.55);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
+      border-radius: .5rem;
+      display: inline-flex;
+      font-weight: 700;
+      left: 54rem;
+      line-height: 1;
+      min-height: 4.6rem;
+      opacity: 1;
+      padding: .9rem 1.3rem;
+      pointer-events: auto;
+      position: absolute;
+      top: 0;
+      transition: left .2s, opacity .2s, transform .2s;
+      white-space: nowrap;
+
+      @include media(tablet-up) {
+        left: 41rem;
+      }
+
+      @include media(laptop-up) {
+        left: 53rem;
+        transform: translateY(2rem);
+      }
+
+      // Not enough room between the full logo and the nav below 1400px: show it only once the small logo is in
+      @media (max-width: 1399px) {
+        &:not(.minified) {
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+
+      &.minified {
+        left: 6.4rem;
+        transform: translateY(0);
+
+        @include media(laptop-up) {
+          left: 11.4rem;
+        }
+      }
+
+      &:hover {
+        opacity: .8;
+      }
+    }
+
     &__contact {
       align-items: center;
       appearance: none;
       background-color: var(--black);
       border: none;
-      border-radius: .3rem;
+      border-radius: .5rem;
       color: var(--white);
       cursor: pointer;
       display: inline-flex;
@@ -180,7 +232,7 @@
       justify-content: center;
       line-height: 1;
       margin-bottom: .3rem;
-      min-height: 3.8rem;
+      min-height: 4.6rem;
       padding: .9rem 1.3rem;
       pointer-events: auto;
     }
@@ -212,6 +264,12 @@
         position: relative;
         width: 50.7rem;
      
+        // Small laptops: a slightly smaller logo leaves room for the seven nav links
+        @media (max-width: 1279px) {
+          height: 11.6rem;
+          width: 40rem;
+        }
+
         transform: scale(var(--logo-scale));
         transform-origin: left top;
         transition: transform 0.2s ease-out, opacity 0.2s;
@@ -236,11 +294,12 @@
 
     &__logo-minified {
       align-self: flex-end;
-      background-color: rgba( 235, 235, 235, 0.8);
-      backdrop-filter: blur(12px);
+      background-color: rgba(235, 235, 235, 0.55);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
       border-radius: 0.5rem;
       margin-bottom: 0.3rem;
-      padding: 0.6rem;
+      padding: 0.9rem 0.8rem; // 4.6rem tall, same as the other header buttons
 
       position: absolute;
 	    top: 3.5rem;
@@ -257,7 +316,7 @@
         opacity: 1;
 	      transform: translateY(-50%) scale(1);
 	      pointer-events: auto;
-        top: 4rem;
+        top: 3.8rem;
         transition: opacity 0.3s ease, left .2s .1s;
 
         @include media(tablet-down) {
@@ -265,7 +324,7 @@
         }
 
         @include media(laptop-up) {
-          top: 2rem;
+          top: 2.3rem;
           transition: opacity 0.3s 0.2s ease;
         }
       }

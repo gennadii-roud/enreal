@@ -1,54 +1,28 @@
 <script lang="ts">
 	import MediaCard from '$lib/components/MediaCard.svelte';
 	import Testimonials from '$lib/components/Sections/Feedback/Testimonials.svelte';
-	import ImageDetails from '$lib/components/ImageDetails.svelte';
-	import PopupImage from '$lib/components/PopupImage.svelte';
-
-	let openPopupImage = $state(false);
 
 	interface Props {
+		/** Optional section heading (landing pages); without it the block has no heading, as on the home page */
+		title?: string;
 		card?: MediaCardProps;
 		testimonials?: TestimonialsProps[];
 	}
 
-	let { card, testimonials }: Props = $props();
-
-	let selectedImage: MediaCardProps | null = $state(null);
-
-	const handleImageClick = () => {
-		if (card) {
-			selectedImage = card;
-			openPopupImage = true;
-		}
-	};
+	let { title, card, testimonials }: Props = $props();
 </script>
-
-{#if openPopupImage && selectedImage}
-	<PopupImage
-		onclose={() => openPopupImage = false}
-	>
-		<ImageDetails
-			title={selectedImage.title}
-			place={selectedImage.place}
-			location={selectedImage.location}
-			date={selectedImage.date}
-			category={selectedImage.category}
-			price={selectedImage.price}
-			coverage={selectedImage.coverage}
-			popupImages={selectedImage.popupImages}
-			onclose={() => openPopupImage = false}
-		/>
-	</PopupImage>
-{/if}
 
 <section class="feedback section">
 	<div class="center">
+		{#if title}
+			<h2 class="landing-heading">{title}</h2>
+		{/if}
 		<div class="feedback__inner">
 			{#if testimonials}
 				<Testimonials {testimonials} />
 			{/if}
 			{#if card}
-				<MediaCard {...card} onclick={handleImageClick} />
+				<MediaCard {...card} />
 			{/if}
 		</div>
 	</div>

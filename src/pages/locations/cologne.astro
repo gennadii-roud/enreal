@@ -1,0 +1,92 @@
+---
+// City landing page for Cologne. Copy: docs/locations/cologne.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Cologne', country: 'Germany', path: '/locations/cologne',
+  title: 'Event Photographer in Cologne: Photo & Video - EnReal',
+  description: 'Event photo and video in Cologne: trade-fair stands, buyer meetings and company events. Two photographers and a videographer. Travel included.',
+  h1: 'Event photographer and videographer in Cologne',
+  intro: 'We are a Prague team that travels to Cologne to photograph and film events for international companies. In Cologne we covered a trade fair for Agrosuper, a Chilean food producer, in 2025: the stand before opening, team portraits, and the buyer meetings held at its tables. We are not a Cologne studio: we come to you, and travel is included in every package.',
+  hero: { src: '/images/cases/agrosuper/agrosuper-01.webp', alt: 'Agrosuper stand in light wood with slatted walls and Premium proteins from Chile graphics, empty before opening at a trade fair in Cologne' },
+  venues: [],
+  eventTypes: [
+    {
+      title: 'Trade-fair stands and exhibitor teams',
+      image: { src: '/images/cases/agrosuper/agrosuper-01.webp', alt: 'Agrosuper stand in light wood with slatted walls and Premium proteins from Chile graphics, empty before opening at a trade fair in Cologne' },
+      text: 'At a trade fair the stand is the product. We photograph it clean before the doors open: from the aisle, from inside, the graphics, the counter, the meeting tables. Then we stay for the days themselves. At Agrosuper’s stand in Cologne the walls were slatted light wood, the messages (“Premium proteins from Chile”, “We make it premium”) were readable from the aisle, and paper lanterns hung over the meeting tables.',
+      link: { url: '/brand-events', label: 'Brand event photography' }
+    },
+    {
+      title: 'Buyer meetings and networking',
+      image: { src: '/images/cases/agrosuper/agrosuper-24.webp', alt: 'Busy Agrosuper stand with guests talking at tables under paper lanterns, trade fair in Cologne' },
+      text: 'Most of a fair happens sitting down. We work quietly around the tables so people keep talking, and look for the real moments: a laugh, a handshake, two people leaning over a catalogue. At Agrosuper’s stand we covered conversations between the team and visiting buyers over coffee, with the Europe and Africa catalogues on display.',
+      link: { url: '/commercial-photography', label: 'Commercial photography' }
+    },
+    {
+      title: 'Team portraits on the stand',
+      image: { src: '/images/cases/agrosuper/agrosuper-05.webp', alt: 'Full Agrosuper team posing in front of the stand at a trade fair in Cologne' },
+      text: 'A full team photo in front of the stand, smaller groups at the counter, and guests posing with their hosts. At Agrosuper’s stand we photographed a large group in front of the stand and smaller groups at the counter under the “We make it premium” sign.',
+      link: { url: '/services', label: 'Our services' }
+    },
+    {
+      title: 'Conferences and company events in Germany',
+      image: { src: '/images/cases/tanium/tanium-32.webp', alt: 'Speaker in a grey suit on stage in front of the Converge World Tour backdrop, Tanium event in Frankfurt' },
+      text: 'We also cover conferences elsewhere in Germany, such as the Tanium Converge World Tour stop in Frankfurt, where we photographed keynotes, breakouts and the partner awards. If your Cologne event is a conference, the same approach applies: speakers, the room and the networking.',
+      link: { url: '/conference', label: 'Conference photography' }
+    }
+  ],
+  howItWorks: [
+    {
+      title: 'We travel to Cologne',
+      text: 'We travel to Cologne for each event. Travel is included in every package, so a Cologne event costs the same as one in any other European city.'
+    },
+    {
+      title: 'Delivery after the event',
+      text: 'Edited photos within three days. If you need images the same night for press or social, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.'
+    },
+    {
+      title: 'Trade fairs in Cologne',
+      text: 'Koelnmesse says the Köln Messe/Deutz station for high-speed trains is directly next to the exhibition grounds, and the S-Bahn stop there is served by S6, S11, S12 and S19. If you tell us your hall and stand number, we plan our route and set-up time around them.'
+    },
+    {
+      title: 'Two photographers and a videographer',
+      text: 'One small team, so the people you brief are the people on site in Cologne, with no agency in between.'
+    }
+  ],
+  highlight: {
+    slug: 'agrosuper',
+    heading: 'Agrosuper: a food exporter’s stand in Cologne',
+    text: 'Agrosuper is a Chilean food company based in Rancagua, producing pork, chicken, turkey, salmon and processed meats. In 2025 it took a stand at a trade fair in Cologne, and we were its event photographer. We shot the stand empty first, from outside and from within, so the team has clean images of the design and graphics. Then we spent the days among the meetings, with the Europe and Africa catalogues on show, and made team and guest portraits. The photos give Agrosuper a record of who came to the stand and how it looked, for sales follow-ups, internal reports and social channels.',
+    image: { src: '/images/cases/agrosuper/agrosuper-35.webp', alt: 'Six people posing at the counter under the We make it premium sign, Agrosuper stand in Cologne' }
+  },
+  gallerySlugs: ['agrosuper', 'ge-vernova', 'tanium'],
+  feedbackSlug: 'tanium',
+  faq: [
+    {
+      question: 'Do you charge for travel to Cologne?',
+      answer: 'No. We are a Europe-based team of two photographers and a videographer, and we travel to Cologne for events. Travel is included in every package, so the price is the same as for any other city in Europe.'
+    },
+    {
+      question: 'Which Cologne events have you covered?',
+      answer: 'A trade-fair stand for Agrosuper in 2025: the empty stand, team portraits and buyer meetings. In Germany we have also photographed GE Vernova’s forum in Berlin and Tanium’s Converge World Tour stop in Frankfurt.'
+    },
+    {
+      question: 'Can you photograph a trade-fair stand?',
+      answer: 'Yes. We shoot the stand clean before opening, then the meetings, the team and the guests through the show days. Send us the dates, the hall and the stand number, and we will quote the full run with travel included.'
+    },
+    {
+      question: 'How quickly do we get the photos after a Cologne event?',
+      answer: 'Edited photos arrive within three days. For press releases and same-night posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.'
+    },
+    {
+      question: 'Can you fly a drone at my event in Cologne?',
+      answer: 'Drone coverage is a paid add-on. In Germany, where a drone may fly depends on geographical zones, and some of them need permission. The federal drone map, dipul, shows the zones. Send us the venue and the date when you ask for a quote.'
+    }
+  ],
+  cta: 'Planning an event in Cologne? Send us the date, the venue and a rough schedule, and we will check our availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/agrosuper" moreTitle="More of our work in Germany" />

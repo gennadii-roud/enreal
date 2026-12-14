@@ -1,0 +1,64 @@
+---
+// Three photos from our events elsewhere, for a city where we have no project yet. Each photo links to its case,
+// and its alt text names the real event and place.
+import Image from '$lib/components/Image.svelte';
+import { caseUrl } from '$lib/server/cases';
+import type { EventPhoto } from '$lib/server/locations';
+
+interface Props {
+	heading: string;
+	/** Already sized with withImageSizes */
+	photos: (EventPhoto & ImageAttributes)[];
+}
+
+const { heading, photos } = Astro.props;
+---
+
+<section class="landing-photos section">
+	<div class="center">
+		<h2 class="landing-heading">{heading}</h2>
+		<ul class="landing-photos__list">
+			{
+				photos.map((photo) => (
+					<li>
+						<a href={caseUrl(photo.slug)} class="landing-photos__image" aria-label={photo.alt}>
+							<Image data={photo} sizes="(min-width: 768px) 33vw, 100vw" className="full-image" />
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style lang="scss">
+	.landing-photos {
+		&__list {
+			display: grid;
+			gap: 1.5rem;
+			list-style: none;
+			padding: 0;
+
+			@include media(tablet-up) {
+				grid-template-columns: repeat(3, 1fr);
+			}
+		}
+
+		&__image {
+			aspect-ratio: 4 / 3;
+			border-radius: 0.5rem;
+			display: block;
+			overflow: hidden;
+
+			:global(img) {
+				transition: transform 0.6s ease;
+			}
+
+			@media (hover: hover) {
+				&:hover :global(img) {
+					transform: scale(1.04);
+				}
+			}
+		}
+	}
+</style>

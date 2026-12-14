@@ -42,7 +42,7 @@ const gridContentItems: GridContentItem[] = await withImageSizes([
 	{
 		type: 'textual',
 		title: 'Who we are',
-		text: '<p>EnReal was founded by Dina Deykun and Anton Filonenko together with a videography partner. After years of working across international events, conferences, and productions throughout Europe, we kept noticing the same problems. Too many layers. Unclear communication. So we created EnReal - a small team of two photographers and a videographer.</p><p>We are based in Prague and have covered events in Berlin, Barcelona, Vienna, Geneva, Stockholm, Gdańsk, Athens and Istanbul for clients such as DHL, Dell, Meta, UNICEF and GE Vernova.</p>'
+		text: '<p>EnReal was founded by Dina Deykun and Anton Filonenko together with a videography partner. After years of working across international events, conferences, and productions throughout Europe, we kept noticing the same problems. Too many layers. Unclear communication. So we created EnReal - a small team of two photographers and a videographer.</p><p>We have covered events in Prague, Berlin, Barcelona, Vienna, Geneva, Stockholm, Gdańsk, Athens and Istanbul for clients such as DHL, Dell, Meta, UNICEF and GE Vernova.</p>'
 	},
 	{ type: 'image', wide: true, image: { src: '/images/grid-content-image-07.webp', alt: eventPhoto } },
 	{ type: 'image', wide: true, image: { src: '/images/grid-content-image-08.webp', alt: eventPhoto } },
@@ -52,13 +52,19 @@ const gridContentItems: GridContentItem[] = await withImageSizes([
 ---
 
 <Layout
-	title="About EnReal | Event Photography & Videography Studio in Europe"
-	description="Meet EnReal: a Prague-based team of two photographers and a videographer covering conferences, brand, diplomatic and fashion events across Europe."
+	title="About EnReal | Event Photo & Video Studio in Europe"
+	description="Meet EnReal: a team of two photographers and a videographer covering conferences, brand, diplomatic and fashion events across Europe."
 	ogImage="about"
 	pageType="AboutPage"
 	breadcrumb="About"
 	logoDark
 >
-	<GridContent twoTextualItems title="About EnReal" titleTag="h1" items={gridContentItems} />
+	<GridContent
+		twoTextualItems
+		title="About EnReal"
+		titleTag="h1"
+		text="A small team of two photographers and a videographer. We cover conferences, brand events, diplomatic receptions and fashion shows across Europe for clients such as DHL, UNICEF, GE Vernova and Hilton."
+		items={gridContentItems}
+	/>
 	<Team title="Our team" items={teamItems} />
 </Layout>

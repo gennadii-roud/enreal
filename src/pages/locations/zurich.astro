@@ -1,0 +1,65 @@
+---
+// City landing page for Zurich. Copy: docs/locations/zurich.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Zurich', country: 'Switzerland', path: '/locations/zurich',
+  title: 'Event Photographer in Zurich: Photo & Video - EnReal',
+  description: 'Event photo and video in Zurich: conferences and corporate events. Our Prague team travels to you; travel is included in every package.',
+  h1: 'Event photographer and videographer in Zurich',
+  intro: 'We cover conferences, corporate events and trade shows in Zurich. We are a Europe-based team of two photographers and one videographer, and we travel to events across Europe. In Switzerland we photographed the World Organisation for Animal Health’s Global Conference on Biological Threat Reduction in Geneva (October 2025), the */dxg Leadership Summit for Wolters Kluwer in Geneva (2024) and the RNA Leaders Europe Congress in Basel (13 and 14 March 2024). If your conference, corporate event or trade show is in Zurich, we come to you, and travel is included in every package.',
+  hero: { src: '/images/cases/woah/woah-18.webp', alt: 'High view over the tiered plenary rows at the WOAH Global Conference on Biological Threat Reduction in Geneva, our Swiss conference work' },
+  venues: [],
+  eventTypes: [
+    {
+      title: 'Conferences and congresses',
+      image: { src: '/images/cases/woah/woah-16.webp', alt: 'Speaker at the lectern during the WOAH conference in Geneva' },
+      text: 'Stage, rooms and the people between sessions. In Geneva we covered the WOAH conference from the main hall to the workshop tables and the poster session. In Basel we were the photographers for both days of the RNA Leaders Europe Congress: panels, keynotes, partnering meetings and networking.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'International organisations and official events',
+      image: { src: '/images/cases/woah/woah-07.webp', alt: 'Delegate with a headset speaking into a desk microphone, WOAH conference in Geneva' },
+      text: 'Our WOAH work in Geneva was for an international organisation, with delegates, speakers and panels photographed for reports and news stories. For an official or diplomatic event in Zurich, send us the programme and guest list in advance so we know who must be covered and when.',
+      link: { url: '/diplomatic-events', label: 'Diplomatic events' }
+    },
+    {
+      title: 'Internal corporate meetings',
+      image: { src: '/images/cases/dxg-wolters-kluwer/dxg-wolters-kluwer-29.webp', alt: 'Speaker presenting a slide at the */dxg Leadership Summit for Wolters Kluwer in Geneva' },
+      text: 'At the */dxg Leadership Summit in Geneva we photographed keynotes, fireside chats, working sessions at numbered tables and breaks in the foyer and garden. A leadership meeting or company offsite in Zurich needs the same: pictures for recaps, intranet stories and a record of who took part.',
+      link: { url: '/brand-events', label: 'Brand events' }
+    },
+    {
+      title: 'Exhibitions and stands',
+      image: { src: '/images/cases/lsx/lsx-41.webp', alt: 'Exhibition floor with visitors between stands at the RNA Leaders Europe Congress in Basel' },
+      text: 'Stands, partnering tables and the visitors. In Basel we photographed sponsor stands, partnering tables and partner logo walls at the RNA Leaders Europe Congress, and in Barcelona the FL Technics stand at MRO Europe 2024.',
+      link: { url: '/services', label: 'All services' }
+    }
+  ],
+  howItWorks: [
+    { title: 'Travel included', text: 'We travel to Zurich for each event. Travel is included in every package, so a Zurich event is priced like one anywhere else in Europe.' },
+    { title: 'Delivery', text: 'Edited photos within three days. If you need images the same evening for press or social, add express delivery: 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+    { title: 'Choosing a Zurich venue', text: 'The Zürich Convention Bureau describes itself as a local partner for event planners, linking them with venues, hotels and congress organisers, and its site has a Venue Finder. It is a good place to start a venue search. Once you have a venue, send us the address and the date and we plan around it.' },
+    { title: 'Team', text: 'Two photographers and one videographer, so we can cover two rooms at the same time.' }
+  ],
+  highlight: {
+    slug: 'lsx',
+    heading: 'RNA Leaders Europe Congress in Basel',
+    text: 'LSX brings life science executives and investors together with biotech companies, and its RNA Leaders Europe Congress took place in Basel on 13 and 14 March 2024. We were the photographers on both days: panels from several angles, keynote speakers at the lectern in front of the partner wall, one-to-one meetings at numbered partnering tables, sponsor stands and a group photo of attendees.',
+    image: { src: '/images/cases/lsx/lsx-30.webp', alt: 'Speaker at the lectern presenting RNA therapeutics trends on a large screen in the main hall, LSX congress in Basel' }
+  },
+  gallerySlugs: [],
+  feedbackSlug: 'woah',
+  faq: [
+    { question: 'Which events have you covered in Switzerland?', answer: 'We have covered the WOAH Global Conference on Biological Threat Reduction in Geneva (October 2025), the */dxg Leadership Summit in Geneva (2024) and the RNA Leaders Europe Congress in Basel (March 2024). If you want to see how we work, those cases are in the portfolio.' },
+    { question: 'Do you charge for travel to Zurich?', answer: 'No. Travel is included in every package.' },
+    { question: 'Which Zurich venues can you work at?', answer: 'Any of them. Kongresshaus Zürich (Gotthardstrasse 5, 8002 Zürich) describes itself as directly on the lake in the centre of Zurich and lists the Kongresssaal, the Grosse and Kleine Tonhalle and the Gartensaaltrakt among its rooms. Messe Zürich lists seven halls, conference rooms and the Arena Convention Expo Zurich. The Hall (Hoffnigstrasse 1, 8600 Dübendorf) is just outside the city; its main hall is over 2,000 m² and 12 m high, and its LOFT takes 100 to 500 guests. If your venue is not on this list, send us the address and date.' },
+    { question: 'Can you fly a drone at an event in Zurich?', answer: 'Drone coverage is a paid add-on. In Switzerland the Federal Office of Civil Aviation (FOCA) publishes an interactive drone map that pilots check before a flight, and flying inside an airport control zone needs permission from the authority. Tell us the venue when you book and we will check it before promising aerial shots.' },
+    { question: 'How quickly do we get the photos after a Zurich event?', answer: 'Edited photos arrive within three days. For press or same-evening posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.' }
+  ],
+  cta: 'Planning an event in Zurich? Send us the date, the venue and a rough schedule, and we’ll confirm availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/lsx" moreTitle="More of our work in Switzerland" />

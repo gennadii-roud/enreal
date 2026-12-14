@@ -1,0 +1,64 @@
+---
+// City landing page for Madrid. Copy: docs/locations/madrid.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Madrid', country: 'Spain', path: '/locations/madrid',
+  title: 'Event Photographer in Madrid: Photo & Video - EnReal',
+  description: 'Photographer and videographer for events in Madrid. Europe-based team, travel included in every package. See our Barcelona and European work.',
+  h1: 'Event photographer and videographer in Madrid',
+  intro: 'We are a Europe-based team of two photographers and one videographer, and we travel to events across Europe. We cover conferences, trade fairs and company events in Madrid. Our recent work in Spain and elsewhere in Europe: Betby’s stand at ICE Barcelona 2025 on video, FL Technics at MRO Europe 2024 in Barcelona, Dell and Qualcomm at MWC Barcelona 2025, and conferences in Frankfurt and Stockholm. If you are planning a conference, trade fair or company event in Madrid, we come to you, and travel is included in every package.',
+  hero: { src: '/images/cases/fl-technics/fl-technics-40.webp', alt: 'Crowd around the FL Technics stand at MRO Europe 2024 in Barcelona, photographed by EnReal' },
+  venues: [],
+  eventTypes: [
+    {
+      title: 'Trade fairs and exhibition stands',
+      image: { src: '/images/cases/fl-technics/fl-technics-01.webp', alt: 'FL Technics stand with illuminated logo at MRO Europe 2024, Fira Barcelona' },
+      text: 'The stand before the doors open, then the team, meetings and visitors. In Barcelona we were the photographers on the FL Technics stand at MRO Europe 2024: the stand before the doors opened, the team, meetings at the tables, a full team photo and the drinks reception in the evening.',
+      link: { url: '/portfolio/fl-technics', label: 'See the FL Technics case' }
+    },
+    {
+      title: 'Conferences and roadshows',
+      image: { src: '/images/cases/tanium/tanium-11.webp', alt: 'Speaker presenting to seated guests at the Partner Academy session of Tanium Converge World Tour, Frankfurt' },
+      text: 'Keynotes, breakout sessions, awards and networking. For Tanium’s Converge World Tour in Frankfurt in May 2025 we covered keynotes, breakout sessions, awards and networking in hotel meeting rooms, and in Stockholm we photographed Zscaler’s one-day roadshow.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'Event video and same-day reels',
+      image: { src: '/videos/posters/short-videos/betby_at_ice.webp', alt: 'Betby stand in a busy hall at ICE Barcelona 2025' },
+      text: 'For Betby at ICE Barcelona 2025 we filmed the stand and its visitors in a busy hall. Video for a Madrid event works the same way, and with video a vertical reel is ready on the day of the event.',
+      link: { url: '/portfolio/betby', label: 'Watch the Betby film' }
+    },
+    {
+      title: 'Brand events and shows',
+      image: { src: '/images/cases/redken/redken-05.webp', alt: 'Speaker with a microphone on stage at Redken Symposium On Tour 2024, Berlin' },
+      text: 'In Berlin we photographed two days of Redken Symposium On Tour 2024: stage education, hair shows, the Redken Lab and the evening party. If a brand is taking a show or an education event to Madrid, this is the work to look at.',
+      link: { url: '/brand-events', label: 'Brand event photography' }
+    }
+  ],
+  howItWorks: [
+    { title: 'Travel included', text: 'We travel to Madrid for each event. Travel is included in every package, so a Madrid event costs the same as one anywhere else in Europe.' },
+    { title: 'Delivery', text: 'Edited photos within three days. If you need images the same evening for press or social, add express delivery: 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+    { title: 'Reaching IFEMA MADRID', text: 'IFEMA’s access page lists Metro line 8, station Feria de Madrid, and says line 8 also links to Madrid-Barajas Airport and to Cercanías at Nuevos Ministerios. It says the airport is just ten minutes from the fairgrounds, without naming the transport.' },
+    { title: 'One small team', text: 'Two photographers and one videographer who travel to you. For a multi-day show you deal with the same people from the brief to the last delivery.' }
+  ],
+  highlight: {
+    slug: 'fl-technics',
+    heading: 'FL Technics at MRO Europe 2024 in Barcelona',
+    text: 'FL Technics is a Lithuanian aircraft maintenance, repair and overhaul provider. At MRO Europe 2024 in Barcelona we were the photographers on its stand. We photographed the stand itself first, then the work: visitors at the meeting tables, handshakes, brochures, portraits of staff and guests with show badges, and a team photo in front of the "Global MRO infrastructure" map. Because we shot both the empty stand and the busy one, the marketing team got images for brand use as well as proof of what happened on site.',
+    image: { src: '/images/cases/fl-technics/fl-technics-11.webp', alt: 'FL Technics team photo on the stand at MRO Europe 2024 in Barcelona' }
+  },
+  gallerySlugs: [], feedbackSlug: 'betby',
+  faq: [
+    { question: 'Which events have you covered in Spain?', answer: 'In Barcelona we filmed Betby at ICE Barcelona 2025, photographed the FL Technics stand at MRO Europe 2024, and covered Dell and Qualcomm at MWC Barcelona 2025. We travel to you, and travel is included in every package.' },
+    { question: 'Which Madrid venues can you work at, and what do they say about themselves?', answer: 'Any of them. IFEMA MADRID, at Avda del Partenón 5, describes its fairgrounds as 13 halls and 2 convention centres: the North Convention Centre has an auditorium for 1,100 people and the South one for 600. IFEMA also runs the Palacio Municipal, which it calls the Madrid Municipal Conference Centre, with more than 30,000 m2 of usable space and 32 rooms for 26 to 360 people. For any venue, tell us the date and we will ask the organiser about photo and video rules. IFEMA’s supplier pages do not mention photography, so we cannot say what it requires.' },
+    { question: 'Do you charge for travel to events in Madrid?', answer: 'No. Travel is included in every package, so a Madrid event is priced like an event in any other European city. For planning help on the city itself, the Madrid Convention Bureau is the body Madrid Destino names as driving public-private cooperation on meetings tourism; the city won World Travel Awards’ "World’s Leading Meetings & Conference Destination 2026".' },
+    { question: 'Can you fly a drone at an event in Madrid?', answer: 'Drone coverage is a paid add-on. Spain’s aviation authority AESA lists open-category requirements: operator registration with the number on the aircraft, trained remote pilots, and third-party liability insurance. Depending on location, a flight can be limited or prohibited, and AESA points to the ENAIRE Drones map at drones.enaire.es to check restrictions. Tell us at booking and we will check before promising aerial shots.' },
+    { question: 'Can you cover a trade fair or congress in Madrid?', answer: 'Yes. In Barcelona we photographed a trade fair stand (FL Technics at MRO Europe 2024) and filmed another (Betby at ICE Barcelona 2025). In Frankfurt we covered Tanium’s Converge World Tour. Edited photos arrive within three days, and with video a vertical reel is ready on the day.' }
+  ],
+  cta: 'Planning an event in Madrid? Send us the date, the venue and a rough schedule, and we’ll check our availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/fl-technics" moreTitle="More of our work in Spain" />

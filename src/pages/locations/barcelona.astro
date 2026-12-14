@@ -1,0 +1,79 @@
+---
+// City landing page for Barcelona. Copy: docs/locations/barcelona.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+import { caseUrl } from '$lib/server/cases';
+
+const page = {
+  city: 'Barcelona', country: 'Spain', path: '/locations/barcelona',
+  title: 'Event Photographer in Barcelona: Photo & Video - EnReal',
+  description: 'Event photo and video in Barcelona: trade fair stands, congresses and corporate events at Fira Gran Via and Fira de Barcelona. Travel included.',
+  h1: 'Event photographer and videographer in Barcelona',
+  intro: 'We are a Europe-based team that travels to Barcelona for trade fairs and congresses. Our work in the city is at Fira de Barcelona: we filmed Betby’s stand, with chess champion Magnus Carlsen, at ICE Barcelona 2025, photographed the FL Technics stand at MRO Europe 2024, and covered Dell and Qualcomm at MWC Barcelona 2025. Two photographers and a videographer travel to you, and travel is included in every package.',
+  hero: { src: '/images/cases/fl-technics/fl-technics-01.webp', alt: 'FL Technics stand at MRO Europe 2024 in Barcelona, photographed by EnReal' },
+  venues: [
+    {
+      name: 'Fira Gran Via',
+      area: 'Fira de Barcelona, L’Hospitalet de Llobregat',
+      image: { src: '/videos/posters/short-videos/betby_at_ice.webp', alt: 'Betby stand at ICE Barcelona 2025, Fira Gran Via' },
+      text: 'Fira Gran Via hosts the big international shows. We filmed Betby here at ICE Barcelona in January 2025: the stand on 5J18, its "Make Your Move" branding with chess world number one Magnus Carlsen, the team talking to visitors at the counters and the tables set with chess boards. We also worked at MWC Barcelona in March 2025, filming for Dell and Qualcomm.',
+      slug: 'betby'
+    },
+    {
+      name: 'Fira de Barcelona',
+      area: 'MRO Europe 2024, Barcelona',
+      image: { src: '/images/cases/fl-technics/fl-technics-01.webp', alt: 'FL Technics stand with illuminated logo at MRO Europe 2024, Fira Barcelona' },
+      text: 'Aviation Week’s MRO Europe took place at Fira Barcelona from 22 to 24 October 2024. We photographed the FL Technics stand: the empty stand before the doors opened, the "Global MRO infrastructure" wall, a full team photo, conversations at the meeting tables and the drinks reception when the stand filled up in the evening.',
+      slug: 'fl-technics'
+    }
+  ],
+  eventTypes: [
+    {
+      title: 'Trade fairs and exhibition stands',
+      image: { src: '/images/cases/fl-technics/fl-technics-40.webp', alt: 'Crowd around the FL Technics stand at MRO Europe 2024 in Barcelona' },
+      text: 'Barcelona is one of Europe’s main trade fair cities, and this is most of our work there. We photograph the stand before the hall fills, then the team, the meetings and the visitors. For FL Technics at MRO Europe 2024 that meant the stand from several angles, branded print material and giveaways, then a team portrait and candid frames with show badges visible.',
+      link: { url: caseUrl('fl-technics'), label: 'See the FL Technics case' }
+    },
+    {
+      title: 'Congresses and industry conferences',
+      image: { src: '/images/cases/fl-technics/fl-technics-25.webp', alt: 'Conversation between visitors on the FL Technics stand at MRO Europe 2024' },
+      text: 'At large congresses the stand is only part of the job. We cover the exhibitor side: demos, customer meetings, partner visits and short on-stand interviews. In March 2025 we filmed for Dell and Qualcomm at MWC Barcelona, and in January 2025 for Betby at ICE Barcelona.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'Event video and same-day reels',
+      image: { src: '/videos/posters/short-videos/betby_at_ice.webp', alt: 'Betby stand in a busy hall at ICE Barcelona 2025' },
+      text: 'A show lasts three or four days, so the video has to work during the show and after it. For Betby we filmed Magnus Carlsen speaking on the stand in front of the campaign branding, chess games at the tables and a crowd watching, in a busy hall. With video, a vertical reel is ready on the day of the event.',
+      link: { url: caseUrl('betby'), label: 'Watch the Betby film' }
+    },
+    {
+      title: 'Stand evenings and networking receptions',
+      image: { src: '/images/cases/fl-technics/fl-technics-50.webp', alt: 'FL Technics team in front of the Global MRO infrastructure wall at MRO Europe 2024' },
+      text: 'Many exhibitors turn the stand into a meeting place at the end of the day. At MRO Europe we covered the FL Technics stand over drinks: relaxed group photos and candid moments between the team and their contacts.',
+      link: { url: '/brand-events', label: 'Brand event photography' }
+    }
+  ],
+  howItWorks: [
+    { title: 'Travel included', text: 'We travel to Barcelona for each event. Travel is included in every package, so the price is the same as for any other city in Europe. Fira Gran Via is about 12 km from Barcelona-El Prat airport by road and has its own stops on Metro L9 Sud, which helps with early load-in and late finishes.' },
+    { title: 'Fast delivery', text: 'Edited photos within three days. Need images the same evening for press or social? Express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+    { title: 'English-speaking team', text: 'We work in English with international teams, which is how most Barcelona trade fair stands operate, from the first brief to the final delivery.' },
+    { title: 'One small team', text: 'Two photographers and a videographer who travel to you. For a multi-day show you deal with the same people from the brief to the last delivery.' }
+  ],
+  highlight: {
+    slug: 'fl-technics',
+    heading: 'FL Technics at MRO Europe 2024',
+    text: 'FL Technics is a Lithuanian aircraft maintenance, repair and overhaul provider. At MRO Europe 2024 in Barcelona we were the photographers on its stand. We photographed the stand itself first, then the work: visitors at the meeting tables, handshakes, brochures, portraits of staff and guests with show badges, and a team photo in front of the "Global MRO infrastructure" map. Because we shot both the empty stand and the busy one, the marketing team got images for brand use as well as proof of what happened on site.',
+    image: { src: '/images/cases/fl-technics/fl-technics-11.webp', alt: 'FL Technics team photo on the stand at MRO Europe 2024 in Barcelona' }
+  },
+  gallerySlugs: ['fl-technics', 'betby'], feedbackSlug: 'fl-technics',
+  faq: [
+    { question: 'Do you charge for travel to events in Barcelona?', answer: 'No. Travel is included in every package, so the price for a Barcelona event is the same as for any other city in Europe.' },
+    { question: 'Which Barcelona venues have you worked at?', answer: 'Fira Gran Via, where we worked at ICE Barcelona 2025 and MWC Barcelona 2025, and Fira de Barcelona, where we photographed the FL Technics stand at MRO Europe 2024.' },
+    { question: 'How quickly do we get the photos after a Barcelona event?', answer: 'Edited photos arrive within three days. For press releases and same-evening posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.' },
+    { question: 'Do you work in Barcelona regularly?', answer: 'Yes. We travel to Barcelona for trade fairs and congresses, with travel included in every package.' }
+  ],
+  cta: 'Planning an event in Barcelona? Send us the date, the venue, and your stand number or schedule, and we’ll check availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/fl-technics" moreTitle="More of our work in Spain" />

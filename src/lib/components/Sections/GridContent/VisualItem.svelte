@@ -17,6 +17,7 @@
 <style lang="scss">
   .visual-item {
     background-color: var(--placeholder);
+    border-radius: .5rem;
     display: flex;
     flex-direction: column;
 		// height: 100%;

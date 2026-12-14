@@ -1,0 +1,201 @@
+---
+// Shared template for the city landing pages in src/pages/locations/ (Prague, Berlin, Barcelona...).
+// Header with cover photo, client logos, numbered "events we cover" rows, three cases and the reviews, venue cards,
+// "how it works" cards, one case highlight, more cases from the same country, FAQ and a closing CTA.
+// Copy for each city lives in docs/locations/<city>.md; only its confirmed parts go into the page.
+// The locations hub links a city automatically once its page file exists (see src/lib/server/locations.ts).
+import Layout from './Layout.astro';
+import CtaCard from '$lib/components/CtaCard.astro';
+import LandingCards from '$lib/components/Landing/LandingCards.astro';
+import LandingHeader from '$lib/components/Landing/LandingHeader.astro';
+import LandingHighlight from '$lib/components/Landing/LandingHighlight.astro';
+import LandingMore from '$lib/components/Landing/LandingMore.astro';
+import LandingRows from '$lib/components/Landing/LandingRows.astro';
+import LandingPhotos from '$lib/components/Landing/LandingPhotos.astro';
+import LandingVenues from '$lib/components/Landing/LandingVenues.astro';
+import type { IconName } from '$lib/components/Landing/icons';
+import Faq from '$lib/components/Sections/Faq/Faq.svelte';
+import Feedback from '$lib/components/Sections/Feedback/Feedback.svelte';
+import Logos from '$lib/components/Sections/Logos/Logos.svelte';
+import MediaGallery from '$lib/components/Sections/MediaGallery/MediaGallery.svelte';
+import Packages from '$lib/components/Sections/Packages/Packages.svelte';
+
+import { casesData } from '$lib/data/casesData';
+import { packagesData } from '$lib/data/packagesData';
+import { logoItems, testimonials } from '$lib/data/home';
+import { caseUrl, videoPoster } from '$lib/server/cases';
+import { eventPhotos, getLocations } from '$lib/server/locations';
+import { withImageSizes } from '$lib/server/imageSizes';
+import { faqSchema, serviceSchema } from '$lib/seo/schema';
+
+interface Props {
+	city: string;
+	country: string;
+	path: string;
+	title: string;
+	description: string;
+	/** `portfolio/<slug>` crops the share image from that case's cover */
+	ogImage: `portfolio/${string}`;
+	h1: string;
+	intro: string;
+	hero: ImageAttributes;
+	/** Focal point of the cover in its wide crop (CSS object-position), when the centre cuts off the subject */
+	heroPosition?: string;
+	eventTypes: { title: string; text: string; image: ImageAttributes; link: { url: string; label: string } }[];
+	/** Venues we've worked at: each one is a case in this city */
+	venues: { name: string; area: string; text: string; slug: string; image: ImageAttributes }[];
+	/** Four "how it works" cards; icons default to travel, delivery, language, team */
+	howItWorks: { title: string; text: string; icon?: IconName }[];
+	highlight: { slug: string; heading: string; text: string; image: ImageAttributes };
+	/** Up to three case slugs for the homepage-style gallery. None (a city with no project yet) shows three photos from other events instead */
+	gallerySlugs: string[];
+	galleryTitle?: string;
+	/** Case slug shown next to the reviews */
+	feedbackSlug: string;
+	/** Heading of the "more cases" grid: all other cases in `country` from the portfolio */
+	moreTitle: string;
+	faq: { question: string; answer: string }[];
+	cta: string;
+	/** Keep a thin page out of search until it has more cases */
+	noindex?: boolean;
+}
+
+const {
+	city,
+	country,
+	path,
+	title,
+	description,
+	ogImage,
+	h1,
+	intro,
+	hero,
+	heroPosition,
+	eventTypes,
+	venues,
+	howItWorks,
+	highlight,
+	gallerySlugs,
+	galleryTitle = `Our work in ${city}`,
+	feedbackSlug,
+	moreTitle,
+	faq,
+	cta,
+	noindex = false
+} = Astro.props;
+
+const findCase = (slug: string) => {
+	const item = casesData.find((entry) => entry.slug === slug);
+	if (!item) throw new Error(`Portfolio case "${slug}" not found in casesData.js`);
+	return item as MediaCardProps;
+};
+
+// Every other case in the same country, from the portfolio data, so a new case shows up here by itself
+const shownSlugs = new Set([highlight.slug, feedbackSlug, ...gallerySlugs]);
+const countryCases = (await getLocations()).find((entry) => entry.name === country);
+const moreCases = (countryCases?.cities.flatMap((entry) => entry.cases) ?? []).filter((item) => !shownSlugs.has(item.slug));
+
+const back = { url: '/locations', label: 'All locations' };
+const defaultIcons: IconName[] = ['pin', 'clock', 'chat', 'team'];
+
+const [heroImage, highlightImage, venueImages, eventImages, moreImages, logos, gallery, feedbackCard, photos] = await Promise.all([
+	withImageSizes(hero),
+	withImageSizes(highlight.image),
+	withImageSizes(venues.map((venue) => venue.image)),
+	withImageSizes(eventTypes.map((item) => item.image)),
+	withImageSizes(
+		moreCases.map((item) => ({
+			...(item.type === 'video' ? { src: videoPoster(item.video?.src) } : item.image),
+			alt: `${item.title}, ${item.location}`
+		})) as ImageAttributes[]
+	),
+	withImageSizes(logoItems),
+	withImageSizes(gallerySlugs.map(findCase)),
+	withImageSizes(findCase(feedbackSlug)),
+	gallerySlugs.length ? [] : eventPhotos(city).then((items) => withImageSizes(items))
+]);
+---
+
+<Layout
+	{title}
+	{description}
+	{ogImage}
+	{noindex}
+	breadcrumb={[
+		{ name: 'Locations', path: '/locations' },
+		{ name: city, path }
+	]}
+	preloadImage={heroImage.src}
+	preloadSrcset={heroImage.srcset}
+	schema={[
+		serviceSchema(Astro.site!, {
+			path,
+			name: `Event photography and videography in ${city}`,
+			serviceType: 'Event photography and videography',
+			description,
+			area: { city, country }
+		}),
+		faqSchema(faq)
+	]}
+	logoDark
+	{back}
+>
+	<LandingHeader title={h1} {intro} image={heroImage} {back} position={heroPosition} />
+
+	<Logos text="Clients we’ve worked with" items={logos} />
+
+	<LandingRows heading={`Events we cover in ${city}`} items={eventTypes.map((item, i) => ({ ...item, image: eventImages[i] }))} />
+
+	{/* Prices right after the event types, so visitors see them early (same place as on the service pages) */}
+	<Packages
+		client:visible
+		videoUrl="/videos/blur.mp4"
+		titleLeft={true}
+		title="Prices"
+		text={`The same prices in ${city} as anywhere else in Europe. Travel is included in every package.`}
+		note="Custom packages available on request"
+		cards={packagesData}
+		ctaText={`Planning an event in ${city}? <i>Send us the date and we'll check our availability.</i>`}
+		ctaButton={{ url: '#', label: 'Check availability', color: 'white' }}
+	/>
+
+	{gallery.length > 0 && <MediaGallery client:visible title={galleryTitle} items={gallery} />}
+	{photos.length > 0 && <LandingPhotos heading="From our recent events" {photos} />}
+	<Feedback client:visible title="What clients say" card={feedbackCard} {testimonials} />
+
+	{
+		venues.length > 0 && (
+			<LandingVenues heading={`Venues we’ve worked at in ${city}`} items={venues.map((venue, i) => ({ ...venue, image: venueImages[i] }))} />
+		)
+	}
+
+	<LandingCards
+		heading={`How it works for ${city} events`}
+		items={howItWorks.map((item, i) => ({ icon: item.icon ?? defaultIcons[i] ?? 'list', title: item.title, text: item.text }))}
+	/>
+
+	<LandingHighlight
+		title={highlight.heading}
+		text={highlight.text}
+		image={highlightImage}
+		link={{ url: caseUrl(highlight.slug), label: 'See the full case' }}
+	/>
+
+	{
+		moreCases.length > 0 && (
+			<LandingMore
+				heading={moreTitle}
+				items={moreCases.map((item, i) => ({
+					slug: item.slug,
+					title: item.title,
+					meta: [item.location, item.date].filter(Boolean).join(' · '),
+					image: moreImages[i]
+				}))}
+			/>
+		)
+	}
+
+	<Faq client:visible title={`FAQ: event photography in ${city}`} items={faq} />
+
+	<CtaCard text={cta} label="Check availability" />
+</Layout>

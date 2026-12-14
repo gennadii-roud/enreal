@@ -1,0 +1,79 @@
+---
+// City landing page for Vienna. Copy: docs/locations/vienna.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+	city: 'Vienna', country: 'Austria', path: '/locations/vienna',
+	title: 'Event Photographer in Vienna: Photo & Video - EnReal',
+	description: 'Event photo and video in Vienna: conference stands, brand events and interviews. We filmed Meta at ICLR 2024 at Messe Wien. Travel included.',
+	h1: 'Event photographer and videographer in Vienna',
+	intro: 'We are a Europe-based team of two photographers and a videographer, and we travel to Vienna for conferences, exhibition stands and brand events, with travel included in every package. In May 2024 we were the videographer for Meta’s stand at ICLR 2024, the deep learning research conference at the Messe Wien Exhibition and Congress Center. We filmed the stand, the people who stopped by and short interviews with the Meta team.',
+	hero: { src: '/videos/posters/short-videos/meta.webp', alt: 'Aerial view over Vienna’s old town and St Stephen’s Cathedral, opening shot of our Meta film from ICLR 2024' },
+	venues: [
+		{
+			name: 'Messe Wien Exhibition and Congress Center',
+			area: '2nd district',
+			image: { src: '/videos/posters/short-videos/meta.webp', alt: 'Still from our Meta film for ICLR 2024 in Vienna' },
+			text: 'ICLR 2024, the Twelfth International Conference on Learning Representations, ran from 7 to 11 May 2024 at this venue. Alongside the papers and talks, an exhibition hall hosts stands from research labs and technology companies, and Meta had one of them. We filmed the booth from several angles: a light, open space with white walls, plants, sofas and a lounge corner. We filmed researchers and students reading the panels and the steady flow of people in the busy hall, and recorded short handheld interviews on the stand, so the activity stays visible behind each speaker. The film opens on Vienna, with an aerial view over the old town and St Stephen’s Cathedral, then the Messe Wien sign at the entrance.',
+			slug: 'meta-vienna-iclr'
+		}
+	],
+	eventTypes: [
+		{
+			title: 'Conferences and congresses',
+			image: { src: '/images/cases/ge-vernova/ge-vernova-10.webp', alt: 'GE Vernova forum on Germany’s energy future in Berlin, an example of our conference work outside Vienna' },
+			text: 'Speakers, panels, the audience and the networking around them. In Vienna our published work is the Meta stand at ICLR 2024. Examples of the same kind of coverage from other cities: GE Vernova’s forum on Germany’s energy future in Berlin (November 2025, talks, panels, a signing and networking), Tanium Converge World Tour in Frankfurt (May 2025) and the WOAH Global Conference on Biological Threat Reduction in Geneva (October 2025).',
+			link: { url: '/conference', label: 'Conference photography' }
+		},
+		{
+			title: 'Exhibition stands and trade fairs',
+			image: { src: '/images/cases/fl-technics/fl-technics-10.webp', alt: 'FL Technics stand at MRO Europe 2024 in Barcelona, an example of our stand photography outside Vienna' },
+			text: 'The stand before the doors open, then visitors, meetings and the team at work. At ICLR we covered the Meta stand on video. In photography we have done the same at FL Technics at MRO Europe 2024 in Barcelona, and on video at Betby’s stand at ICE Barcelona 2025.',
+			link: { url: '/brand-events', label: 'Brand event photography' }
+		},
+		{
+			title: 'Event video and interviews',
+			image: { src: '/videos/posters/short-videos/meta.webp', alt: 'Still from our Meta film for ICLR 2024 in Vienna' },
+			text: 'Short interviews shot on the stand or in the room, a film that shows the venue and the crowd, and a vertical reel on the day. The Meta film for Vienna is the example. In Berlin we filmed ICEF Digital 2024 at the InterContinental, a one-day conference on digital and AI tools in international education.',
+			link: { url: '/services', label: 'Our services' }
+		},
+		{
+			title: 'Brand events and corporate evenings',
+			image: { src: '/images/cases/redken/redken-23.webp', alt: 'Redken Symposium On Tour 2024 in Berlin, an example of our brand event work outside Vienna' },
+			text: 'Evening programmes, product shows and launches, from set-up to the party. Examples from other cities: Redken Symposium On Tour in Berlin (2024, two days of hair shows, stage education and an evening party) and Zscaler’s One True Zero Live roadshow stop in Stockholm (2024).',
+			link: { url: '/brand-events', label: 'Brand event photography' }
+		},
+		{
+			title: 'International organisations and diplomatic events',
+			image: { src: '/images/cases/woah/woah-10.webp', alt: 'WOAH Global Conference on Biological Threat Reduction in Geneva, an example of our work for international organisations outside Vienna' },
+			text: 'Protocol first: speeches, official guests and agreed captions. We have photographed WOAH in Geneva and the Korean Embassy’s reception in Prague, and we work with UNICEF across the Czech Republic.',
+			link: { url: '/diplomatic-events', label: 'Diplomatic event photography' }
+		}
+	],
+	howItWorks: [
+		{ title: 'Travel is included', text: 'A Vienna event costs the same as one anywhere else in Europe, because travel is included in every package.' },
+		{ title: 'Fast delivery', text: 'Edited photos within three days. Express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+		{ title: 'Check the airspace early', text: 'Drones may not be used everywhere in Austria. Austro Control’s Dronespace portal publishes a map of geographic zones, and in some areas extra authorisation is needed. If you want aerial footage in central Vienna, tell us at the start so the airspace can be checked.' },
+		{ title: 'Stand shoots', text: 'For a stand, send us the floor plan, the build and opening times and the people who should be interviewed. At ICLR we filmed the booth from several angles and the interviews in the middle of the crowd.' }
+	],
+	highlight: {
+		slug: 'meta-vienna-iclr',
+		heading: 'Meta at ICLR 2024, Messe Wien',
+		text: 'Meta was one of the companies with a stand at ICLR 2024, and we were the videographer for its presence. A wall panel set out Meta’s message at the event: pushing the boundaries of AI through research, infrastructure and product innovation, and another display showed Segment Anything, one of Meta’s research projects. A stand at a research conference has two audiences, the people who visit and the many more who follow online. A short film with the city, the venue, the stand and the team speaking for themselves shows what the company brought to both.',
+		image: { src: '/videos/posters/short-videos/meta.webp', alt: 'Still from our Meta film for ICLR 2024 in Vienna' }
+	},
+	gallerySlugs: ['meta-vienna-iclr', 'betby', 'icef-digital-day-berlin'],
+	feedbackSlug: 'meta-vienna-iclr',
+	faq: [
+		{ question: 'Do you charge for travel to events in Vienna?', answer: 'No. Travel is included in every package, so the price for a Vienna event is the same as for any other city in Europe.' },
+		{ question: 'Have you worked in Vienna before?', answer: 'Yes. In May 2024 we were the videographer for Meta’s stand at ICLR 2024 at Messe Wien. It is the Vienna case we currently show.' },
+		{ question: 'How quickly do we get the photos after a Vienna event?', answer: 'Edited photos arrive within three days. For press releases and same-night posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.' },
+		{ question: 'Can you use a drone at an event in Vienna?', answer: 'Drones may not be used everywhere in Austria. Austro Control’s Dronespace portal publishes a map of geographic zones, and some areas need extra authorisation. If aerial shots matter, tell us at booking so the airspace can be checked.' },
+		{ question: 'How do you get to events in Vienna?', answer: 'We travel to Vienna and other European cities for events. Travel is included in every package.' }
+	],
+	cta: 'Planning an event in Vienna? Send us the date, the venue and a rough schedule, and we’ll check our availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/meta-vienna-iclr" moreTitle="More of our work in Austria" galleryTitle="Our video work" />

@@ -1,0 +1,116 @@
+---
+// Numbered rows: number, photo, title, text and two buttons (open the form / go to the related page).
+// "Events we cover" on location pages, "What we cover" on service pages.
+import Button from '$lib/components/Button.svelte';
+import Image from '$lib/components/Image.svelte';
+
+export interface LandingRow {
+	title: string;
+	text: string;
+	/** Already sized with withImageSizes */
+	image: ImageAttributes;
+	/** Where "Discover more" goes; label is its accessible name */
+	link?: { url: string; label: string };
+}
+
+interface Props {
+	heading: string;
+	items: LandingRow[];
+	ctaLabel?: string;
+}
+
+const { heading, items, ctaLabel = 'Check availability' } = Astro.props;
+---
+
+<section class="landing-rows section">
+	<div class="center">
+		<h2 class="landing-heading">{heading}</h2>
+		<ol class="landing-rows__list">
+			{
+				items.map((item, i) => (
+					<li class="landing-rows__row">
+						<span class="landing-rows__number">{String(i + 1).padStart(2, '0')}</span>
+						{item.link ? (
+							<a href={item.link.url} class="landing-rows__image" tabindex="-1" aria-hidden="true">
+								<Image data={item.image} sizes="(min-width: 1024px) 28vw, 100vw" className="full-image" />
+							</a>
+						) : (
+							<div class="landing-rows__image">
+								<Image data={item.image} sizes="(min-width: 1024px) 28vw, 100vw" className="full-image" />
+							</div>
+						)}
+						<h3 class="landing-rows__title">{item.title}</h3>
+						<div class="landing-rows__text">
+							<p>{item.text}</p>
+							<div class="landing-rows__actions">
+								<Button data-open-form>{ctaLabel}</Button>
+								{item.link && (
+									<Button url={item.link.url} color="grey" label="Discover more" aria-label={`Discover more: ${item.link.label}`} />
+								)}
+							</div>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style lang="scss">
+	.landing-rows {
+		&__list {
+			border-bottom: 1px solid var(--grey-light);
+			list-style: none;
+			padding: 0;
+		}
+
+		&__row {
+			border-top: 1px solid var(--grey-light);
+			display: grid;
+			gap: 1.2rem;
+			padding: 2.4rem 0 3.2rem;
+
+			@include media(laptop-up) {
+				column-gap: 3rem;
+				grid-template-columns: 1fr 4fr 4fr 5fr;
+				padding: 3.2rem 0 4rem;
+			}
+		}
+
+		&__image {
+			aspect-ratio: 3 / 2;
+			border-radius: 0.5rem;
+			display: block;
+			overflow: hidden;
+		}
+
+		&__number {
+			font-size: var(--fs-s);
+		}
+
+		&__title {
+			font-size: var(--fs-l);
+			font-weight: 600;
+			letter-spacing: -0.01em;
+			line-height: 1.1;
+
+			@include media(laptop-up) {
+				font-size: var(--fs-xl);
+			}
+		}
+
+		&__text {
+			align-content: start;
+			display: grid;
+			gap: 1.6rem;
+			justify-items: start;
+			line-height: 1.4;
+		}
+
+		&__actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1rem;
+		}
+	}
+</style>

@@ -1,58 +1,11 @@
 <script lang="ts">
 	import MediaCard from '$lib/components/MediaCard.svelte';
-	import PopupVideo from '$lib/components/PopupVideo.svelte';
-	import VideoDetails from '$lib/components/VideoDetails.svelte';
 
-	import ImageDetails from '$lib/components/ImageDetails.svelte';
-	import PopupImage from '$lib/components/PopupImage.svelte';
-
-
-	let { type, video, image, date, category, title, place, location, videoUrl, price, coverage, hoveredImages, popupImages, priority }: MediaCardProps = $props();
+	// Each case links to its own page (/portfolio/<slug>); hovering plays the clip or cycles the photos
+	let { type, slug, video, image, date, category, title, place, location, hoveredImages, priority }: MediaCardProps = $props();
 
 	let isHovered = $state(false);
-	let openPopupVideo = $state(false);
-	let openPopupImage = $state(false);
-
-	const handleCardClick = (type: "image" | "video") => {
-		if (type === "video") {
-			openPopupVideo = true;
-		}
-
-		if (type === "image") {
-			openPopupImage = true;
-		}
-	};
 </script>
-
-{#if type === "video" && openPopupVideo}
-	<PopupVideo
-		onclose={() => openPopupVideo = false}
-	>
-		<VideoDetails
-			{title}
-			{videoUrl}
-			{place}
-			{location}
-			{date}
-			onclose={() => openPopupVideo = false}
-		/>
-	</PopupVideo>
-{/if}
-
-{#if type === "image" && openPopupImage}
-	<PopupImage
-		onclose={() => openPopupImage = false}
-	>
-		<ImageDetails
-			{title}
-			{place}
-			{location}
-			{date}
-			{popupImages}
-			onclose={() => openPopupImage = false}
-		/>
-	</PopupImage>
-{/if}
 
 <div
 	class="case"
@@ -62,6 +15,7 @@
 >
 	<MediaCard
 		{type}
+		{slug}
 		{video}
 		{image}
 		{date}
@@ -72,7 +26,6 @@
 		{hoveredImages}
 		{priority}
 		play={isHovered}
-		onclick={() => handleCardClick(type)}
 	/>
 </div>
 

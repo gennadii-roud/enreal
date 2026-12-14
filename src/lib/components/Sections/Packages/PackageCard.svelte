@@ -78,7 +78,10 @@
 			{#if label}
 				<div class="package-card__label">{label}</div>
 			{:else}
-				<Title tag="div">€{totalPrice.toLocaleString('en-US')}</Title>
+				<!-- Announced when the hours or add-ons change the price -->
+				<div aria-live="polite" aria-atomic="true">
+					<Title tag="div">€{totalPrice.toLocaleString('en-US')}</Title>
+				</div>
 			{/if}
       {#if isPopular}
         <div class="package-card__icon">{@html handSvg}</div>
@@ -134,16 +137,23 @@
                 onchange={(e) => toggleFeature(feature, e)}
               />
               {feature.name}
+              <span class="package-card__feature-price">+€{getFeaturePrice(feature).toLocaleString('en-US')}</span>
             </label>
           </div>
         {/each}
       </fieldset>
     {/if}
-    <Button onclick={openRequestForm}>check availability</Button>
+    <Button onclick={openRequestForm} aria-label="Check availability for {description}">Check availability</Button>
   </div>
 </div>
 
 <style lang="scss">
+  .package-card__feature-price {
+    margin-left: auto;
+    opacity: .6;
+    padding-left: 1rem;
+  }
+
   .package-card {
     background-color: var(--white);
     border-radius: .5rem;

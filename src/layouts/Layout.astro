@@ -13,7 +13,9 @@ import { OG_HEIGHT, OG_WIDTH, type OgImageName } from '$lib/seo/ogImages';
 interface Props {
 	title: string;
 	description: string;
-	ogImage?: OgImageName;
+	/** Name of a share image from ogImages, or `insights/<slug>` / `portfolio/<slug>` for an article or case cover */
+	ogImage?: OgImageName | `insights/${string}` | `portfolio/${string}`;
+	ogType?: 'website' | 'article';
 	noindex?: boolean;
 	logoDark?: boolean;
 	/** Above-the-fold image (e.g. a hero video poster) to fetch with high priority */
@@ -23,7 +25,9 @@ interface Props {
 	/** Schema.org type of the page itself (WebPage, AboutPage, CollectionPage...) */
 	pageType?: string;
 	/** Breadcrumb label for inner pages; omit on the home page */
-	breadcrumb?: string;
+	breadcrumb?: string | { name: string; path: string }[];
+	/** Link back to the list page, shown next to the logo (case and article pages) */
+	back?: { url: string; label: string };
 	/** Extra JSON-LD nodes for this page (added to the page's @graph) */
 	schema?: object[];
 }
@@ -32,12 +36,14 @@ const {
 	title,
 	description,
 	ogImage = 'home',
+	ogType = 'website',
 	noindex = false,
 	logoDark = false,
 	preloadImage,
 	preloadSrcset,
 	pageType,
 	breadcrumb,
+	back,
 	schema = []
 } = Astro.props;
 
@@ -48,7 +54,10 @@ const ogImageUrl = new URL(`/og/${ogImage}.jpg`, site).href;
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@graph': [
-		...siteSchema(site, new URL('/og/home.jpg', site).href),
+		...siteSchema(site, new URL('/og/home.jpg', site).href, {
+			// Link the business to its price catalogue only where the catalogue node is defined (/prices)
+			catalog: schema.some((node) => String((node as { '@id'?: string })['@id'] ?? '').endsWith('/prices#catalog'))
+		}),
 		...(noindex ? [] : pageSchema(site, { url: canonical, title, description, image: ogImageUrl, type: pageType, breadcrumb })),
 		...schema
 	]
@@ -71,7 +80,7 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 		<meta name="description" content={description} />
 		{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
 
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={SITE_NAME} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -99,7 +108,7 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 	</head>
 	<body>
 		<div class="wrapper">
-			<Header client:load {logoDark} />
+			<Header client:load {logoDark} {back} />
 			<main class="main">
 				<slot />
 			</main>

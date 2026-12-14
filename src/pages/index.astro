@@ -14,6 +14,13 @@ import { faqItems, feedbackCard, imageContentItems, logoItems, mediaGalleryItems
 import { withImageSizes } from '$lib/server/imageSizes';
 import { faqSchema } from '$lib/seo/schema';
 
+// Hero photos, cross-fading every 10 seconds
+const heroImages = await withImageSizes([
+	{ src: '/images/service-fashion-shows-image-01.webp', alt: 'Redken Symposium in Berlin: a full arena in front of the stage' },
+	{ src: '/images/cases/avalanche/avalanche-49.webp', alt: 'Panel on stage at Avalanche House in Istanbul' },
+	{ src: '/images/hero-synthony.webp', alt: 'Lasers over a full arena at the Synthony concert in Prague' }
+] as ImageAttributes[]);
+
 const [logos, gallery, card, imageContent] = await Promise.all([
 	withImageSizes(logoItems),
 	withImageSizes(mediaGalleryItems),
@@ -23,16 +30,19 @@ const [logos, gallery, card, imageContent] = await Promise.all([
 ---
 
 <Layout
-	title="Event Photography & Videography Studio in Europe - EnReal"
-	description="Prague-based event photography and videography studio covering conferences, brand events, diplomatic events and fashion shows across Europe."
+	title="EnReal Studio: Event Photography & Videography in Europe"
+	description="Event photography and videography studio covering conferences, brand events, diplomatic events and fashion shows across Europe."
 	ogImage="home"
-	preloadImage="/videos/posters/main-video.webp"
+	preloadImage={heroImages[0].src}
+	preloadSrcset={heroImages[0].srcset}
 	schema={[faqSchema(faqItems)]}
 >
 	<HeroMain
-		video={{ src: '/videos/main-video.mp4' }}
+		client:load
+		images={heroImages}
+		interval={10000}
 		title="We’re an event <br> photography and videography <br> studio in Europe"
-		text="Based in Prague, we cover photography and videography for events across Europe. We work with what’s already there: light, space, people - capturing key moments and details as they happen. Just clear and consistent documentation of the event."
+		text="We cover photography and videography for events across Europe. We work with what’s already there: light, space, people - capturing key moments and details as they happen. Just clear and consistent documentation of the event."
 	/>
 	<Logos text="Clients we’ve worked with" items={logos} />
 	<Cta
@@ -42,7 +52,7 @@ const [logos, gallery, card, imageContent] = await Promise.all([
 	<Feedback client:visible {card} {testimonials} />
 	<Cta
 		text="We work with events at every scale - from intimate gatherings to large productions - anywhere in Europe. <i>Recently in Berlin, Barcelona, Vienna, Geneva, Stockholm, Athens and Istanbul, with travel included in every package.</i>"
-		button={{ url: '/portfolio', label: 'view all work', color: 'transparent' }}
+		button={{ url: '/portfolio', label: 'View all work', color: 'transparent' }}
 	/>
 	<ImageContent items={imageContent} />
 	<Packages
@@ -54,7 +64,7 @@ const [logos, gallery, card, imageContent] = await Promise.all([
 		note="Custom packages available on request"
 		cards={packagesData}
 		ctaText="Create unforgettable moments. <i>Preserve the feeling, the atmosphere, and the energy of the day - not just the timeline.</i>"
-		ctaButton={{ url: '#', label: 'check availability', color: 'white' }}
+		ctaButton={{ url: '#', label: 'Check availability', color: 'white' }}
 	/>
 	<Faq client:visible title="Your questions answered" items={faqItems} />
 </Layout>

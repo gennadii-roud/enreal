@@ -1,0 +1,101 @@
+---
+// Venue cards: photo, district, venue name, what we did there and a link to the case. "Venues we've worked at" on location pages.
+import Image from '$lib/components/Image.svelte';
+import { caseUrl } from '$lib/server/cases';
+
+export interface LandingVenue {
+	name: string;
+	/** District or street, shown above the name */
+	area: string;
+	text: string;
+	/** Case slug: the photo and "See the case" link go to its page */
+	slug: string;
+	/** Already sized with withImageSizes */
+	image: ImageAttributes;
+}
+
+interface Props {
+	heading: string;
+	items: LandingVenue[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="landing-venues section">
+	<div class="center">
+		<h2 class="landing-heading">{heading}</h2>
+		<ul class="landing-venues__list">
+			{
+				items.map((venue) => (
+					<li class="landing-venues__item">
+						<a href={caseUrl(venue.slug)} class="landing-venues__image" tabindex="-1" aria-hidden="true">
+							<Image data={venue.image} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw" className="full-image" />
+						</a>
+						<span class="landing-venues__area">{venue.area}</span>
+						<h3 class="landing-venues__name">{venue.name}</h3>
+						<p class="landing-venues__text">{venue.text}</p>
+						<a href={caseUrl(venue.slug)} class="landing-venues__link">See the case →</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style lang="scss">
+	.landing-venues {
+		&__list {
+			display: grid;
+			gap: 4rem 1.5rem;
+			list-style: none;
+			padding: 0;
+
+			@include media(tablet-up) {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			@include media(laptop-up) {
+				gap: 6rem 3rem;
+				grid-template-columns: repeat(4, 1fr);
+			}
+		}
+
+		&__item {
+			align-content: start;
+			display: grid;
+			gap: 1rem;
+		}
+
+		&__image {
+			aspect-ratio: 4 / 3;
+			border-radius: 0.5rem;
+			display: block;
+			margin-bottom: 1rem;
+			overflow: hidden;
+		}
+
+		&__area {
+			color: var(--grey);
+			font-size: var(--fs-xs);
+		}
+
+		&__name {
+			font-size: var(--fs-l);
+			font-weight: 500;
+			letter-spacing: -0.01em;
+			line-height: 1.1;
+		}
+
+		&__text {
+			line-height: 1.4;
+		}
+
+		&__link {
+			display: inline-block;
+			font-size: var(--fs-s);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+</style>

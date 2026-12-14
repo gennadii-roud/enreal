@@ -78,7 +78,7 @@
 
 		&__error {
 			color: var(--error);
-			font-size: 1.4rem;
+			font-size: 1.7rem;
 			margin-top: .6rem;
 		}
 

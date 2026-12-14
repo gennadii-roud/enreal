@@ -72,7 +72,7 @@
 
     &__item {
       border-bottom: .1rem solid rgba(0, 0, 0, .2);
-      font-size: 1.6rem;
+      font-size: 1.7rem;
     }
 
     &__question {
@@ -130,7 +130,7 @@
 
     &__answer {
       display: grid;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       grid-template-rows: 0fr;
       transition: grid-template-rows .3s, padding .3s;
 

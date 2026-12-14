@@ -1,0 +1,171 @@
+---
+// City landing page for Prague. Copy: docs/locations/prague.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+import { caseUrl } from '$lib/server/cases';
+
+const venues = [
+	{
+		name: 'Mandarin Oriental, Prague',
+		area: 'Malá Strana',
+		image: { src: '/images/cases/usercentrics/usercentrics-10.webp', alt: 'Usercentrics roadshow in the vaulted hall of the Mandarin Oriental, Prague' },
+		text: 'Usercentrics held the Prague edition of its Privacy-Led Marketing Roadshow here in November 2025. We photographed the talks, the working sessions at the tables, attendee portraits and the welcome pack. The hall is vaulted, with warm, low light, so we work without flash and keep the room’s colour.',
+		slug: 'usercentrics'
+	},
+	{
+		name: 'Žofín Palace',
+		area: 'Slovanský ostrov',
+		image: { src: '/videos/posters/short-videos/whieda.webp', alt: 'Still from the Whieda event film at Žofín Palace, Prague' },
+		text: 'Whieda marked its first year on the European market with an evening at Žofín in 2025. We made the event film, from aerial shots of the Vltava at dusk to the red carpet at the palace entrance.',
+		slug: 'whieda-1-year-in-europe'
+	},
+	{
+		name: 'PVA EXPO PRAHA',
+		area: 'Letňany',
+		image: { src: '/images/cases/stellas-for-beauty/stellas-for-beauty-01.webp', alt: 'Stellas stand at the FOR BEAUTY trade fair, PVA EXPO PRAHA' },
+		text: 'We photographed the Stellas stand at the FOR BEAUTY trade fair twice in 2026, in April and in October: the stand, product demos, visitors and the team at work.',
+		slug: 'stellas-for-beauty'
+	},
+	{
+		name: 'Hilton Prague Old Town',
+		area: 'V Celnici, Prague 1',
+		image: { src: '/images/cases/hilton-cartolina/hilton-cartolina-01.webp', alt: 'Cartolina Bar & Ristorante at Hilton Prague Old Town before the opening' },
+		text: 'For Hilton we photographed the opening night of Cartolina Bar & Ristorante, the hotel’s new Italian restaurant, in November 2026: the interiors before guests arrived, the photo wall, the speeches, live music and the prize draw.',
+		slug: 'hilton-cartolina'
+	},
+	{
+		name: 'W Prague, Le Petit Beefbar au Grand Café',
+		area: 'Wenceslas Square',
+		image: { src: '/images/cases/exoclick/exoclick-09.webp', alt: 'ExoClick 20th anniversary dinner in the Grand Café at W Prague' },
+		text: 'ExoClick celebrated 20 years with a private dinner in the old Grand Café of the former Grand Hotel Evropa in September 2026. We covered arrivals at the anniversary backdrop, the reception on the gallery, the dinner and toasts, and the after-party with a DJ in the hotel bar.',
+		slug: 'exoclick'
+	},
+	{
+		name: 'Sportovní hala Fortuna',
+		area: 'Výstaviště, Holešovice',
+		image: { src: '/images/cases/the-synthony-prague/the-synthony-prague-17.webp', alt: 'Lasers over a full floor at Synthony, Sportovní hala Fortuna, Prague' },
+		text: 'Synthony brought its orchestra, DJs and vocalists to the arena in October 2026. We worked from soundcheck to the final bow: the empty stage, musicians backstage, the pit, wide frames of the lasers over a full floor, and the crowd at the barrier.',
+		slug: 'the-synthony-prague'
+	},
+	{
+		name: 'Divadlo Komedie',
+		area: 'Jungmannova, Prague 1',
+		image: { src: '/images/cases/caligula-ivan-franko-theatre/caligula-ivan-franko-theatre-10.webp', alt: 'Caligula by the Ivan Franko National Theatre at Divadlo Komedie, Prague' },
+		text: 'Kyiv’s Ivan Franko National Theatre played Camus’s Caligula here in March 2025, during the Month of Ukraine festival (Měsíc Ukrajiny). We photographed the performance, the curtain call and the discussion after the show.',
+		slug: 'caligula-ivan-franko-theatre'
+	}
+];
+
+const eventTypes = [
+	{
+		title: 'Conferences, congresses and roadshows',
+		image: { src: '/images/cases/choice-moderni-gastro/choice-moderni-gastro-14.webp', alt: 'Full hall at the Moderní Gastro conference by Choice in Prague' },
+		text: 'Speakers, panels, the audience and the networking around them. In Prague we covered the Usercentrics roadshow at the Mandarin Oriental and UNICEF’s CESTY conference on refugee youth and the Czech labour market (September 2025), part of a series of UNICEF events we have photographed across the Czech Republic since 2024. In October 2026 we photographed Moderní Gastro, the conference Choice organises for restaurant owners, with panels, partner stands and a full hall; we have worked with Choice in Prague since 2023.',
+		link: { url: '/conference', label: 'Conference photography' }
+	},
+	{
+		title: 'Corporate events, gala dinners and anniversaries',
+		image: { src: '/images/cases/exoclick/exoclick-22.webp', alt: 'ExoClick 20th anniversary dinner in the Grand Café at W Prague' },
+		text: 'Evening programmes with speeches, a stage, dinner and guests in a historic hall. Recent Prague examples: Whieda’s anniversary at Žofín, ExoClick’s 20th anniversary dinner at W Prague (September 2026) and the Beauty Me Cosmo gala dinner (November 2026).',
+		link: { url: '/brand-events', label: 'Brand event photography' }
+	},
+	{
+		title: 'Openings, launches and brand events',
+		image: { src: '/images/cases/beauty-me-cosmo/beauty-me-cosmo-28.webp', alt: 'Ribbon cutting at the Beauty Me Cosmo salon opening in Prague' },
+		text: 'The space, the product, the people who made it and the first guests. In Prague: the Cartolina restaurant opening for Hilton and the Beauty Me Cosmo salon opening.',
+		link: { url: '/brand-events', label: 'Brand event photography' }
+	},
+	{
+		title: 'Trade fairs and exhibition stands',
+		image: { src: '/images/cases/stellas-for-beauty/stellas-for-beauty-41.webp', alt: 'Visitors crowding the Stella’s stand at FOR BEAUTY, PVA EXPO PRAHA' },
+		text: 'Stand photos before the doors open, then demos, visitor conversations and the team at work. In Prague: Stellas at FOR BEAUTY, PVA EXPO PRAHA, spring and autumn 2026.',
+		link: { url: caseUrl('stellas-for-beauty'), label: 'See the Stellas case' }
+	},
+	{
+		title: 'Embassy receptions and international organisations',
+		image: { src: '/images/cases/korean-embassy-in-czech-republic/korean-embassy-in-czech-republic-19.webp', alt: 'Korean Embassy reception in a historic hall in Prague' },
+		text: 'Protocol first: speeches, toasts, official guests and the cultural programme, with captions agreed in advance. In Prague we photographed the Korean Embassy’s reception in 2025, the year of 35 years of Czech-Korean relations, and UNICEF events across the Czech Republic.',
+		link: { url: '/diplomatic-events', label: 'Diplomatic event photography' }
+	},
+	{
+		title: 'Concerts, dance and stage shows',
+		image: { src: '/images/cases/world-of-dance-prague/world-of-dance-prague-09.webp', alt: 'Crew performing on stage at World of Dance Prague' },
+		text: 'Stage light, movement and the crowd, shot from positions agreed with the production. In Prague: Synthony at Sportovní hala Fortuna, World of Dance Prague, and the Ivan Franko National Theatre’s Caligula at Divadlo Komedie.',
+		link: { url: caseUrl('the-synthony-prague'), label: 'See the Synthony case' }
+	},
+	{
+		title: 'Event films, aftermovies and interviews',
+		image: { src: '/videos/posters/short-videos/whieda.webp', alt: 'Still from the Whieda event film at Žofín Palace, Prague' },
+		text: 'A same-day vertical reel for social media, then a highlight film and short interviews. Our Prague film for Whieda opens over the Vltava at dusk, then moves to the red carpet at Žofín.',
+		link: { url: caseUrl('whieda-1-year-in-europe'), label: 'Watch the Whieda film' }
+	}
+];
+
+const faqItems = [
+	{
+		question: 'Do you charge for travel to events in Prague?',
+		answer: 'No. Travel is included in every package, so the price for a Prague event is the same as for any other city in Europe.'
+	},
+	{
+		question: 'Which Prague venues have you worked at?',
+		answer:
+			'Among others: the Mandarin Oriental, Žofín Palace, PVA EXPO PRAHA in Letňany, W Prague, Hilton Prague Old Town, Sportovní hala Fortuna and Divadlo Komedie.'
+	},
+	{
+		question: 'How quickly do we get the photos after a Prague event?',
+		answer:
+			'Edited photos arrive within three days. For press releases and same-night posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.'
+	},
+	{
+		question: 'Do you only work in Prague?',
+		answer:
+			'No. We cover events across Europe, including Berlin, Barcelona, Geneva and Istanbul, with travel included in every package. See all our locations at /locations.'
+	}
+];
+
+const howItWorks = [
+	{
+		title: 'No travel costs',
+		text: 'Travel is included in every package, so a Prague event costs the same as one anywhere else in Europe. More of our projects happen in Prague than in any other city, from the Mandarin Oriental to PVA EXPO PRAHA.'
+	},
+	{
+		title: 'Fast delivery',
+		text: 'Edited photos within three days. Need images the same night for press or social? Express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event and the aftermovie follows.'
+	},
+	{
+		title: 'English-speaking team',
+		text: 'We work in English with international teams, from the first brief to the final delivery, so organisers, speakers and guests can talk to us directly on the day.'
+	},
+	{
+		title: 'One small team',
+		text: 'Two photographers and a videographer, working across Europe. You talk directly to the people who cover your event, with no agency layers in between.'
+	}
+];
+---
+
+<CityPage
+	city="Prague"
+	country="Czech Republic"
+	path="/locations/prague"
+	title="Event Photographer in Prague: Photo & Video - EnReal"
+	description="Event photo and video in Prague: conferences, galas, trade fairs and embassy receptions at the Mandarin Oriental, Žofín and PVA EXPO. Travel included."
+	ogImage="portfolio/the-synthony-prague"
+	h1="Event photographer and videographer in Prague"
+	intro="We photograph and film events in Prague for international companies, embassies and organisations: conferences at the Mandarin Oriental, galas at Žofín Palace and W Prague, trade fair stands at PVA EXPO PRAHA, a restaurant opening at Hilton Prague Old Town, and concerts, theatre and dance shows. Prague is one of the cities we work in most often, alongside Berlin, Geneva and Barcelona."
+	hero={{ src: '/images/cases/the-synthony-prague/the-synthony-prague-12.webp', alt: 'Synthony concert at Sportovní hala Fortuna in Prague, photographed by EnReal' }}
+	heroPosition="center 85%"
+	{eventTypes}
+	{venues}
+	{howItWorks}
+	highlight={{
+		slug: 'usercentrics',
+		heading: 'Usercentrics at the Mandarin Oriental',
+		text: 'Usercentrics brought its Privacy-Led Marketing Roadshow to Prague in November 2025. In the hotel’s vaulted hall we covered the talks at the lectern, the working sessions at round tables and a large set of natural portraits of attendees, plus the branding and the welcome pack. The set gives the team photos for recaps, social media and the invitations to the next edition.',
+		image: { src: '/images/cases/usercentrics/usercentrics-35.webp', alt: 'Attendees at the Usercentrics roadshow at the Mandarin Oriental, Prague' }
+	}}
+	gallerySlugs={['hilton-cartolina', 'whieda-1-year-in-europe', 'the-synthony-prague']}
+	feedbackSlug="exoclick"
+	moreTitle="More of our work in Prague"
+	faq={faqItems}
+	cta="Planning an event in Prague? Send us the date, the venue and a rough schedule, and we'll check our availability and send a quote with travel already included."
+/>

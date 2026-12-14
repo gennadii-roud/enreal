@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Image from '$lib/components/Image.svelte';
+import PortfolioTop from '$lib/components/Sections/Portfolio/PortfolioTop.svelte';
+import { services } from '$lib/data/services';
+import { withImageSizes } from '$lib/server/imageSizes';
+
+const items = await withImageSizes(services);
+---
+
+<Layout
+	title="Event Photography & Videography Services in Europe - EnReal"
+	description="Photo and video for conferences, brand events, diplomatic events and fashion shows, plus commercial photography for hotels. Across Europe, travel included."
+	pageType="CollectionPage"
+	breadcrumb="Services"
+	preloadImage={items[0].image.src}
+	preloadSrcset={items[0].image.srcset}
+	logoDark
+>
+	<section class="services section">
+		<div class="center">
+			<div class="services__top">
+				<PortfolioTop
+					title="Our services"
+					text="Photo and video coverage for conferences, brand events, diplomatic events and fashion shows, plus commercial photography for hotels and restaurants, anywhere in Europe."
+				/>
+			</div>
+
+			<ol class="services__list">
+				{
+					items.map((item, i) => (
+						<li class="services__row">
+							<a href={item.url} class="services__link">
+								<span class="services__number">{String(i + 1).padStart(2, '0')}</span>
+								<div class="services__image">
+									<Image data={item.image} sizes="(min-width: 1024px) 22vw, 100vw" className="full-image" priority={i === 0} />
+								</div>
+								<h2 class="services__title">{item.title}</h2>
+								<div class="services__text wysiwyg-content">
+									{item.text.map((paragraph) => <p>{paragraph}</p>)}
+									<span class="services__more">Learn more →</span>
+								</div>
+							</a>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+</Layout>
+
+<style lang="scss">
+	.services {
+		padding-top: 11rem;
+
+		@include media(laptop-up) {
+			padding-top: var(--page-top);
+		}
+
+		&__top {
+			margin-bottom: 3rem;
+
+			@include media(laptop-up) {
+				margin-bottom: 5rem;
+			}
+		}
+
+		&__list {
+			border-bottom: 1px solid var(--grey-light);
+			list-style: none;
+			padding: 0;
+		}
+
+		&__row {
+			border-top: 1px solid var(--grey-light);
+		}
+
+		&__link {
+			display: grid;
+			gap: 1.6rem;
+			grid-template-areas:
+				'number number'
+				'image image'
+				'title title'
+				'text text';
+			padding: 2.4rem 0 3.2rem;
+
+			@include media(laptop-up) {
+				column-gap: 3rem;
+				grid-template-areas: 'number image title text';
+				grid-template-columns: 2fr 3fr 4fr 4fr;
+				padding: 3.2rem 0 6rem;
+			}
+		}
+
+		&__number {
+			font-size: var(--fs-s);
+			grid-area: number;
+		}
+
+		&__image {
+			aspect-ratio: 4 / 3;
+			border-radius: 0.5rem;
+			grid-area: image;
+			overflow: hidden;
+
+			:global(img) {
+				transition: transform 0.6s ease;
+			}
+		}
+
+		&__title {
+			font-size: var(--fs-xl);
+			font-weight: 600;
+			grid-area: title;
+			letter-spacing: -0.02em;
+			line-height: 1.05;
+			max-width: 16ch;
+
+			@include media(laptop-up) {
+				font-size: var(--fs-2xl);
+			}
+		}
+
+		&__text {
+			grid-area: text;
+		}
+
+		&__more {
+			display: inline-block;
+			font-size: var(--fs-s);
+			margin-top: 2rem;
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+
+		@media (hover: hover) {
+			&__link:hover &__image :global(img) {
+				transform: scale(1.04);
+			}
+
+			&__link:hover &__title {
+				text-decoration: underline;
+				text-decoration-thickness: 0.06em;
+				text-underline-offset: 0.12em;
+			}
+		}
+	}
+</style>

@@ -6,11 +6,13 @@
 	interface Props {
 		title?: string;
 		titleTag?: 'h1' | 'h2';
+		/** Short description shown under the title */
+		text?: string;
     twoTextualItems?: boolean;
 		items?: GridContentItem[];
 	}
 
-	let { title, titleTag = 'h2', items, twoTextualItems = false }: Props = $props();
+	let { title, titleTag = 'h2', text, items, twoTextualItems = false }: Props = $props();
 
 	// Each visual/textual item gets its own grid-area number (card1, card2... / textual1, textual2...)
 	const areas = $derived.by(() => {
@@ -22,8 +24,15 @@
 
 <section class="grid-content" class:two-textual-items={twoTextualItems}>
 	<div class="center">
-		{#if title}
-			<Title tag={titleTag} className="hide-mobile">{title}</Title>
+		{#if title || text}
+			<div class="grid-content__head hide-mobile">
+				{#if title}
+					<Title tag={titleTag}>{title}</Title>
+				{/if}
+				{#if text}
+					<p class="grid-content__text page-intro">{text}</p>
+				{/if}
+			</div>
 		{/if}
 		{#if items?.length}
 			<div class="grid-content__items">
@@ -62,23 +71,28 @@
 
     @include media(laptop-up) {
       padding-bottom: 2.5rem;
-      padding-top: 9.9rem;
+      padding-top: var(--page-top);
     }
 
-    :global(.title) {
-      font-weight: 600;
+    // Title on the left, the short description on the right, sharing one row
+    &__head {
       margin-bottom: 3rem;
-      margin-left: auto;
-			text-transform: uppercase;
-      width: fit-content;
 
       @include media(tablet-up) {
+        align-items: flex-start;
+        display: flex;
+        gap: 4rem;
+        justify-content: space-between;
         margin-bottom: 5rem;
       }
 
       @include media(laptop-up) {
         margin-bottom: 7.1rem;
       }
+    }
+
+    :global(.title) {
+      width: fit-content;
     }
 
     &__items {

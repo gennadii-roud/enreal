@@ -1,0 +1,66 @@
+---
+// City landing page for Geneva. Copy: docs/locations/geneva.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Geneva', country: 'Switzerland', path: '/locations/geneva',
+  title: 'Event Photographer in Geneva: Photo & Video - EnReal',
+  description: 'Event photo and video in Geneva: conferences and international organisation meetings, including the CICG. Travel included in every package.',
+  h1: 'Event photographer and videographer in Geneva',
+  intro: 'We photograph events in Geneva for international organisations and companies. In October 2025 we were the event photographers at the World Organisation for Animal Health’s Global Conference on Biological Threat Reduction at the CICG, the International Conference Centre Geneva, and in 2024 we covered the */dxg Leadership Summit, an internal Wolters Kluwer leadership meeting. We are a small Europe-based team (two photographers and one videographer) and we travel to Geneva for each job. Travel is included in every package.',
+  hero: { src: '/images/cases/woah/woah-18.webp', alt: 'Plenary hall at the CICG in Geneva during the WOAH Global Conference on Biological Threat Reduction, with a panel on stage and delegates at tiered desks' },
+  venues: [
+    {
+      name: 'CICG, International Conference Centre Geneva',
+      area: 'Rue de Varembé, UN district',
+      image: { src: '/images/cases/woah/woah-03.webp', alt: 'Opening ceremony of the WOAH Global Conference on Biological Threat Reduction at the CICG, Geneva, 28–30 October 2025' },
+      text: 'The World Organisation for Animal Health (WOAH) held its third Global Conference on Biological Threat Reduction here from 28 to 30 October 2025. According to WOAH, nearly 500 participants from 95 countries took part. The main hall has tiered desk rows and a deep stage, so we shot it from several positions: wide frames of the full room during the opening ceremony, the panels under the orange conference branding, keynote speakers at the lectern, and delegates in the rows listening through interpretation headsets. Away from the plenary we followed the workshop sessions at round tables, the poster session, conversations in the foyers and portraits at the branded photo wall.',
+      slug: 'woah'
+    }
+  ],
+  eventTypes: [
+    {
+      title: 'Conferences and congresses',
+      image: { src: '/images/cases/woah/woah-16.webp', alt: 'Speaker at the lectern during the WOAH conference at the CICG, Geneva' },
+      text: 'Speakers, panels, the audience and the networking around them. At the WOAH conference the programme ran from plenaries to side sessions in smaller rooms, so we moved between the main hall, workshop tables and the poster session to give the client a record of all three formats.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'International organisations and official events',
+      image: { src: '/images/cases/woah/woah-07.webp', alt: 'Delegates listening through interpretation headsets in the plenary hall of the CICG, Geneva' },
+      text: 'Geneva is where many international organisations hold their meetings, and our WOAH work was for one of them. We work with attention to protocol: speakers, delegations and official guests photographed with the conference name, dates and city in frame, so the pictures can go straight into reports, news stories and speaker communications.',
+      link: { url: '/diplomatic-events', label: 'Diplomatic events' }
+    },
+    {
+      title: 'Internal corporate meetings',
+      image: { src: '/images/cases/dxg-wolters-kluwer/dxg-wolters-kluwer-29.webp', alt: 'Keynote speaker on stage at the */dxg Leadership Summit 2024 in Geneva' },
+      text: 'For the */dxg Leadership Summit (2024), Wolters Kluwer’s Digital eXperience Group brought its leaders together under the line “The heartbeat of innovation”. We photographed keynotes, fireside chats in white armchairs, working sessions at numbered tables and networking in the foyer and garden, plus the setting before the doors opened. Internal events need photos for recaps, intranet stories and a record of who took part.',
+      link: { url: '/brand-events', label: 'Brand events' }
+    }
+  ],
+  howItWorks: [
+    { title: 'Travel', text: 'We travel to Geneva for every job. Travel is included in every package, so a Geneva event costs the same as one anywhere else in Europe.' },
+    { title: 'Delivery', text: 'Edited photos within three days. If you need images the same day for press or social, add express delivery: 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+    { title: 'Language', text: 'We work in English with international teams.' },
+    { title: 'Team', text: 'Two photographers and one videographer. With two photographers we can cover the main hall and a side room at the same time.' }
+  ],
+  highlight: {
+    slug: 'woah',
+    heading: 'WOAH at the CICG',
+    text: 'WOAH’s Global Conference on Biological Threat Reduction brought together people from veterinary services, law enforcement and security, public health, disarmament, academia, international organisations and the private sector. We were there as the event photographer. The set gives WOAH plenary and panel images for reports and news stories, close portraits for speaker communications, and candid networking shots that show the cross-sector exchange the conference was built around.',
+    image: { src: '/images/cases/woah/woah-25.webp', alt: 'Full plenary hall at the CICG during a session of the WOAH conference, Geneva' }
+  },
+  gallerySlugs: ['woah', 'dxg-wolters-kluwer', 'lsx'],
+  feedbackSlug: 'woah',
+  faq: [
+    { question: 'Do you charge for travel to events in Geneva?', answer: 'No. Travel is included in every package, so the price for a Geneva event is the same as for any other city in Europe.' },
+    { question: 'Which Geneva venues have you worked at?', answer: 'The CICG, the International Conference Centre Geneva, where we photographed WOAH’s Global Conference on Biological Threat Reduction in October 2025, and a hotel ballroom for the */dxg Leadership Summit in 2024. If your venue is new to us, tell us the date and address and we will plan the shoot around it.' },
+    { question: 'How quickly do we get the photos after a Geneva event?', answer: 'Edited photos arrive within three days. For press releases and same-day posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.' },
+    { question: 'Can you use a drone at an event in Geneva?', answer: 'Drone coverage is an add-on to video packages. In Switzerland the Federal Office of Civil Aviation (FOCA) requires pilots to check the official interactive drone map before every flight, and flying inside an airport control zone needs permission from the responsible authority. Tell us at booking if you want aerial shots so we can check the location first.' }
+  ],
+  cta: 'Send us the date, the venue and a rough schedule. We’ll confirm availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/woah" moreTitle="More of our work in Switzerland" />

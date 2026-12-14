@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Contact from '$lib/components/Contact.svelte';
+import Form from '$lib/components/Sections/ContactForm/Form.svelte';
+import Title from '$lib/components/Title.svelte';
+import Video from '$lib/components/Video.svelte';
+import { contactData } from '$lib/data/contactData';
+
+// The studio phone and address stay in the footer and the schema, not on this page
+const details = contactData.filter((item) => item.label !== 'Studio');
+---
+
+<Layout
+	title="Contact EnReal | Event Photography & Videography in Europe"
+	description="Check our availability for your event. Send the date and city, or email hi@enreal.studio. We cover events across Europe."
+	pageType="ContactPage"
+	breadcrumb="Contact"
+>
+	<section class="contact-page section section--with-bg">
+		<div class="contact-page__background">
+			<Video client:load src="/videos/blur.mp4" />
+		</div>
+		<div class="center">
+			<div class="contact-page__grid">
+				<div class="contact-page__intro">
+					<Title tag="h1">Contact us</Title>
+					<p class="contact-page__text page-intro">
+						Tell us the date and city of your event, and we'll check our availability. Travel across Europe is included in every package.
+					</p>
+					<div class="contact-page__details">
+						<Contact contactData={details} />
+					</div>
+				</div>
+				<div class="contact-page__form">
+					<Title tag="h2" size="xs" className="contact-page__form-title">Write to us</Title>
+					<Form client:load />
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style lang="scss">
+	.contact-page {
+		background-color: var(--black);
+		color: var(--white);
+		overflow: hidden;
+		padding-top: 11rem;
+		position: relative;
+
+		@include media(laptop-up) {
+			padding-top: var(--page-top);
+		}
+
+		&__background {
+			inset: 0;
+			position: absolute;
+
+			:global(video) {
+				display: block;
+				height: 100%;
+				object-fit: cover;
+				width: 100%;
+			}
+		}
+
+		&__grid {
+			display: grid;
+			gap: 4rem;
+			position: relative;
+
+			@include media(laptop-up) {
+				align-items: start;
+				column-gap: 3rem;
+				grid-template-columns: 6fr 5fr;
+			}
+		}
+
+		&__intro {
+			display: flex;
+			flex-direction: column;
+			gap: 2rem;
+
+			:global(.title) {
+				margin: 0;
+			}
+
+			@include media(laptop-up) {
+				height: 100%;
+			}
+		}
+
+		&__details {
+			@include media(laptop-up) {
+				font-size: var(--fs-m);
+				margin-top: auto;
+			}
+
+			:global(.contact__label) {
+				color: rgba(255, 255, 255, 0.6);
+			}
+
+			:global(a:hover) {
+				opacity: 0.7;
+			}
+		}
+
+		&__form {
+			background-color: var(--white);
+			border-radius: 0.5rem;
+			color: var(--black);
+			padding: 2rem 1.5rem;
+
+			@include media(tablet-up) {
+				padding: 3.2rem;
+			}
+
+			@include media(laptop-up) {
+				padding: 4rem 3.6rem;
+			}
+
+			:global(.contact-page__form-title) {
+				font-size: var(--fs-l);
+				font-weight: 500;
+				line-height: 1.1;
+				margin-bottom: 1.6rem;
+
+				@include media(laptop-up) {
+					font-size: 3.2rem;
+				}
+			}
+		}
+	}
+</style>

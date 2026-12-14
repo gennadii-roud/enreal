@@ -1,0 +1,118 @@
+---
+// Top of a landing page (service and location pages): H1 on the left, intro and button on the right, then a wide cover photo.
+import Button from '$lib/components/Button.svelte';
+import Image from '$lib/components/Image.svelte';
+
+interface Props {
+	title: string;
+	/** Plain text, shown next to the H1 */
+	intro: string;
+	/** Already sized with withImageSizes */
+	image: ImageAttributes;
+	/** Mobile-only link back to the hub page (desktop shows it in the header) */
+	back?: { url: string; label: string };
+	buttonLabel?: string;
+	/** Focal point of the cover when it is cropped to the wide frame (CSS object-position), e.g. "center 80%" */
+	position?: string;
+}
+
+const { title, intro, image, back, buttonLabel = 'Check availability', position } = Astro.props;
+---
+
+<section class="landing-header section">
+	<div class="center">
+		<header class="landing-header__top">
+			{back && <a href={back.url} class="landing-header__back hide-tablet-up">← {back.label}</a>}
+			<h1 class="landing-header__title">{title}</h1>
+			<div class="landing-header__intro">
+				<p class="page-intro">{intro}</p>
+				<Button data-open-form>{buttonLabel}</Button>
+			</div>
+		</header>
+
+		<div class="landing-header__cover" style={position ? `--cover-position: ${position}` : undefined}>
+			<Image data={image} sizes="(min-width: 1900px) 1870px, 100vw" className="full-image" priority />
+		</div>
+	</div>
+</section>
+
+<style lang="scss">
+	.landing-header {
+		padding-top: 11rem;
+
+		@include media(laptop-up) {
+			padding-top: var(--page-top);
+		}
+
+		&__top {
+			display: grid;
+			gap: 2rem;
+			margin-bottom: 4rem;
+
+			// Same columns as the numbered rows below (LandingRows): the H1 spans the first three, the intro sits in the
+			// last one, so the intro lines up with the row texts
+			@include media(laptop-up) {
+				align-items: start;
+				column-gap: 3rem;
+				grid-template-columns: 1fr 4fr 4fr 5fr;
+				margin-bottom: 6rem;
+			}
+		}
+
+		&__back {
+			color: var(--grey);
+			justify-self: start;
+		}
+
+		&__title {
+			font-size: var(--fs-xl);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			line-height: 1.05;
+			max-width: 12em;
+			text-wrap: balance;
+
+			@include media(laptop-up) {
+				grid-column: 1 / 4;
+			}
+
+			@include media(tablet-up) {
+				font-size: var(--fs-3xl);
+			}
+
+			@include media(laptop-up) {
+				font-size: var(--fs-4xl);
+			}
+		}
+
+		&__intro {
+			display: grid;
+			gap: 2.4rem;
+			justify-items: start;
+			max-width: 32.6rem;
+
+			@include media(laptop-up) {
+				grid-column: 4;
+				max-width: none;
+
+				.page-intro {
+					max-width: none;
+				}
+			}
+		}
+
+		&__cover {
+			aspect-ratio: 3 / 2;
+			border-radius: 0.5rem;
+			overflow: hidden;
+
+			@include media(laptop-up) {
+				aspect-ratio: 21 / 9;
+			}
+
+			:global(img) {
+				object-position: var(--cover-position, center);
+			}
+		}
+	}
+</style>

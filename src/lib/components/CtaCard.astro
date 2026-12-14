@@ -1,0 +1,47 @@
+---
+// Black card with the packages background video and a CTA that opens the contact form.
+// Used at the end of insights articles and the locations hub.
+import Cta from '$lib/components/Cta.svelte';
+import Video from '$lib/components/Video.svelte';
+
+interface Props {
+	text?: string;
+	label?: string;
+}
+
+const { text = "Planning an event in Europe? Tell us the date and we'll check our availability.", label = 'Check availability' } = Astro.props;
+---
+
+<section class="cta-card section">
+	<div class="center">
+		<div class="cta-card__box">
+			<div class="cta-card__background">
+				<Video src="/videos/blur.mp4" />
+			</div>
+			<Cta {text} button={{ label, color: 'white' }} nested />
+		</div>
+	</div>
+</section>
+
+<style lang="scss">
+	// Vertical spacing comes from .section (--section-space), like every other section
+	.cta-card {
+		&__box {
+			background-color: var(--black);
+			border-radius: 0.5rem;
+			color: var(--white);
+			overflow: hidden;
+			padding: 5rem 0;
+			position: relative;
+
+			@include media(laptop-up) {
+				padding: 9rem 0;
+			}
+		}
+
+		&__background {
+			inset: 0;
+			position: absolute;
+		}
+	}
+</style>

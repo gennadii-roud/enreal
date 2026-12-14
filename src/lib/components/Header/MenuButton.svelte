@@ -20,10 +20,11 @@
   .menu-button {
     align-items: center;
     appearance: none;
-    background-color: rgba( 235, 235, 235, 0.8);
-    backdrop-filter: blur(12px);
+    background-color: rgba(235, 235, 235, 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
     border: none;
-    border-radius: .3rem;
+    border-radius: .5rem;
     box-shadow: none;
     color: currentColor;
     cursor: pointer;
@@ -34,7 +35,7 @@
     line-height: 1;
     max-width: 100%;
     margin-bottom: .3rem;
-    min-height: 3.8rem;
+    min-height: 4.6rem;
     min-width: 7.2rem;
     outline: none;
     overflow: hidden;

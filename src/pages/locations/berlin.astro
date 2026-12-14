@@ -1,0 +1,101 @@
+---
+// City landing page for Berlin. Copy: docs/locations/berlin.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Berlin', country: 'Germany', path: '/locations/berlin',
+  title: 'Event Photographer in Berlin: Photo & Video - EnReal',
+  description: 'Event photo and video in Berlin: conferences, industry forums and brand events, from Friedrichshain to Budapester Straße. Travel included.',
+  h1: 'Event photographer and videographer in Berlin',
+  intro: 'We are a Prague team that travels to Berlin to photograph and film events for international companies. Our Berlin work includes GE Vernova’s forum on Germany’s energy future (November 2025), the Redken Symposium On Tour (2024), a hair-education event with two days of stage shows, and ICEF Digital (November 2024), a one-day conference we filmed. We are not a Berlin studio: we come to you, and travel is included in every package.',
+  hero: { src: '/images/cases/ge-vernova/ge-vernova-38.webp', alt: 'Speakers in front of the Energy of Change backdrop with the Berlin TV tower at the GE Vernova forum in Berlin' },
+  venues: [
+    {
+      name: 'Uber Eats Music Hall',
+      area: 'Friedrichshain',
+      image: { src: '/images/cases/redken/redken-23.webp', alt: 'Redken Symposium logo on the stage under spotlights at Uber Eats Music Hall, Berlin' },
+      text: 'Redken brought its Symposium On Tour to Berlin for two days in 2024, at the Uber Eats Music Hall. We photographed the stage classes, hair shows and live cutting demonstrations, the Redken Lab, the branded photo wall and the evening party with a DJ. The hall is dark with strong colour on the stage, so we include wide frames that show the stage and the crowd together. The hall is at Uber Platz 2, about a five-minute walk from S+U Warschauer Straße.',
+      slug: 'redken'
+    },
+    {
+      name: 'InterContinental Berlin',
+      area: 'Budapester Straße',
+      image: { src: '/videos/posters/short-videos/icef.webp', alt: 'The Reichstag and the Spree at dusk, opening shot of our ICEF Digital film in Berlin' },
+      text: 'ICEF Digital, a one-day conference on digital and AI tools in international education, took place here on 2 November 2024. We were the videographer. The film opens on the Reichstag and the Spree, then moves to the hotel entrance, registration, the foyer and the main hall, where a dim room and a bright stage screen call for wide frames from the back and closer shots of the audience.',
+      slug: 'icef-digital-day-berlin'
+    }
+  ],
+  eventTypes: [
+    {
+      title: 'Conferences and industry forums',
+      image: { src: '/images/cases/ge-vernova/ge-vernova-04.webp', alt: 'Group portrait around a signing table in front of a GE Vernova backdrop, Berlin' },
+      text: 'An industry forum needs photos for several readers at once: speaker portraits for profiles, wide frames of the room for the recap, and partner moments for press. At GE Vernova’s forum on Germany’s energy future we covered keynotes, seated conversations, a panel, questions from the floor, a signing and group portraits at the branded wall.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'Brand and education events on a big stage',
+      image: { src: '/images/cases/redken/redken-26.webp', alt: 'Confetti over the stage and crowd at Redken Symposium On Tour in Berlin' },
+      text: 'For brand events with shows, classes and an evening party we work through the whole programme: close portraits of the people on stage, wide frames from the back of the hall, the stands and the audience, and the last confetti finale. The Redken Symposium On Tour ran for two days, so the set had to hold together across both.',
+      link: { url: '/brand-events', label: 'Brand event photography' }
+    },
+    {
+      title: 'Conference video and event films',
+      image: { src: '/videos/posters/short-videos/icef.webp', alt: 'The Reichstag and the Spree at dusk, opening shot of our ICEF Digital film in Berlin' },
+      text: 'A one-day conference needs a short film that says where it was, who came and what it felt like. Our ICEF Digital film follows that order: the city, the hotel door, registration, then the hall. With video, a vertical reel arrives on the day of the event.',
+      link: { url: '/portfolio/icef-digital-day-berlin', label: 'Watch the ICEF Digital film' }
+    }
+  ],
+  howItWorks: [
+    {
+      title: 'We travel to Berlin',
+      text: 'We travel to Berlin for each event. Travel is included in every package, so a Berlin event costs the same as one in any other European city.'
+    },
+    {
+      title: 'Delivery after the event',
+      text: 'Edited photos within three days. If you need images the same night for press or social, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.'
+    },
+    {
+      title: 'English-speaking team',
+      text: 'We work in English with international teams, so organisers, speakers and guests can brief us directly, from the first call to the final delivery.'
+    },
+    {
+      title: 'Two photographers and a videographer',
+      text: 'One small team, so the people you brief are the people on site in Berlin, with no agency in between.'
+    }
+  ],
+  highlight: {
+    slug: 'ge-vernova',
+    heading: 'GE Vernova: The Energy of Change, Berlin',
+    text: 'On 5 November 2025 GE Vernova held a one-day forum in Berlin called “The Energy of Change. From concept to reality: Germany’s energy future”. The stage set had a night view of Berlin and the TV tower behind the speakers. We covered the keynotes at the lectern and the seated conversations, a five-person panel and questions from the floor, then moved to the foyer for networking and to a signing table in front of the GE Vernova wall. The branding is visible in most frames, so the images work on their own in recaps, social posts and press.',
+    image: { src: '/images/cases/ge-vernova/ge-vernova-25.webp', alt: 'A speaker on stage at GE Vernova’s Energy of Change forum in Berlin' }
+  },
+  gallerySlugs: ['ge-vernova', 'icef-digital-day-berlin', 'redken'],
+  feedbackSlug: 'tanium',
+  faq: [
+    {
+      question: 'Do you charge for travel to Berlin?',
+      answer: 'No. We are a Europe-based team of two photographers and a videographer, and we travel to Berlin for events. Travel is included in every package, so the price is the same as for any other city in Europe.'
+    },
+    {
+      question: 'Which Berlin events have you covered?',
+      answer: 'GE Vernova’s forum on Germany’s energy future (November 2025), the Redken Symposium On Tour (2024) and ICEF Digital at the InterContinental Berlin (November 2024). In Germany we have also photographed Tanium’s Converge World Tour stop in Frankfurt.'
+    },
+    {
+      question: 'How quickly do we get the photos after a Berlin event?',
+      answer: 'Edited photos arrive within three days. For press releases and same-night posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.'
+    },
+    {
+      question: 'Can you help us find a venue in Berlin?',
+      answer: 'We cover events rather than book venues. For a venue search, the Berlin Convention Office at visitBerlin offers free, independent support for event planners, and its Berlin Convention Finder lists about 500 suppliers from the city’s meetings industry. Once you have a venue, send it to us with the date and a rough schedule.'
+    },
+    {
+      question: 'Can you cover a two-day event in Berlin?',
+      answer: 'Yes. We covered the two-day Redken Symposium On Tour in Berlin in 2024, from the first stage class to the evening party. Tell us the dates and the programme and we will quote for the full run.'
+    }
+  ],
+  cta: 'Planning an event in Berlin? Send us the date, the venue and a rough schedule, and we will check our availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/ge-vernova" moreTitle="More of our work in Germany" />

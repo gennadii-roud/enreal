@@ -1,0 +1,67 @@
+---
+// City landing page for Basel. Copy: docs/locations/basel.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Basel', country: 'Switzerland', path: '/locations/basel',
+  title: 'Event Photographer in Basel: Photo & Video - EnReal',
+  description: 'Event photo and video in Basel: conferences, congresses and partnering events, including Congress Center Basel. Travel included in every package.',
+  h1: 'Event photographer and videographer in Basel',
+  intro: 'In March 2024 we were the photographers at the RNA Leaders Europe Congress in Basel, an LSX event for the RNA therapeutics field, held at Congress Center Basel on 13 and 14 March. We covered both days: panels, keynotes, partnering meetings, exhibitor stands and networking. We are a small Europe-based team (two photographers and one videographer) and we travel to Basel for each job. Travel is included in every package.',
+  hero: { src: '/images/cases/lsx/lsx-05.webp', alt: 'Wide view of the main hall at Congress Center Basel facing a panel on stage under blue lights, RNA Leaders Europe Congress 2024' },
+  venues: [
+    {
+      name: 'Congress Center Basel',
+      area: 'Part of the Messe Basel complex',
+      image: { src: '/images/cases/lsx/lsx-16.webp', alt: 'Entrance of Congress Center Basel with a Welcome to Basel banner and a screen showing the RNA Leaders Europe Congress, 13-14 March 2024' },
+      text: 'The RNA Leaders Europe Congress used the main hall for panels and keynotes and the foyer area for exhibition stands and partnering. The main hall is a dark, blue-lit room with rows of desks with microphones, a wide stage with armchairs and a branded lectern next to a partner logo wall. We photographed the panels there as wide frames of the full room and the stage screens, and as close portraits of each speaker. The foyer is the opposite: bright, with a curved ceiling, round skylights and parquet floors, so exhibitor stands and conversations there are easy to photograph. Outside, the entrance carries a “Welcome to Basel” banner and a screen with the congress name and dates, which makes a clean opening frame for a recap.',
+      slug: 'lsx'
+    }
+  ],
+  eventTypes: [
+    {
+      title: 'Conferences and congresses',
+      image: { src: '/images/cases/lsx/lsx-30.webp', alt: 'Speaker at the lectern presenting RNA therapeutics trends on a large screen in the main hall, RNA Leaders Europe Congress in Basel' },
+      text: 'Panels with five speakers, keynotes at the lectern in front of the partner wall, and presenters in a smaller breakout room with their slides. At the RNA congress we photographed each panel from several angles: wide frames of the full room and stage screens, the panel together, and close portraits of each speaker with the microphone.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'Partnering meetings',
+      image: { src: '/images/cases/lsx/lsx-37.webp', alt: 'Long row of partnering tables with attendees in meetings, RNA Leaders Europe Congress in Basel' },
+      text: 'Partnering was a large part of the RNA congress, so it was a large part of our coverage. Companies, investors and suppliers met one to one at numbered tables, and we photographed the long rows of meetings, individual pairs and the registration desk. For an organiser, these images show who was in the room and talking to each other.',
+      link: { url: '/portfolio/lsx', label: 'See the LSX case' }
+    },
+    {
+      title: 'Exhibitions and sponsor stands',
+      image: { src: '/images/cases/lsx/lsx-41.webp', alt: 'Exhibition floor with the tebubio stand in front and visitors between stands, LSX congress in Basel' },
+      text: 'Sponsors pay to be seen, so they need photos of their own stands. We photographed each exhibitor’s team with their banners and equipment, the partner logo walls and the networking drinks, and a group photo of attendees in front of the congress branding.',
+      link: { url: '/brand-events', label: 'Brand events' }
+    }
+  ],
+  howItWorks: [
+    { title: 'Travel', text: 'We travel to Basel for every job. Travel is included in every package, so a Basel event costs the same as one anywhere else in Europe.' },
+    { title: 'Delivery', text: 'Edited photos within three days. If you need images the same day for press or social, add express delivery: 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+    { title: 'Venue', text: 'We have worked in Congress Center Basel, so we know its main hall, foyer and entrance. For another Basel venue, send us the address, the programme and any room plan, and we plan the shoot around them.' },
+    { title: 'Team', text: 'Two photographers and one videographer. Two photographers let us cover the main hall and the partnering or exhibition area at the same time.' }
+  ],
+  highlight: {
+    slug: 'lsx',
+    heading: 'RNA Leaders Europe Congress 2024',
+    text: 'LSX brings life science executives and investors together with biotech companies, and RNA Leaders Europe Congress is its event for the RNA field. The 2024 agenda covered RNA chemistry, drug delivery, clinical updates, gene editing and small molecules that target RNA. We were the photographers over both days. The set gives LSX speaker portraits, room shots for future marketing, and images of partnering and exhibition activity that show sponsors what they get for their investment.',
+    image: { src: '/images/cases/lsx/lsx-23.webp', alt: 'Wide view of the busy partnering area with pairs meeting at small tables, LSX congress in Basel' }
+  },
+  gallerySlugs: ['woah', 'dxg-wolters-kluwer'],
+  feedbackSlug: 'lsx',
+  faq: [
+    { question: 'Do you charge for travel to events in Basel?', answer: 'No. Travel is included in every package, so the price for a Basel event is the same as for any other city in Europe.' },
+    { question: 'Which Basel venue have you worked at?', answer: 'Congress Center Basel, where we photographed the RNA Leaders Europe Congress on 13 and 14 March 2024. If your venue is another one in Basel, send us the date and address and we will plan the shoot around it.' },
+    { question: 'Have you covered a congress with partnering meetings and an exhibition?', answer: 'Yes. At the RNA Leaders Europe Congress we covered panels in the main hall, one-to-one meetings at numbered tables, exhibitor stands and networking in the foyer. With two photographers we could follow the stage and the partnering area at the same time.' },
+    { question: 'How quickly do we get the photos after a Basel event?', answer: 'Edited photos arrive within three days. For press releases and same-day posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.' },
+    { question: 'Can you use a drone at an event in Basel?', answer: 'Drone coverage is a paid add-on in our packages. Whether we can fly at a given place depends on Swiss airspace rules, so tell us the venue when you book and we will check it before we confirm.' }
+  ],
+  cta: 'Send us the date, the venue and a rough schedule. We’ll confirm availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/lsx" moreTitle="More of our work in Switzerland" />

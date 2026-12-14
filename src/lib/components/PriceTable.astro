@@ -1,0 +1,151 @@
+---
+// Every package price and add-on as plain text, so people (and search engines, which don't click through the
+// hour selector on the package cards) can read all tiers at once. Data: packagesData.js.
+import { packagesData } from '$lib/data/packagesData';
+
+const priced = packagesData.filter((item) => item.coverage.length);
+const hours = priced[0].coverage.map((coverage) => coverage.number);
+const euro = (price: string | number) => `€${Number(price).toLocaleString('en-US')}`;
+---
+
+<section class="price-table section" aria-labelledby="price-table-title">
+	<div class="center">
+		<h2 id="price-table-title" class="price-table__title">All prices at a glance</h2>
+		<p class="price-table__intro">
+			Prices per event day in euros. Travel across Europe is included in every package; edited photos are delivered within
+			three days.
+		</p>
+
+		<div class="price-table__scroll">
+			<table class="price-table__table">
+				<caption class="visually-hidden">Event photography and videography packages by hours of coverage</caption>
+				<thead>
+					<tr>
+						<th scope="col">Package</th>
+						{hours.map((number) => <th scope="col">{number} hours</th>)}
+					</tr>
+				</thead>
+				<tbody>
+					{
+						priced.map((item) => (
+							<tr>
+								<th scope="row">
+									{item.description}
+									{item.note && <span class="price-table__note">{item.note}</span>}
+								</th>
+								{item.coverage.map((coverage) => (
+									<td>{euro(coverage.price)}</td>
+								))}
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+
+		<h3 class="price-table__subtitle">Add-ons</h3>
+		<div class="price-table__addons">
+			{
+				priced.map((item) => (
+					<div class="price-table__addon-group">
+						<h4>{item.description}</h4>
+						<ul>
+							{item.additionalFeatures.map((feature) => (
+								<li>
+									<span>{feature.name}</span>
+									<span>{euro(feature.price[0])}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+		<p class="price-table__intro">Custom packages and multi-day events are priced on request.</p>
+	</div>
+</section>
+
+<style lang="scss">
+	.price-table {
+		&__title {
+			font-size: var(--fs-xl);
+			font-weight: 500;
+			letter-spacing: -0.02em;
+			line-height: 1.1;
+			margin-bottom: 1.6rem;
+		}
+
+		&__subtitle {
+			font-size: var(--fs-l);
+			font-weight: 500;
+			margin: 4rem 0 2rem;
+		}
+
+		&__intro {
+			color: var(--grey);
+			margin-bottom: 2.4rem;
+			max-width: 60rem;
+		}
+
+		&__scroll {
+			overflow-x: auto;
+		}
+
+		&__table {
+			border-collapse: collapse;
+			min-width: 52rem;
+			width: 100%;
+
+			th,
+			td {
+				border-bottom: 1px solid var(--grey-light);
+				padding: 1.4rem 1rem;
+				text-align: left;
+			}
+
+			thead th {
+				color: var(--grey);
+				font-size: var(--fs-xs);
+				font-weight: 500;
+				text-transform: uppercase;
+			}
+
+			tbody th {
+				font-weight: 500;
+			}
+
+			td {
+				font-size: var(--fs-m);
+			}
+		}
+
+		&__note {
+			color: var(--grey);
+			display: block;
+			font-size: var(--fs-xs);
+			font-weight: 400;
+		}
+
+		&__addons {
+			display: grid;
+			gap: 3rem;
+
+			@include media(tablet-up) {
+				grid-template-columns: repeat(3, 1fr);
+			}
+
+			h4 {
+				font-weight: 500;
+				margin-bottom: 1rem;
+			}
+
+			li {
+				border-bottom: 1px solid var(--grey-light);
+				display: flex;
+				gap: 1rem;
+				justify-content: space-between;
+				padding: 0.8rem 0;
+			}
+		}
+	}
+</style>

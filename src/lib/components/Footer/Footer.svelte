@@ -4,11 +4,21 @@
 	import { contactData } from '$lib/data/contactData';
 	import { footerData } from '$lib/data/footer';
 	import { mainNav } from '$lib/data/mainNav';
+	import { services } from '$lib/data/services';
 
 	import icon from '$lib/svg/hand.svg?raw';
 	import logo from '$lib/svg/logo.svg?raw';
 
-	const services = mainNav.flatMap((item) => item.submenu ?? []);
+	// Main row: every page of the header menu with short labels; the last one (contact) gets the pointing hand
+	const navLinks = mainNav
+		.filter((item) => item.url)
+		.map((item) => ({
+			url: item.url!,
+			label: item.url === '/contact' ? 'Contact us' : (item.labelDesktop ?? '').replace(/^./, (c) => c.toUpperCase())
+		}));
+	const lastLink = navLinks.at(-1);
+	// Small column on the right: the services
+	const secondaryLinks = services.map((item) => ({ label: item.label, url: item.url }));
 </script>
 
 <footer class="footer">
@@ -17,36 +27,30 @@
 			{#if logo}
 				<a href='/' class="footer__logo hide-tablet-up" aria-label="Go to homepage">{@html logo}</a>
 			{/if}
-			{#if mainNav?.length}
+			{#if navLinks.length}
 				<nav class="footer__nav">
-					{#each mainNav as item, i}
-						{#if item.url}
-							<a href={item.url} class="footer__nav-link">
-								{item.labelMobile}
-							</a>
-						{:else if item.type === 'popup'}
-							<!-- Opened by the layout's [data-open-form] handler, the footer itself ships no JS -->
-							<button type="button" class="footer__nav-link" data-open-form>
-								{item.labelMobile}
-							</button>
-						{/if}
-						{#if i === mainNav.length - 2}
-							<div class="footer__nav-icon">{@html icon}</div>
-						{/if}
+					{#each navLinks.slice(0, -1) as link (link.url)}
+						<a href={link.url} class="footer__nav-link">{link.label}</a>
 					{/each}
-				</nav>
-			{/if}
-			{#if services.length}
-				<nav class="footer__services" aria-label="Services">
-					{#each services as service (service.url)}
-						<a href={service.url} class="footer__services-link">{service.label}</a>
-					{/each}
+					{#if lastLink}
+						<span class="footer__nav-last">
+							<span class="footer__nav-icon">{@html icon}</span>
+							<a href={lastLink.url} class="footer__nav-link">{lastLink.label}</a>
+						</span>
+					{/if}
 				</nav>
 			{/if}
 			<div class="footer__bottom">
+				{#if secondaryLinks.length}
+					<nav class="footer__services" aria-label="Services">
+						{#each secondaryLinks as service (service.url)}
+							<a href={service.url} class="footer__services-link">{service.label}</a>
+						{/each}
+					</nav>
+				{/if}
 				<Contact contactData={contactData} />
 				{#if footerData.rights}
-					<p class="footer__rights">{footerData.rights}</p>
+					<p class="footer__rights">{footerData.rights} <a href="/privacy">Privacy policy</a></p>
 				{/if}
 				{#if logo}
 					<a href='/' class="footer__logo hide-mobile" aria-label="Go to homepage">{@html logo}</a>
@@ -71,11 +75,25 @@
     background-color: var(--black);
     color: var(--white);
 
+    // One column on the right edge
     &__services {
+      align-items: flex-end;
       display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 2.4rem;
-      font-size: 1.6rem;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: right;
+
+      @include media(mobile) {
+        grid-column: 1 / -1;
+      }
+
+      // Top-right of the bottom block, level with the Email label
+      @include media(tablet-up) {
+        align-self: start;
+        grid-area: services;
+        justify-self: end;
+      }
+      font-size: 1.7rem;
       font-style: italic;
     }
 
@@ -120,30 +138,25 @@
     }
 
     &__nav {
-      display: grid;
+      display: flex;
 
       @include media(mobile) {
+        align-items: center;
+        flex-direction: column;
         gap: 1rem;
         text-align: center;
       }
 
       @include media(tablet-up) {
         align-items: center;
-        grid-template-areas: "link01 . link02 . link03 . icon . link04";
-        grid-template-columns: auto 4% auto 4% auto 4% auto 2.1rem auto;
-      }
-
-      @include media(desktop-up) {
-        grid-template-columns: auto 7.2% auto 12.5% auto 8.6% auto 2.1rem auto;
+        flex-wrap: wrap;
+        gap: 1.6rem;
+        justify-content: space-between;
       }
     }
 
     &__nav-link {
-      background: none;
-      border: 0;
       color: inherit;
-      cursor: pointer;
-      padding: 0;
       display: inline-flex;
       font-size: 3.2rem;
       line-height: 1.1;
@@ -153,29 +166,8 @@
         opacity: .8;
       }
 
-      @include media(mobile) {
-        justify-self: center;
-      }
-
       @include media(tablet-up) {
-        font-size: 2rem;
-
-        &:first-child {
-          grid-area: link01;
-        }
-
-        &:nth-child(2) {
-          grid-area: link02;
-        }
-
-        &:nth-child(3) {
-          grid-area: link03;
-        }
-
-        &:last-child {
-          grid-area: link04;
-          justify-self: end;
-        }
+        font-size: 1.7rem;
       }
 
       @include media(laptop-up) {
@@ -187,21 +179,33 @@
       }
     }
 
+    // Hand + "Contact us" stay together
+    &__nav-last {
+      align-items: center;
+      display: flex;
+      gap: 1.6rem;
+
+      @include media(mobile) {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+
     &__nav-icon {
+      display: block;
       flex-shrink: 0;
       max-height: 5.4rem;
       max-width: 2.5rem;
       transform: rotate(180deg);
 
       @include media(mobile) {
-        justify-self: center;
         margin-bottom: .8rem;
         margin-top: 1.7rem;
       }
 
+      // Turned sideways the hand is as wide as it is tall: margins keep it clear of the text
       @include media(tablet-up) {
-        grid-area: icon;
-        justify-self: end;
+        margin-inline: 1.4rem;
         transform: rotate(90deg);
       }
     }
@@ -219,8 +223,8 @@
 			@include media(tablet-up) {
         align-items: end;
         grid-template-areas:
-				"contact logo ."
-				"contact logo ."
+				"contact logo services"
+				"contact logo services"
 				"rights  logo link";
         grid-template-columns: 22.6% auto auto;
         row-gap: 4.7rem;
@@ -248,6 +252,12 @@
 		&__rights {
       @include media(tablet-up) {
         grid-area: rights;
+      }
+
+      a {
+        margin-left: .8rem;
+        text-decoration: underline;
+        text-underline-offset: .2em;
       }
 		}
 

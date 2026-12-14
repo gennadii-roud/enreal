@@ -1,0 +1,94 @@
+---
+// City landing page for Frankfurt. Copy: docs/locations/frankfurt.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Frankfurt', country: 'Germany', path: '/locations/frankfurt',
+  title: 'Event Photographer in Frankfurt: Photo & Video - EnReal',
+  description: 'Event photographer in Frankfurt for conferences, partner awards and tour stops. Edited photos in three days. Travel included in every package.',
+  h1: 'Event photographer and videographer in Frankfurt',
+  intro: 'We are a Prague team of two photographers and a videographer, and we travel to Frankfurt for events. In Frankfurt we covered the Tanium Converge World Tour stop of 20 May 2025, held at the Radisson Blu Hotel with the CIO community CIONet. We photographed it from the first lanyards on the registration desk to the Partner Academy awards. We have no Frankfurt office, and travel is included in every package.',
+  hero: { src: '/images/cases/tanium/tanium-31.webp', alt: 'Wide view of the main hall with keynote screens and guests at round tables, Tanium Converge World Tour in Frankfurt' },
+  venues: [
+    {
+      name: 'Radisson Blu Hotel, Frankfurt',
+      area: 'Frankfurt',
+      image: { src: '/images/cases/tanium/tanium-27.webp', alt: 'Breakout session in a bright room with two presenters and rows of attendees, Tanium Converge Frankfurt' },
+      text: 'Tanium chose a hotel for its Frankfurt tour stop: one main hall with round tables, a screen on each side of the stage, and smaller rooms for breakouts and the Partner Academy. The main hall is dark, with blue accent lights and a bright stage, so we shoot wide from the back to show the stage and the full room together, then move closer for speakers. Tanium’s press release names the venue as the Radisson Blu Hotel, Frankfurt.',
+      slug: 'tanium'
+    }
+  ],
+  eventTypes: [
+    {
+      title: 'Conference days and tour stops',
+      image: { src: '/images/cases/tanium/tanium-48.webp', alt: 'Panel of five in armchairs on the main stage, audience in the foreground, Tanium Converge Frankfurt' },
+      text: 'A touring conference stop has to work for a recap, for the regional team and for the tour’s wider story. At Tanium’s Frankfurt stop we covered keynotes from several angles, executive panels with CIOs and CISOs, and smaller breakout sessions with their own audiences. We shoot the wide room view first, then the speaker, then the people listening.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'Partner awards and stage moments',
+      image: { src: '/images/cases/tanium/tanium-17.webp', alt: 'Award handover with a handshake in front of the sponsor wall, Tanium Converge Frankfurt' },
+      text: 'The Tanium Partner Academy had its own stage and announced regional winners of the 2025 Partner Awards. We photographed the host, the award handovers in front of the sponsor wall, and the group photos with winners that followed. These are the frames partners share the same day.',
+      link: { url: '/brand-events', label: 'Brand event photography' }
+    },
+    {
+      title: 'Sponsor stands and networking',
+      image: { src: '/images/cases/tanium/tanium-36.webp', alt: 'Wide view of the sponsor area with partner stands and networking guests, Tanium Converge Frankfurt' },
+      text: 'Sponsors want proof that their stand drew visitors. We walked the partner area, photographed teams talking with visitors, and stayed with the networking between sessions at the photo wall and in the corridors.',
+      link: { url: '/services', label: 'Event photography services' }
+    }
+  ],
+  howItWorks: [
+    {
+      title: 'We travel to Frankfurt',
+      text: 'We travel to Frankfurt for each event. Travel is included in every package, so a Frankfurt event costs the same as one in any other European city.'
+    },
+    {
+      title: 'Delivery after the event',
+      text: 'Edited photos within three days. If you need images the same night, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.'
+    },
+    {
+      title: 'Arriving by air',
+      text: 'Frankfurt Airport has its own regional rail station. According to the airport’s website, the trip between Frankfurt Hauptbahnhof (the main station) and that station takes about 12 minutes, with trains every 10 minutes. Useful when your speakers land on the morning of the event.'
+    },
+    {
+      title: 'Two photographers and a videographer',
+      text: 'The people you brief are the people on site, with no agency in between.'
+    }
+  ],
+  highlight: {
+    slug: 'tanium',
+    heading: 'Tanium Converge World Tour, Frankfurt',
+    text: 'On Tuesday 20 May 2025 Tanium held its Converge World Tour stop in Frankfurt, the closing stop of the European leg, in partnership with CIONet. The day included keynotes on security and AI in endpoint management, executive panels with CIOs and CISOs, breakouts run by PwC and ServiceNow, and the Partner Academy awards. We started with the details (red lanyards, branded notebooks), followed the keynotes in the main hall, then covered the Partner Academy stage, the sponsor stands and the networking. The set gives Tanium material for its recap, partner reporting, award posts and social channels.',
+    image: { src: '/images/cases/tanium/tanium-18.webp', alt: 'Best Performing Partner Award winners in a group photo on stage, Tanium Converge Frankfurt' }
+  },
+  gallerySlugs: ['tanium', 'ge-vernova', 'agrosuper'],
+  feedbackSlug: 'tanium',
+  faq: [
+    {
+      question: 'Do you charge for travel to Frankfurt?',
+      answer: 'No. We are a Europe-based team of two photographers and a videographer, and we travel to Frankfurt for events. Travel is included in every package, so the price is the same as for any other city in Europe.'
+    },
+    {
+      question: 'Which Frankfurt events have you covered?',
+      answer: 'The Tanium Converge World Tour stop on 20 May 2025, at the Radisson Blu Hotel. It had keynotes, executive panels, breakouts and the Partner Academy awards. In Germany we have also worked in Berlin (GE Vernova) and Cologne (Agrosuper).'
+    },
+    {
+      question: 'How quickly do we get the photos after a Frankfurt event?',
+      answer: 'Edited photos arrive within three days. If you need images the same night, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.'
+    },
+    {
+      question: 'Can you cover a trade fair or a hotel conference?',
+      answer: 'Yes to both. Our Frankfurt case is a hotel conference with sponsor stands, and in Germany we have also photographed a stand at a trade fair in Cologne. Send us the date, the venue and the schedule, and we will quote for the full run.'
+    },
+    {
+      question: 'Can you add drone coverage in Frankfurt?',
+      answer: 'Drone coverage is a paid add-on. In Germany, where a drone may fly depends on geographical zones that the federal dipul map shows, and some areas need permission, so tell us the venue early. Most conference days happen indoors, where drones are not relevant.'
+    }
+  ],
+  cta: 'Planning an event in Frankfurt? Send us the date, the venue and a rough schedule, and we will check our availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/tanium" moreTitle="More of our work in Germany" />

@@ -23,11 +23,11 @@
     &__title {
       align-items: flex-start;
       display: inline-flex;
-      font-weight: 600;
+      font-weight: 500;
       font-size: 2.4rem;
 
       :global(i) {
-        font-size: 1.4rem;
+        font-size: 1.7rem;
         line-height: 1;
         margin-left: .6rem;
       }

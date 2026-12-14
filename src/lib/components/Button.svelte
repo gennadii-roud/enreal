@@ -7,6 +7,8 @@
 		className?: string;
 		tabindex?: number | undefined;
 		onclick?: ((e: MouseEvent) => void) | (() => void);
+		/** Accessible name when the visible label is generic ("Discover more") */
+		'aria-label'?: string;
 		[key: `data-${string}`]: unknown;
 	}
 
@@ -68,7 +70,7 @@
     box-shadow: none;
     cursor: pointer;
     display: inline-flex;
-    font: 500 1.6rem / 1 'Google Sans Flex', sans-serif;
+    font: 500 1.7rem / 1 'Google Sans Flex', sans-serif;
     justify-content: center;
     min-height: 4.2rem;
     max-width: 100%;
@@ -78,7 +80,6 @@
     position: relative;
     text-align: center;
     text-decoration: none;
-    text-transform: uppercase;
     transition: all .2s ease-out, background-color .2s, color .2s;
 
 		&::before {
@@ -115,6 +116,13 @@
 
 		&--white {
       background-color: var(--white);
+			color: var(--black);
+		}
+
+		// Secondary action next to a black button: same grey as the header controls
+		&--grey {
+			background-color: var(--grey-light);
+			border-color: transparent;
 			color: var(--black);
 		}
 

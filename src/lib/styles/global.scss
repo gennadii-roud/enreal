@@ -8,14 +8,40 @@
   --white: #fff;
 
   // Type scale: every font-size on the site uses one of these steps
-  --fs-xs: 1.4rem;  // 14px: captions, labels, small print
-  --fs-s: 1.6rem;   // 16px: body text, buttons, form fields
-  --fs-m: 2rem;     // 20px: lead text, footer and dropdown links
+  // Body, small print and large body all share one size (17px); the three names are kept so components stay readable
+  --fs-xs: 1.7rem;  // 17px: captions, labels, small print
+  --fs-s: 1.7rem;   // 17px: body text, buttons, form fields
+  --fs-m: 1.7rem;   // 17px: large body / lead text
   --fs-l: 2.4rem;   // 24px: card titles, quotes, small headings
   --fs-xl: 3.2rem;  // 32px: mobile titles, menu links
   --fs-2xl: 4.2rem; // 42px: popup and card titles
   --fs-3xl: 5.2rem; // 52px: large headings
   --fs-4xl: 6.2rem; // 62px: page and section titles, prices
+}
+
+// --page-top: space between the fixed header (logo) and the first content on inner pages, desktop only
+// --section-space: top and bottom padding of every .section (see below)
+:root {
+  --page-top: 18.5rem;
+  --section-space: 3rem;
+
+  @include media(laptop-up) {
+    --section-space: 6rem;
+  }
+}
+
+// Intro text next to (or under) the H1 at the top of every inner page: one width and one style everywhere
+.page-intro {
+  font-size: var(--fs-s);
+  font-weight: 500;
+  line-height: 1.15;
+  max-width: 32.6rem;
+  text-wrap: pretty;
+
+  // Wider on desktop so the intro sits in 2-3 lines next to the H1 instead of a tall narrow column
+  @include media(laptop-up) {
+    max-width: 52rem;
+  }
 }
 
 html {
@@ -29,7 +55,7 @@ html {
 
 body {
   color: var(--black);
-  font: 500 1.6rem / 1.15 'Google Sans Flex', sans-serif;
+  font: 500 1.7rem / 1.15 'Google Sans Flex', sans-serif;
 }
 
 .center {
@@ -79,12 +105,10 @@ $before-with-bg: ();
   }
 }
 
+// One vertical rhythm for the whole site: every .section gets the same top and bottom padding,
+// so the gap between any two sections is 2 x --section-space. Pages should not add their own top padding.
 .section {
-  padding: 2rem 0;
-
-  @include media(laptop-up) {
-    padding: 4rem 0;
-  }
+  padding: var(--section-space) 0;
 }
 
 .main > .section.packages:nth-child(1 of :not(script)),
@@ -92,50 +116,61 @@ $before-with-bg: ();
   padding-top: 11rem;
 
   @include media(laptop-up) {
-    padding-top: 15rem;
+    padding-top: var(--page-top);
   }
 }
 
-@include page-section(':nth-child(2 of :not(script))') {
-  padding-top: 4rem;
-
-  @include media(laptop-up) {
-    padding-top: 8rem;
+// Where a section has nothing with padding next to it (after the hero, before the footer, next to a section
+// with a background), it takes the whole gap itself: 2 x --section-space, the same as between two sections
+// Only after a hero (no padding of its own); after a padded first section, e.g. a case page, the normal gap applies
+.main:not(:has(> .section:nth-child(1 of :not(script)), > astro-island:nth-child(1 of :not(script)) > .section)) {
+  > .section:nth-child(2 of :not(script)),
+  > astro-island:nth-child(2 of :not(script)) > .section {
+    padding-top: calc(var(--section-space) * 2);
   }
 }
 
 @include page-section(':nth-last-child(1 of :not(script))') {
-  padding-bottom: 4rem;
-
-  @include media(laptop-up) {
-    padding-bottom: 8rem;
-  }
+  padding-bottom: calc(var(--section-space) * 2);
 }
 
 #{$after-with-bg} {
-  padding-top: 4rem;
-
-  @include media(laptop-up) {
-    padding-top: 8rem;
-  }
+  padding-top: calc(var(--section-space) * 2);
 }
 
 #{$before-with-bg} {
-  padding-bottom: 4rem;
-
-  @include media(laptop-up) {
-    padding-bottom: 8rem;
-  }
+  padding-bottom: calc(var(--section-space) * 2);
 }
 
 .section {
   &--with-bg {
-    padding: 4rem 0;
-
-    @include media(laptop-up) {
-      padding: 8rem 0;
-    }
+    padding: calc(var(--section-space) * 2) 0;
   }
+}
+
+// Section heading and text link of the landing pages (service and location pages, src/lib/components/Landing)
+.landing-heading {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 3rem;
+
+  @include media(tablet-up) {
+    font-size: 5rem;
+  }
+
+  @include media(laptop-up) {
+    font-size: var(--fs-4xl);
+    margin-bottom: 5rem;
+  }
+}
+
+.landing-link {
+  display: inline-block;
+  font-size: var(--fs-s);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 // WYSIWYG STYLES
@@ -217,13 +252,12 @@ $before-with-bg: ();
   }
 
   img {
-    border-radius: 0.8rem;
+    border-radius: 0.5rem;
     display: block;
     margin: 2.5rem 0;
     overflow: hidden;
 
     @include media(laptop-up) {
-      border-radius: 1.5rem;
       margin: 4rem 0;
     }
   }

@@ -1,0 +1,64 @@
+---
+// City landing page for Munich. Copy: docs/locations/munich.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Munich', country: 'Germany', path: '/locations/munich',
+  title: 'Event Photographer in Munich: Photo & Video - EnReal',
+  description: 'We travel to photograph and film events in Munich: conferences, brand events and trade fairs. Travel is included in every package.',
+  h1: 'Event photographer and videographer in Munich',
+  intro: 'We are a Europe-based team of two photographers and one videographer, and we travel to events across Europe. We cover conferences, brand events and trade fairs in Munich. Our recent German work: a forum for GE Vernova and the Redken Symposium On Tour in Berlin, a conference film for ICEF Digital in Berlin, Tanium’s Converge World Tour in Frankfurt and a trade-fair stand in Cologne. If your conference, brand event or trade-fair stand is in Munich, we come to you, and travel is included in every package.',
+  hero: { src: '/images/cases/ge-vernova/ge-vernova-19.webp', alt: 'Wide view of the audience facing the stage at GE Vernova’s Energy of Change forum in Berlin' },
+  venues: [],
+  eventTypes: [
+    {
+      title: 'Conferences and industry forums',
+      image: { src: '/images/cases/tanium/tanium-11.webp', alt: 'Partner Academy session with a speaker by the screen and guests at round tables, Tanium Converge Frankfurt' },
+      text: 'Keynotes, panels, questions from the floor and networking. At GE Vernova’s forum in Berlin (5 November 2025) we covered keynotes, a five-person panel, questions from the floor, a signing and networking in the foyer. At Tanium’s Converge World Tour in Frankfurt (20 May 2025) we covered keynotes, breakout rooms, awards and sponsor stands.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'Brand events and shows',
+      image: { src: '/images/cases/redken/redken-26.webp', alt: 'Pink confetti over the stage and crowd, hair show finale at Redken Symposium On Tour in Berlin' },
+      text: 'Shows, stage classes and the evening party, covered from start to finish. For example, the two-day Redken Symposium On Tour in Berlin (2024): stage classes, hair shows, the Redken Lab and the evening party, with wide frames from the back of the hall and close portraits on stage.',
+      link: { url: '/brand-events', label: 'Brand event photography' }
+    },
+    {
+      title: 'Trade fairs and exhibition stands',
+      image: { src: '/images/cases/agrosuper/agrosuper-05.webp', alt: 'Agrosuper team photographed in front of its stand at a trade fair in Cologne' },
+      text: 'The stand before opening, the team and the visitors. In Cologne we photographed Agrosuper’s stand at an international food trade fair in October 2025: the empty stand before opening, team portraits and meetings with buyers.',
+      link: { url: '/services', label: 'All services' }
+    },
+    {
+      title: 'Conference video',
+      image: { src: '/videos/posters/short-videos/icef.webp', alt: 'The Reichstag and the Spree at dusk, opening shot of our ICEF Digital film in Berlin' },
+      text: 'A one-day conference needs a short film that says where it was, who came and what it felt like. Our ICEF Digital film in Berlin (2 November 2024) goes from the city to the hotel entrance, registration and the main hall. With video, a vertical reel arrives on the day of the event.',
+      link: { url: '/portfolio/icef-digital-day-berlin', label: 'Watch the ICEF Digital film' }
+    }
+  ],
+  howItWorks: [
+    { title: 'Travel included', text: 'We travel to Munich for each event. Travel is included in every package, so a Munich event costs the same as one anywhere else in Europe.' },
+    { title: 'Delivery', text: 'Edited photos within three days. If you need images the same day for press or social, add express delivery: 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+    { title: 'Getting around Munich', text: 'Munich Airport lists the S1 and S8 S-Bahn lines to the city. It says the trip to the main station takes about 40 minutes, with a 10-minute interval between the airport and the centre because the two lines run alternately. Messe München says its ICM congress centre is connected to the U2 U-Bahn line from the main station. Tell us the venue and we plan the route.' },
+    { title: 'Two photographers and a videographer', text: 'One small team, so the people you brief are the people on site, with no agency in between.' }
+  ],
+  highlight: {
+    slug: 'tanium',
+    heading: 'Tanium Converge World Tour, Frankfurt',
+    text: 'Tanium took its Converge conference on a world tour, and the Frankfurt stop on 20 May 2025, held with the CIO community CIONet, closed the European leg. The day had keynotes on security and AI in endpoint management, executive panels, breakout sessions run by PwC and ServiceNow, and the Tanium Partner Academy awards. We photographed the lanyards and notebooks before the doors opened, the keynotes from the stage and the room, the breakout rooms, the award handovers, the partner stands and the networking at the photo wall.',
+    image: { src: '/images/cases/tanium/tanium-18.webp', alt: 'Best Performing Partner Award winners in a group photo on stage, Tanium Converge Frankfurt' }
+  },
+  gallerySlugs: [], feedbackSlug: 'ge-vernova',
+  faq: [
+    { question: 'Which events have you covered in Germany?', answer: 'We are a Europe-based team and we travel to events across Europe. Our German work is in Berlin (GE Vernova, Redken, ICEF Digital), Frankfurt (Tanium) and Cologne (Agrosuper), and every case is in our portfolio.' },
+    { question: 'Do you charge for travel to Munich?', answer: 'No. Travel is included in every package, so a Munich event is priced like an event in any other European city.' },
+    { question: 'Which Munich venues can you work at?', answer: 'We can work at any of them. Messe München describes 200,000 m² of exhibition space in 18 halls. Its ICM congress centre lists a total capacity of up to 6,000 people and a U2 connection from the main station. The MOC is listed in the north of Munich, with about 13,500 m² of event space and three halls of up to 1,700 people each. If your event is at one of them, send us the date and a rough schedule.' },
+    { question: 'Can you fly a drone at an event in Munich?', answer: 'Drone coverage is a paid add-on. Germany’s federal drone portal dipul publishes a map of zones where drones may only be flown if certain conditions are met, and has forms for entry into those zones. Tell us the venue at booking and we will check the map before we quote aerial shots.' },
+    { question: 'How quickly do we get the photos after a Munich event?', answer: 'Edited photos arrive within three days. For press releases and same-day posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.' }
+  ],
+  cta: 'Planning an event in Munich? Send us the date, the venue and a rough schedule, and we’ll check our availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/ge-vernova" moreTitle="More of our work in Germany" />

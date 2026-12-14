@@ -82,7 +82,7 @@
 
       :global {
         .title {
-          font-weight: 600;
+          font-weight: 700;
 
           @include media(tablet-up) {
             font-size: 4rem;
@@ -94,7 +94,6 @@
         }
 
         .button {
-          min-width: 20rem;
 					width: fit-content;
         }
 

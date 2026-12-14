@@ -1,0 +1,61 @@
+---
+// City landing page for Stockholm. Copy: docs/locations/stockholm.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Stockholm', country: 'Sweden', path: '/locations/stockholm',
+  title: 'Event Photographer in Stockholm: Photo & Video - EnReal',
+  description: 'Event photo and video in Stockholm: conferences, roadshows and evening receptions. Our team travels to you; travel is included in every package.',
+  h1: 'Event photographer and videographer in Stockholm',
+  intro: 'We are a Europe-based team of two photographers and one videographer, and we travel to events across Europe. In Stockholm we photographed the Stockholm stop of Zscaler’s One True Zero Live roadshow on 19 March 2024 at SPACE on Sergels Torg: keynotes, networking, the evening reception and a tour of the Avicii Experience in the same building. If you are planning a conference, roadshow or evening reception in Stockholm, we come to you and travel is included in every package.',
+  hero: { src: '/images/cases/zscaler/zscaler-23.webp', alt: 'Wide view of the stage and LED wall at Zscaler’s One True Zero Live roadshow, SPACE, Stockholm' },
+  venues: [
+    {
+      name: 'SPACE',
+      area: 'Sergels Torg, central Stockholm',
+      image: { src: '/images/cases/zscaler/zscaler-13.webp', alt: 'Auditorium with blue seating and the LED wall at SPACE, Stockholm, before the Zscaler roadshow' },
+      text: 'SPACE describes itself as a venue in the Sergelskrapan building, with a 450-seat arena, a curved LED wall of more than 80 sqm and 1,000 sqm of trade fair, meeting and breakout space on two floors. Zscaler’s registration page gives the address as Sergels Torg 2; SPACE’s own site lists Sergelgatan 2. For Zscaler’s One True Zero Live we photographed the room before the doors opened, every speaker on stage, the networking areas and the evening reception.',
+      slug: 'zscaler'
+    }
+  ],
+  eventTypes: [
+    {
+      title: 'Conferences, congresses and roadshows',
+      image: { src: '/images/cases/zscaler/zscaler-22.webp', alt: 'Speaker on stage in front of the audience at Zscaler’s One True Zero Live roadshow, Stockholm' },
+      text: 'In Stockholm: Zscaler’s one-day roadshow, from lunch and registration at 11:30 to a closing reception and an optional Avicii Experience tour at 18:30. We covered the opening keynote, the technical sessions, the customer fireside chat and the group photo of the speakers on stage. Outside Sweden, we photographed Tanium’s Converge World Tour in Frankfurt in May 2025.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'Evening receptions and brand events',
+      image: { src: '/images/cases/zscaler/zscaler-41.webp', alt: 'Guests at the evening reception of Zscaler’s One True Zero Live, SPACE, Stockholm' },
+      text: 'The part of the day that happens after the last session: drinks, canapés and guests talking in the venue. In Stockholm we photographed the Zscaler evening reception and followed guests through the Avicii Experience exhibition afterwards.',
+      link: { url: '/brand-events', label: 'Brand event photography' }
+    },
+  ],
+  howItWorks: [
+    { icon: 'team' as const, title: 'Travel included', text: 'We travel to Stockholm for each event. Travel is included in every package, so a Stockholm event costs the same as one anywhere else in Europe.' },
+    { title: 'Delivery', text: 'Edited photos within three days. If you need images the same evening for press or social, add express delivery: 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+    { icon: 'shield' as const, title: 'Drones in Sweden', text: 'Transportstyrelsen requires an operator ID for any drone with a camera. Flying close to people without their permission, or over a crowd, falls outside the basic open category, and a control zone needs its own permission. Tell us at booking if you want aerial shots.' },
+    { icon: 'pin' as const, title: 'Central Stockholm is easy to reach', text: 'Arlanda Express advertises 18 minutes from the airport to Stockholm Central, with departures every 12 to 15 minutes. Stockholm Waterfront Congress Centre says it is 35 steps from Central Station.' }
+  ],
+  highlight: {
+    slug: 'zscaler',
+    heading: 'Zscaler One True Zero Live at SPACE',
+    text: 'Zscaler’s One True Zero Live is a one-day roadshow on zero trust security, and the 2024 Stockholm stop was held at SPACE on 19 March. The agenda ran from registration and lunch at 11:30 through a keynote, sessions on cyber threat protection, data protection, zero trust connectivity and business analytics, a customer fireside chat with questions from the room, and closing remarks. Drinks and canapés followed, with an optional tour of the Avicii Experience. Our 50 photos cover the empty auditorium, speakers against the One True Zero Live wall, the fireside chat, networking at high tables, the buffets and guests among the platinum records in the exhibition.',
+    image: { src: '/images/cases/zscaler/zscaler-36.webp', alt: 'Customer fireside chat on stage at Zscaler’s One True Zero Live, SPACE, Stockholm' }
+  },
+  gallerySlugs: ['tanium', 'ge-vernova', 'dxg-wolters-kluwer'],
+  feedbackSlug: 'zscaler',
+  faq: [
+    { question: 'Do you charge for travel to events in Stockholm?', answer: 'No. Travel is included in every package, so a Stockholm event is priced like an event in any other European city.' },
+    { question: 'Which Stockholm venues have you worked at?', answer: 'SPACE on Sergels Torg, for Zscaler’s One True Zero Live roadshow on 19 March 2024. We also cover events at the city’s other main venues: Stockholmsmässan is in Älvsjö (Mässvägen 1) and says it is about nine minutes from central Stockholm; Stockholm Waterfront (Nils Ericsons plan 4) is next to Central Station and lists a 3,000-person congress hall; Münchenbryggeriet (Torkel Knutssonsgatan 2) is a former brewery, with its largest hall, Mässhallen, listed for up to 1,750 people.' },
+    { question: 'How quickly do we get the photos after a Stockholm event?', answer: 'Edited photos arrive within three days. For press releases and same-evening posts, express delivery gives you 30 edited photos within 12 hours. With video, a vertical reel is ready on the day of the event.' },
+    { question: 'Can you fly a drone at an event in Stockholm?', answer: 'Not by default. In Sweden an operator ID is required for a drone with a camera, and flying close to people without their permission or over a crowd needs more than the basic open category. Control zones need separate permission. Tell us at booking and we will check before promising aerial shots. The rules are published by Transportstyrelsen.' },
+    { question: 'Can you cover a roadshow stop or a one-day conference in Stockholm?', answer: 'Yes. That is the work we did for Zscaler at SPACE: registration, sessions, networking, the reception and the evening programme in one day. We did the same kind of coverage for Tanium’s Converge World Tour in Frankfurt.' }
+  ],
+  cta: 'Planning an event in Stockholm? Send us the date, the venue and a rough schedule, and we’ll check our availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/zscaler" moreTitle="More of our work in Sweden" galleryTitle="More conference work in Europe" />

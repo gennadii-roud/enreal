@@ -23,6 +23,7 @@
 <section 
   class="packages section section--with-bg"
   class:packages--title-right={!titleLeft}
+  class:packages--page={titleTag === 'h1'}
 >
   {#if videoUrl}
 		<div class="packages__background">
@@ -36,7 +37,7 @@
           <div class="packages__top-left">
             {#if title && titleLeft}<Title tag={titleTag}>{title}</Title>{/if}
             {#if text}
-              <div class="packages__text">{text}</div>
+              <div class="packages__text" class:page-intro={titleTag === 'h1'}>{text}</div>
             {/if}
           </div>
         {/if}
@@ -44,7 +45,7 @@
           <div class="packages__top-right">
             {#if title && !titleLeft}<Title tag={titleTag}>{title}</Title>{/if}
             {#if note}
-              <div class="packages__text">{note}<span>*</span></div>
+              <div class="packages__text packages__note">{note}<span>*</span></div>
             {/if}
           </div>
         {/if}
@@ -125,6 +126,14 @@
     }
 
     &__top-left {
+      // The title may run wider than the column; the text under it keeps the column width
+      :global(.title) {
+        @include media(tablet-up) {
+          max-width: 60vw;
+          width: max-content;
+        }
+      }
+
       @include media(tablet-up) {
         width: 30%;
       }
@@ -162,6 +171,15 @@
       }
     }
 
+    // "Custom packages available on request *" stays on one line, right-aligned on wider screens
+    &__note {
+      white-space: nowrap;
+
+      @include media(tablet-up) {
+        justify-content: flex-end;
+      }
+    }
+
     &__items {
       display: grid;
       grid-template-columns: 1fr;
@@ -189,6 +207,15 @@
       .packages__top {
         @include media(mobile) {
           flex-direction: column-reverse;
+        }
+      }
+    }
+
+    // Prices page hero (H1): the intro under the title gets the standard inner-page width, not the narrow column
+    &--page {
+      .packages__top-left {
+        @include media(tablet-up) {
+          width: auto;
         }
       }
     }

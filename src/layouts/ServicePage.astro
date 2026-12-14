@@ -1,21 +1,40 @@
 ---
-// Shared template for the four event service pages (conference, brand events, diplomatic events, fashion shows).
+// Shared template for the service pages (conference, brand events, diplomatic events, fashion shows, commercial).
+// Same structure as the location pages: header with cover photo, client logos, numbered "what we cover" rows,
+// prices (right after the rows, so visitors see them early), three cases and the reviews, "how it works" cards,
+// one case highlight, more cases, where we work
+// (links to the city pages), FAQ and a closing CTA.
+// Cases are referenced by their slug in casesData.js, so titles, covers and links stay in one place.
 import Layout from './Layout.astro';
-import Cta from '$lib/components/Cta.svelte';
+import CtaCard from '$lib/components/CtaCard.astro';
+import LandingCards, { type LandingCard } from '$lib/components/Landing/LandingCards.astro';
+import LandingHeader from '$lib/components/Landing/LandingHeader.astro';
+import LandingHighlight from '$lib/components/Landing/LandingHighlight.astro';
+import LandingMore from '$lib/components/Landing/LandingMore.astro';
+import LandingPlaces from '$lib/components/Landing/LandingPlaces.astro';
+import LandingRows from '$lib/components/Landing/LandingRows.astro';
 import Faq from '$lib/components/Sections/Faq/Faq.svelte';
-import HeroSimple from '$lib/components/Sections/HeroSimple/HeroSimple.svelte';
-import InfoSection from '$lib/components/Sections/InfoSection/InfoSection.svelte';
+import Feedback from '$lib/components/Sections/Feedback/Feedback.svelte';
+import Logos from '$lib/components/Sections/Logos/Logos.svelte';
+import MediaGallery from '$lib/components/Sections/MediaGallery/MediaGallery.svelte';
 import Packages from '$lib/components/Sections/Packages/Packages.svelte';
 
+import { casesData } from '$lib/data/casesData';
+import { logoItems, testimonials } from '$lib/data/home';
 import { packagesData } from '$lib/data/packagesData';
+import { caseUrl, videoPoster } from '$lib/server/cases';
 import { withImageSizes } from '$lib/server/imageSizes';
 import { faqSchema, serviceSchema } from '$lib/seo/schema';
 import type { OgImageName } from '$lib/seo/ogImages';
 
-interface Section {
+interface Row {
 	title: string;
 	text: string;
 	image: ImageAttributes;
+	/** Slug of the related case: "Discover more" goes to its page */
+	case?: string;
+	/** Or any other page, e.g. an insights article */
+	link?: { url: string; label: string };
 }
 
 interface Props {
@@ -26,51 +45,140 @@ interface Props {
 	breadcrumb: string;
 	serviceName: string;
 	serviceType: string;
-	hero: { title: string; text: string; image: ImageAttributes };
-	cta: string;
-	sections: Section[];
-	packagesCta: string;
-	faqItems: { question: string; answer: string }[];
+	hero: { title: string; intro: string; image: ImageAttributes };
+	coverage: { heading: string; items: Row[] };
+	/** Three case slugs for the homepage-style gallery */
+	gallery: { heading: string; cases: string[] };
+	/** Case slug shown next to the reviews */
+	feedbackCase: string;
+	steps: { heading: string; items: LandingCard[] };
+	/** One story in a paragraph: a case (link to its page) or any other page, e.g. an insights article */
+	highlight: { title: string; text: string; image: ImageAttributes; case?: string; link?: { url: string; label: string }; label?: string };
+	/** More case slugs for the grid near the end */
+	more: { heading: string; cases: string[] };
+	faq: { title: string; items: { question: string; answer: string }[] };
+	ctaText: string;
+	/** The event price packages; off for services quoted per project (commercial) */
+	showPackages?: boolean;
+	packagesCta?: string;
 }
 
-const { path, title, description, ogImage, breadcrumb, serviceName, serviceType, hero, cta, sections, packagesCta, faqItems } =
-	Astro.props;
+const {
+	path,
+	title,
+	description,
+	ogImage,
+	breadcrumb,
+	serviceName,
+	serviceType,
+	hero,
+	coverage,
+	gallery,
+	feedbackCase,
+	steps,
+	highlight,
+	more,
+	faq,
+	ctaText,
+	showPackages = true,
+	packagesCta
+} = Astro.props;
 
-const [heroImage, ...sectionImages] = await withImageSizes([hero.image, ...sections.map((section) => section.image)]);
+const findCase = (slug: string) => {
+	const item = casesData.find((entry) => entry.slug === slug);
+	if (!item) throw new Error(`Portfolio case "${slug}" not found in casesData.js`);
+	return item as MediaCardProps & { slug: string; title: string; location: string; date?: string };
+};
+
+/** Photo for a case card: its cover, or the poster of its clip for video cases */
+const caseImage = (slug: string): ImageAttributes => {
+	const item = findCase(slug);
+	const src = item.type === 'video' ? videoPoster(item.video?.src) : item.image?.src;
+	if (!src) throw new Error(`Portfolio case "${slug}" has no cover image or video poster`);
+	return { src, alt: `${item.title}, ${item.location}` };
+};
+
+const moreCases = more.cases.map(findCase);
+
+const [heroImage, highlightImage, rowImages, moreImages, logos, galleryItems, feedbackCard] = await Promise.all([
+	withImageSizes(hero.image),
+	withImageSizes(highlight.image),
+	withImageSizes(coverage.items.map((item) => item.image)),
+	withImageSizes(more.cases.map(caseImage)),
+	withImageSizes(logoItems),
+	withImageSizes(gallery.cases.map(findCase)),
+	withImageSizes(findCase(feedbackCase))
+]);
+
+const rows = coverage.items.map((item, i) => ({
+	title: item.title,
+	text: item.text,
+	image: rowImages[i],
+	link: item.link ?? (item.case ? { url: caseUrl(item.case), label: findCase(item.case).title } : undefined)
+}));
+
+const moreItems = moreCases.map((item, i) => ({
+	slug: item.slug,
+	title: item.title,
+	meta: [item.location, item.date].filter(Boolean).join(' · '),
+	image: moreImages[i]
+}));
 ---
 
 <Layout
 	{title}
 	{description}
 	{ogImage}
-	{breadcrumb}
+	breadcrumb={[
+		{ name: 'Services', path: '/services' },
+		{ name: breadcrumb, path }
+	]}
 	preloadImage={heroImage.src}
 	preloadSrcset={heroImage.srcset}
-	schema={[serviceSchema(Astro.site!, { path, name: serviceName, serviceType, description }), faqSchema(faqItems)]}
+	schema={[serviceSchema(Astro.site!, { path, name: serviceName, serviceType, description }), faqSchema(faq.items)]}
+	logoDark
+	back={{ url: '/services', label: 'All services' }}
 >
-	<HeroSimple small image={heroImage} title={hero.title} text={hero.text} />
-	<Cta text={cta} />
+	<LandingHeader title={hero.title} intro={hero.intro} image={heroImage} back={{ url: '/services', label: 'All services' }} />
+
+	<Logos text="Clients we’ve worked with" items={logos} />
+
+	<LandingRows heading={coverage.heading} items={rows} />
+
 	{
-		sections.map((section, i) => (
-			<InfoSection
-				inverted={i % 2 === 1}
-				image={sectionImages[i]}
-				title={section.title}
-				text={section.text}
-				button={{ label: 'Check availability' }}
+		showPackages && (
+			<Packages
+				client:visible
+				videoUrl="/videos/blur.mp4"
+				titleLeft={true}
+				title="Prices"
+				text="The same transparent prices for every client and venue. Travel across Europe is included in every package."
+				note="Custom packages available on request"
+				cards={packagesData}
+				ctaText={packagesCta}
+				ctaButton={{ url: '#', label: 'Check availability', color: 'white' }}
 			/>
-		))
+		)
 	}
-	<Packages
-		client:visible
-		videoUrl="/videos/blur.mp4"
-		titleLeft={true}
-		title="Prices"
-		text="No matter the venue, your name, or where you come from - our pricing stays the same for everyone."
-		note="Custom packages available on request"
-		cards={packagesData}
-		ctaText={packagesCta}
-		ctaButton={{ url: '#', label: 'check availability', color: 'white' }}
+
+	<MediaGallery client:visible title={gallery.heading} items={galleryItems} />
+	<Feedback client:visible title="What clients say" card={feedbackCard} {testimonials} />
+
+	<LandingCards heading={steps.heading} items={steps.items} />
+
+	<LandingHighlight
+		title={highlight.title}
+		text={highlight.text}
+		image={highlightImage}
+		link={highlight.link ?? { url: caseUrl(highlight.case!), label: 'See the full case' }}
+		label={highlight.label}
 	/>
-	<Faq client:visible title="Your questions answered" items={faqItems} />
+
+	<LandingMore heading={more.heading} items={moreItems} />
+
+	<LandingPlaces />
+
+	<Faq client:visible title={faq.title} items={faq.items} />
+
+	<CtaCard text={ctaText} label="Check availability" />
 </Layout>

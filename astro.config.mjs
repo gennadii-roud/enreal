@@ -9,11 +9,17 @@ import responsiveImages from './integrations/responsiveImages.mjs';
 
 const site = (process.env.PUBLIC_ORIGIN || 'https://enreal.studio').replace(/\/+$/, '');
 
-// <lastmod> for each sitemap URL: the last commit that touched the page file (falls back to no date)
+// <lastmod> for each sitemap URL: the last commit that touched the page file, or the Markdown file of an
+// insights article or portfolio case (falls back to no date)
 function lastModified(pathname) {
 	const name = pathname === '/' ? 'index' : pathname.replace(/^\/|\/$/g, '');
-	const file = `src/pages/${name}.astro`;
-	if (!existsSync(file)) return undefined;
+	const file = [
+		`src/pages/${name}.astro`,
+		`src/pages/${name}/index.astro`,
+		`src/content/${name}.md`,
+		`src/content/${name.replace(/^portfolio\//, 'cases/')}.md`
+	].find((path) => existsSync(path));
+	if (!file) return undefined;
 	try {
 		const date = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8' }).trim();
 		return date || undefined;
@@ -48,8 +54,6 @@ export default defineConfig({
 	],
 	vite: {
 		resolve: {
-			// svelte-bricks ships raw .svelte files, so it has to be bundled rather than imported at build time
-			noExternal: ['svelte-bricks'],
 			alias: {
 				$lib: fileURLToPath(new URL('./src/lib', import.meta.url))
 			}

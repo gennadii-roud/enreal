@@ -29,11 +29,11 @@
 <style lang="scss">
   .portfolio {
     padding-bottom: 4rem;
-    padding-top: 9.7rem;
+    padding-top: 11rem;
 
     @include media(laptop-up) {
       padding-bottom: 8rem;
-      padding-top: 9.9rem;
+      padding-top: var(--page-top);
     }
 
 		&__items {

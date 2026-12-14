@@ -1,14 +1,6 @@
 <script lang="ts">
 	import MediaCard from '$lib/components/MediaCard.svelte';
-	import PopupVideo from '$lib/components/PopupVideo.svelte';
 	import Title from '$lib/components/Title.svelte';
-	import VideoDetails from '$lib/components/VideoDetails.svelte';
-	import PopupImage from '$lib/components/PopupImage.svelte';
-	import ImageDetails from '$lib/components/ImageDetails.svelte';
-
-
-	let openPopupVideo = $state(false);
-	let openPopupImage = $state(false);
 
 	interface Props {
 		title?: string;
@@ -17,48 +9,9 @@
 
 	let { title, items }: Props = $props();
 
+	// Cards link to their case pages; hovering plays the clip
 	let activeIndex: number | null = $state(null);
-	let selectedItem: MediaCardProps | null = $state(null);
-
-	const handleClick = (item: MediaCardProps) => {
-		selectedItem = item;
-		if (item.type === 'video') {
-			openPopupVideo = true;
-		} else if (item.type === 'image') {
-			openPopupImage = true;
-		}
-	};
 </script>
-
-{#if openPopupImage && selectedItem?.type === 'image'}
-	<PopupImage
-		onclose={() => openPopupImage = false}
-	>
-		<ImageDetails
-			title={selectedItem.title}
-			place={selectedItem.place}
-			location={selectedItem.location}
-			date={selectedItem.date}
-			popupImages={selectedItem.popupImages}
-			onclose={() => openPopupImage = false}
-		/>
-	</PopupImage>
-{/if}
-
-{#if openPopupVideo && selectedItem?.type === 'video'}
-	<PopupVideo
-		onclose={() => openPopupVideo = false}
-	>
-		<VideoDetails
-			title={selectedItem.title}
-			videoUrl={selectedItem.videoUrl}
-			place={selectedItem.place}
-			location={selectedItem.location}
-			date={selectedItem.date}
-			onclose={() => openPopupVideo = false}
-		/>
-	</PopupVideo>
-{/if}
 
 <section class="media-gallery section">
 	<div class="center">
@@ -77,7 +30,6 @@
 						<MediaCard
 							{...item}
 							play={activeIndex === i}
-							onclick={() => handleClick(item)}
 						/>
 					</div>
 				{/each}

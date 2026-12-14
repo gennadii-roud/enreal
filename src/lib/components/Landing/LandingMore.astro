@@ -1,0 +1,125 @@
+---
+// Grid of small case cards with a link to the full portfolio: "More of our work" on service and location pages.
+import Image from '$lib/components/Image.svelte';
+import { caseUrl } from '$lib/server/cases';
+
+export interface LandingMoreItem {
+	slug: string;
+	title: string;
+	/** Shown under the title, e.g. "Berlin, Germany · 2025" */
+	meta?: string;
+	/** Already sized with withImageSizes */
+	image: ImageAttributes;
+}
+
+interface Props {
+	heading: string;
+	items: LandingMoreItem[];
+	link?: { url: string; label: string };
+}
+
+const { heading, items, link = { url: '/portfolio', label: 'Full portfolio' } } = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<section class="landing-more section">
+			<div class="center">
+				<div class="landing-more__top">
+					<h2 class="landing-heading">{heading}</h2>
+					<a href={link.url} class="landing-link">
+						{link.label} →
+					</a>
+				</div>
+				<ul class="landing-more__list">
+					{items.map((item) => (
+						<li>
+							<a href={caseUrl(item.slug)} class="landing-more__card">
+								<div class="landing-more__image">
+									<Image data={item.image} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" className="full-image" />
+								</div>
+								<h3 class="landing-more__title">{item.title}</h3>
+								{item.meta && <span class="landing-more__meta">{item.meta}</span>}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}
+
+<style lang="scss">
+	.landing-more {
+		&__top {
+			align-items: baseline;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1rem 3rem;
+			justify-content: space-between;
+			margin-bottom: 3rem;
+
+			.landing-heading {
+				margin-bottom: 0;
+			}
+
+			@include media(laptop-up) {
+				margin-bottom: 5rem;
+			}
+		}
+
+		&__list {
+			display: grid;
+			gap: 3rem 1.5rem;
+			grid-template-columns: repeat(2, 1fr);
+			list-style: none;
+			padding: 0;
+
+			@include media(tablet-up) {
+				grid-template-columns: repeat(3, 1fr);
+			}
+
+			@include media(laptop-up) {
+				grid-template-columns: repeat(4, 1fr);
+			}
+		}
+
+		&__card {
+			display: grid;
+			gap: 0.6rem;
+		}
+
+		&__image {
+			aspect-ratio: 4 / 3;
+			border-radius: 0.5rem;
+			margin-bottom: 0.6rem;
+			overflow: hidden;
+
+			:global(img) {
+				transition: transform 0.6s ease;
+			}
+		}
+
+		&__title {
+			font-size: var(--fs-l);
+			font-weight: 500;
+			line-height: 1.15;
+		}
+
+		&__meta {
+			color: var(--grey);
+			font-size: var(--fs-xs);
+		}
+
+		@media (hover: hover) {
+			&__card:hover &__image :global(img) {
+				transform: scale(1.04);
+			}
+
+			&__card:hover &__title {
+				text-decoration: underline;
+				text-underline-offset: 0.12em;
+			}
+		}
+	}
+</style>

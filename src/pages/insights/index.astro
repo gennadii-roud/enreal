@@ -1,0 +1,61 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortfolioTop from '$lib/components/Sections/Portfolio/PortfolioTop.svelte';
+import InsightRow from '$lib/components/Insights/InsightRow.astro';
+import { getInsights, toCards } from '$lib/server/insights';
+import { blogSchema } from '$lib/seo/schema';
+
+const cards = await toCards(await getInsights());
+const description =
+	'Practical guides on event photography and videography: briefing a photographer, choosing photo or video, same-day reels and diplomatic events.';
+---
+
+<Layout
+	title="Insights on Event Photography & Videography - EnReal"
+	{description}
+	ogImage={cards[0] ? `insights/${cards[0].url.split('/').pop()}` : 'home'}
+	pageType="CollectionPage"
+	breadcrumb="Insights"
+	preloadImage={cards[0]?.cover.src}
+	preloadSrcset={cards[0]?.cover.srcset}
+	schema={[blogSchema(Astro.site!, cards)]}
+	logoDark
+>
+	<section class="insights section">
+		<div class="center">
+			<div class="insights__top">
+				<PortfolioTop
+					title="All our insights"
+					columns="2fr 3fr 4fr 4fr"
+					text="What we have learned from covering conferences, brand events and diplomatic receptions across Europe."
+				/>
+			</div>
+
+			<div class="insights__list">
+				{cards.map((item, i) => <InsightRow {item} priority={i === 0} />)}
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style lang="scss">
+	.insights {
+		padding-top: 11rem;
+
+		@include media(laptop-up) {
+			padding-top: var(--page-top);
+		}
+
+		&__top {
+			margin-bottom: 3rem;
+
+			@include media(laptop-up) {
+				margin-bottom: 5rem;
+			}
+		}
+
+		&__list {
+			border-bottom: 1px solid var(--grey-light);
+		}
+	}
+</style>

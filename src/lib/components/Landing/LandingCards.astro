@@ -1,0 +1,92 @@
+---
+// Grey cards with an icon, a title and a short text: "How it works" on service and location pages.
+import { icons, type IconName } from './icons';
+
+export interface LandingCard {
+	icon: IconName;
+	title: string;
+	text: string;
+}
+
+interface Props {
+	heading: string;
+	items: LandingCard[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="landing-cards section">
+	<div class="center">
+		<h2 class="landing-heading">{heading}</h2>
+		<ul class="landing-cards__list">
+			{
+				items.map((item) => (
+					<li class="landing-cards__card">
+						<span class="landing-cards__icon" set:html={icons[item.icon]} />
+						<h3 class="landing-cards__title">{item.title}</h3>
+						<p class="landing-cards__text">{item.text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style lang="scss">
+	.landing-cards {
+		&__list {
+			display: grid;
+			gap: 1.5rem;
+			list-style: none;
+			padding: 0;
+
+			@include media(tablet-up) {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			@include media(laptop-up) {
+				grid-template-columns: repeat(4, 1fr);
+			}
+		}
+
+		&__card {
+			align-content: start;
+			background-color: var(--grey-light);
+			border-radius: 0.5rem;
+			display: grid;
+			gap: 1.2rem;
+			padding: 2.4rem;
+
+			@include media(laptop-up) {
+				min-height: 32rem;
+				padding: 3.2rem;
+			}
+		}
+
+		&__icon {
+			display: block;
+			height: 3.2rem;
+			margin-bottom: 2.4rem;
+			width: 3.2rem;
+
+			:global(svg) {
+				display: block;
+				height: 100%;
+				width: 100%;
+			}
+		}
+
+		&__title {
+			font-size: var(--fs-l);
+			font-weight: 500;
+			letter-spacing: -0.01em;
+			line-height: 1.1;
+		}
+
+		&__text {
+			font-size: var(--fs-s);
+			line-height: 1.4;
+		}
+	}
+</style>

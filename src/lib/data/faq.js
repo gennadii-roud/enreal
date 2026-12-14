@@ -11,7 +11,12 @@ export const faq = {
 	europe: {
 		question: 'Do you work across Europe?',
 		answer:
-			'Yes. We are based in Prague and cover events all over Europe - recently in Berlin, Barcelona, Vienna, Geneva, Basel, Stockholm, Frankfurt, Cologne, Gdańsk, Athens and Istanbul. Travel costs are included in every package, so the price is the same wherever the event takes place.'
+			'Yes. We cover events all over Europe: recently in Prague, Berlin, Barcelona, Vienna, Geneva, Basel, Stockholm, Frankfurt, Cologne, Gdańsk, Athens and Istanbul. Travel costs are included in every package, so the price is the same wherever the event takes place.'
+	},
+	leadTime: {
+		question: 'How far in advance should we book?',
+		answer:
+			'We recommend booking 2–4 weeks ahead. Sometimes we can take an event at a few days’ notice, so ask even if your date is close.'
 	},
 	travel: {
 		question: 'Are travel costs included?',

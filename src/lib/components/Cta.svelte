@@ -55,7 +55,7 @@
       }
 
       @include media(tablet-up) {
-        font-size: 3.3rem;
+        font-size: 3.2rem;
         letter-spacing: -0.014em;
         line-height: 1.3;
       }
@@ -65,7 +65,7 @@
         line-height: 1.2;
 
         @include media(tablet-up) {
-          font-size: 3.3rem;
+          font-size: 3.2rem;
           letter-spacing: normal;
           line-height: 1.3;
         }
@@ -74,7 +74,6 @@
 
     :global(.button) {
       margin-top: 2.3rem;
-      min-width: 20rem;
     }
   }
 </style>

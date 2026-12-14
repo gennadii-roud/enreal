@@ -1,0 +1,124 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { faq } from '$lib/data/faq';
+
+const faqItems = [
+	{
+		question: 'What is commercial photography, compared with event photography?',
+		answer:
+			'At an event we document what happens. A commercial shoot is planned and directed: we agree the scenes in advance, set up each space, light it and guide the people in the frame, so every image shows your rooms, food or service at their best.'
+	},
+	{
+		question: 'Who appears in the photos?',
+		answer:
+			'Models, your staff or both. We help you decide who fits each scene, and every person signs a release for the agreed use before the shoot.'
+	},
+	{
+		question: 'How do you plan a hotel or restaurant shoot?',
+		answer:
+			'We start with a call about where the photos will be used, then write a shot list scene by scene: arrival, rooms, restaurant, bar, spa, team. We schedule the day around the light and around your guests, so the hotel keeps running while we work.'
+	},
+	{
+		question: 'Can we use the photos for ads and booking platforms?',
+		answer:
+			'Yes. Usage is agreed in the quote, and the standard licence covers your website, booking platforms, social media and campaigns. We shoot each scene in landscape and portrait, so the same moment works on a booking page, in print and in stories.'
+	},
+	{
+		question: 'How is a commercial shoot priced?',
+		answer:
+			'Per project, because it depends on the number of scenes, locations and people. Send us the brief and we will reply with a quote. Travel within Europe is included, as with our event packages.'
+	},
+	faq.europe
+];
+---
+
+<ServicePage
+	path="/commercial-photography"
+	title="Commercial Photography for Hotels & Restaurants - EnReal"
+	description="Commercial photography for hotels, restaurants and brands across Europe: rooms, food, service and team, staged as real moments. Recent work for Hilton."
+	ogImage="commercial"
+	breadcrumb="Commercial photography"
+	serviceName="Commercial photography for hotels and restaurants"
+	serviceType="Commercial photography"
+	showPackages={false}
+	hero={{
+		title: 'Commercial photography for hotels, restaurants and brands',
+		intro:
+			'Photos for booking pages, websites and campaigns: your rooms, food, service and team, with real people in every scene. Planned with you scene by scene, lit on site and directed so the moments look natural. Recent work: three shoots for Hilton in Prague.',
+		image: { src: '/images/service-hero-image-commercial.webp', alt: 'Family checking in at a Hilton hotel reception in Prague, photographed by EnReal' }
+	}}
+	coverage={{
+		heading: 'What we photograph for hotels and restaurants',
+		items: [
+			{
+				title: 'Arrival, reception and rooms',
+				image: { src: '/images/cases/hilton-hotels/hilton-hotels-03.webp', alt: 'Concierge marking a map for guests at a Hilton hotel in Prague' },
+				text: 'Short guest stories instead of empty rooms. For Hilton in Prague: a couple arriving with their dog and greeted by the doorman, the concierge marking a map, a family checking in and settling into their room.',
+				case: 'hilton-hotels'
+			},
+			{
+				title: 'Restaurant, bar and breakfast',
+				image: { src: '/images/cases/hilton-hotels/hilton-hotels-19.webp', alt: 'Bartender at work in a Hilton cocktail lounge in Prague' },
+				text: 'Friends at a table, a toast, the buffet and close food details, then the bars, from beer and comfort food to cocktails in purple light.',
+				case: 'hilton-hotels'
+			},
+			{
+				title: 'Special offers',
+				image: { src: '/images/cases/hilton-hotels/hilton-hotels-07.webp', alt: 'Guest in a wheelchair helped in the shop of a Hilton hotel in Prague' },
+				text: 'Pet-friendly stays, family rooms and accessible service, shown with real scenes: a dog in its own bed with a welcome bowl, a guest in a wheelchair helped in the hotel shop, breakfast in bathrobes.',
+				case: 'hilton-hotels'
+			},
+			{
+				title: 'Team and staff portraits',
+				image: { src: '/images/cases/hilton-hotels/hilton-hotels-18.webp', alt: 'Hilton team portrait in Prague' },
+				text: 'Portraits of the team and of individual staff for your website, LinkedIn and recruitment.',
+				case: 'hilton-hotels'
+			},
+			{
+				title: 'Openings and launches',
+				image: { src: '/images/cases/hilton-cartolina/hilton-cartolina-36.webp', alt: 'Opening night of Cartolina Bar & Ristorante at Hilton Prague Old Town' },
+				text: 'When a new restaurant or bar opens, we photograph the launch night too. At Hilton Prague Old Town we covered the opening of Cartolina Bar & Ristorante, so the hotel has both the launch and the everyday life of the restaurant.',
+				case: 'hilton-cartolina'
+			}
+		]
+	}}
+	gallery={{ heading: 'Our hospitality work', cases: ['hilton-hotels', 'hilton-cartolina', 'exoclick'] }}
+	feedbackCase="choice-moderni-gastro"
+	steps={{
+		heading: 'How a commercial photo shoot works',
+		items: [
+			{
+				icon: 'list',
+				title: 'Shot list',
+				text: 'We start with where the photos will be used, then write a shot list with you, scene by scene, and agree who appears in each one.'
+			},
+			{
+				icon: 'light',
+				title: 'Lit and directed',
+				text: 'On the day we set up and light each space, then direct models and staff into natural moments: a laugh at the table, a hand on the dog, a glance across the bar.'
+			},
+			{
+				icon: 'camera',
+				title: 'Every format',
+				text: 'Every scene is shot in landscape and portrait, so the same shoot works for booking platforms, your website and stories.'
+			},
+			{
+				icon: 'clock',
+				title: 'Around your guests',
+				text: 'We plan the schedule around your guests, so the hotel or restaurant keeps running while we work.'
+			}
+		]
+	}}
+	highlight={{
+		case: 'hilton-hotels',
+		title: 'Hilton in Prague',
+		image: { src: '/images/cases/hilton-hotels/hilton-hotels-35.webp', alt: 'Friends toasting at dinner in a Hilton restaurant in Prague' },
+		text: 'In 2026 we made three commercial shoots for Hilton in Prague, in April, September and November. Each was planned as a set of small guest stories rather than empty rooms: arrival with a dog, a family stay, dinner under the plants, the bars and portraits of the team.'
+	}}
+	more={{
+		heading: 'More brand and product work',
+		cases: ['stellas-for-beauty', 'beauty-me-cosmo', 'agrosuper', 'embraer']
+	}}
+	faq={{ title: 'FAQ: commercial photography', items: faqItems }}
+	ctaText="Planning a shoot for your hotel, restaurant or brand? Send us your brief and we'll reply with a plan and a price."
+/>

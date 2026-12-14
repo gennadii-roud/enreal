@@ -41,60 +41,96 @@ const faqItems = [
 <ServicePage
 	path="/conference"
 	title="Conference Photography & Videography in Europe - EnReal"
-	description="Conference photography and videography across Europe from €950. Keynotes, audience and networking, a same-day reel and edited photos within three days."
+	description="Conference photography and videography across Europe from €1,200. Keynotes, audience and networking, a same-day reel and edited photos within three days."
 	ogImage="conference"
 	breadcrumb="Conference photography"
 	serviceName="Conference photography & videography"
 	serviceType="Conference photography and videography"
 	hero={{
-		title: 'Conference<br> photography & videography in Europe',
-		text: '<p>Professional photo and video coverage of conferences across Europe.</p><p>We document how conferences actually unfold.</p><p>Speakers. Audience. Space. The rhythm of the day.</p>',
+		title: 'Conference photography and videography in Europe',
+		intro:
+			'We photograph and film conferences, summits and roadshows across Europe: keynotes, panels, the audience and the networking in between. Recent work includes Tanium in Frankfurt, Zscaler in Stockholm, GE Vernova in Berlin and WOAH in Geneva. Travel is included in every package.',
 		image: { src: '/images/service-hero-image-conference.webp', alt: 'Conference audience and stage photographed by EnReal' }
 	}}
-	cta="Create a clear visual record of your conference through photography and videography. <i>Focused on key moments, speakers, interactions, and the overall atmosphere as it unfolds naturally.</i>"
-	sections={[
-		{
-			title: 'Conference<br> photography',
-			image: { src: '/images/service-conference-image-01.webp', alt: 'Keynote speaker photographed during a conference session' },
-			text: `
-				<p>We understand the fast pace of conferences. That’s why we focus on photography that delivers clarity, speed, and consistency.</p>
-				<ul>
-					<li>Edited photos within three days, 30 express photos within 12 hours on request</li>
-					<li>Discreet, professional photographers who blend into your event</li>
-					<li>Consistent, brand-aligned imagery across multi-day or multi-location events</li>
-					<li>Flexible coverage from intimate executive summits to large-scale expos</li>
-				</ul>
-				<p>Photography that works in real time and after the event. Built for teams who move fast.</p>
-			`
-		},
-		{
-			title: 'Conference<br> videography',
-			image: { src: '/images/service-conference-image-02.webp', alt: 'Videographer filming a conference panel' },
-			text: `
-				<p>We provide structured video coverage of conferences across Europe. That’s why we focus on videography that delivers clarity, consistency, and control.</p>
-				<p>We capture keynote presentations, audience interaction, and the natural flow of the event in a clear, structured format. From live moments to full event coverage, our videography provides a complete visual record for marketing, PR, and internal use.</p>
-				<p>Consistent, reliable video coverage wherever your event takes place.</p>
-			`
-		},
-		{
-			title: 'How we cover<br> a conference',
-			image: { src: '/images/cases/zscaler/zscaler-21.webp', alt: 'Zscaler conference in Stockholm, Sweden, photographed by EnReal' },
-			text: `
-				<p>Before the event we go through the programme with you and mark what has to be covered: keynotes, panels, sponsors, award moments and the people your team needs photographed.</p>
-				<p>On the day the photographer moves between the stage, the audience and the networking areas, so you get speakers and reactions as well as the atmosphere in the hallways. The videographer records the keynotes and short interviews with speakers and attendees.</p>
-				<p>Video packages include a vertical reel delivered on the same day, so your team can post while the conference is still running. The full edited gallery follows within three days: 150+ photos for four hours of coverage, 350+ for eight hours and 500+ for twelve.</p>
-			`
-		},
-		{
-			title: 'Conferences we’ve<br> covered in Europe',
-			image: { src: '/images/cases/tanium/tanium-18.webp', alt: 'Tanium conference in Frankfurt, Germany, photographed by EnReal' },
-			text: `
-				<p>Recent conference work includes Dell and Qualcomm at Mobile World Congress 2025 in Barcelona, Meta at ICLR in Vienna, ICEF Digital Day in Berlin, and events for Zscaler in Stockholm, Tanium in Frankfurt, LSX in Basel and DXG Wolters Kluwer in Geneva.</p>
-				<p>We are based in Prague and travel to conferences anywhere in Europe. Travel costs are already included in every package, so a conference in Lisbon or Warsaw costs the same as one in Prague.</p>
-				<p><a href="/portfolio">See the full portfolio</a> or <a href="/prices">compare packages</a>.</p>
-			`
-		}
-	]}
+	coverage={{
+		heading: 'What we cover at conferences',
+		items: [
+			{
+				title: 'Keynotes and the main stage',
+				image: { src: '/images/cases/ge-vernova/ge-vernova-38.webp', alt: 'Speaker on stage at the GE Vernova forum in Berlin' },
+				text: 'Speakers on stage, the screens behind them and the reaction in the room, shot from several angles. At GE Vernova’s Berlin forum on Germany’s energy future in November 2025 we photographed the talks, the panels, a signing and the networking.',
+				case: 'ge-vernova'
+			},
+			{
+				title: 'Panels, workshops and table sessions',
+				image: { src: '/images/cases/dxg-wolters-kluwer/dxg-wolters-kluwer-03.webp', alt: 'Panel at the */dxg Leadership Summit 2024 in Geneva' },
+				text: 'Smaller sessions where every speaker should be recognisable in the photos. At the */dxg Leadership Summit 2024 in Geneva, an internal Wolters Kluwer meeting, we covered the keynotes, panels, table sessions and networking.',
+				case: 'dxg-wolters-kluwer'
+			},
+			{
+				title: 'Networking, partners and exhibitor stands',
+				image: { src: '/images/cases/lsx/lsx-24.webp', alt: 'Networking at the RNA Leaders Europe Congress 2024 in Basel' },
+				text: 'The conversations in the corridors, partnering meetings and sponsor stands that partners ask for after the event. At the RNA Leaders Europe Congress 2024 by LSX in Basel we photographed them alongside the panels and keynotes.',
+				case: 'lsx'
+			},
+			{
+				title: 'Roadshows and multi-city series',
+				image: { src: '/images/cases/zscaler/zscaler-24.webp', alt: 'Zscaler One True Zero Live 2024 at SPACE, Stockholm' },
+				text: 'The same brief in a new city. We photographed the Stockholm stop of Zscaler’s One True Zero Live 2024 roadshow at SPACE, from registration and keynotes to the evening reception, and the Prague edition of the Usercentrics roadshow at the Mandarin Oriental.',
+				case: 'zscaler'
+			},
+			{
+				title: 'International and policy conferences',
+				image: { src: '/images/cases/woah/woah-03.webp', alt: 'Plenary at the WOAH Global Conference on Biological Threat Reduction in Geneva' },
+				text: 'Plenaries, panels and side sessions with delegations and experts from many countries. In October 2025 we photographed WOAH’s Global Conference on Biological Threat Reduction in Geneva.',
+				case: 'woah'
+			},
+			{
+				title: 'Conference video and same-day reels',
+				image: { src: '/videos/posters/short-videos/icef.webp', alt: 'Still from the ICEF Digital 2024 film at the InterContinental Berlin' },
+				text: 'Keynote recordings, short interviews with speakers and attendees, and a vertical reel on the same day. We filmed ICEF Digital 2024 at the InterContinental Berlin and Meta’s booth at ICLR 2024 in Vienna.',
+				case: 'icef-digital-day-berlin'
+			}
+		]
+	}}
+	gallery={{ heading: 'Our conference work', cases: ['choice-moderni-gastro', 'meta-vienna-iclr', 'unicef'] }}
+	feedbackCase="usercentrics"
+	steps={{
+		heading: 'How we cover a conference',
+		items: [
+			{
+				icon: 'list',
+				title: 'Brief and run of show',
+				text: 'Before the event we go through the programme with you and mark what has to be covered: keynotes, panels, sponsors, award moments and the people your team needs photographed.'
+			},
+			{
+				icon: 'camera',
+				title: 'Quiet on the day',
+				text: 'The photographer moves between the stage, the audience and the networking areas without getting in the way of speakers. The videographer records the keynotes and short interviews.'
+			},
+			{
+				icon: 'clock',
+				title: 'Fast delivery',
+				text: 'With video, a vertical reel on the same day. 30 express photos within 12 hours on request. The full edited gallery within three days: 150+ photos for four hours, 350+ for eight and 500+ for twelve.'
+			},
+			{
+				icon: 'pin',
+				title: 'Travel included',
+				text: 'Travel costs are included in every package, so a conference in Lisbon or Warsaw costs the same as one in Prague. For multi-day summits, extra shooting days can be added.'
+			}
+		]
+	}}
+	highlight={{
+		case: 'tanium',
+		title: 'Tanium Converge in Frankfurt',
+		image: { src: '/images/cases/tanium/tanium-27.webp', alt: 'Tanium Converge World Tour in Frankfurt, May 2025' },
+		text: 'Tanium brought its Converge World Tour to Frankfurt in May 2025. We started with the details, the red lanyards and branded notebooks, then covered the keynotes from several angles, the breakout rooms, the Partner Academy awards, the partner stands and the networking at the Converge photo wall.'
+	}}
 	packagesCta="We document conferences across Europe with a focus on clarity and natural rhythm. <i>Keynotes, participant conversations, and real moments - all captured without interference.</i>"
-	{faqItems}
+	more={{
+		heading: 'More conference work',
+		cases: ['zscaler', 'ge-vernova', 'lsx', 'dxg-wolters-kluwer', 'woah', 'icef-digital-day-berlin', 'avalanche', 'embraer']
+	}}
+	faq={{ title: 'FAQ: conference photography', items: faqItems }}
+	ctaText="Planning a conference? Send us the dates, the venue and the programme, and we'll check our availability and send a quote with travel already included."
 />

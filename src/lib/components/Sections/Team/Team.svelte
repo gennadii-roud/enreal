@@ -53,9 +53,8 @@
 		}
 
     :global(.title) {
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 2.5rem;
-      text-transform: uppercase;
 
       @include media(laptop-up) {
         margin-bottom: 4rem;
@@ -75,7 +74,9 @@
     &__item-image {
       aspect-ratio: .83;
       background-color: rgba(0, 0, 0, .1);
+      border-radius: .5rem;
       margin-bottom: 2rem;
+      overflow: hidden;
     }
 
     &__item-content {
@@ -90,7 +91,7 @@
 
     &__item-title {
       font-size: 2.4rem;
-			font-weight: 600;
+			font-weight: 500;
       margin-bottom: 1.2rem;
 		}
   }

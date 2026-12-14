@@ -1,0 +1,71 @@
+---
+// City landing page for Brussels. Copy: docs/locations/brussels.md (only the confirmed parts; nothing in [brackets]).
+// Layout and sections: src/layouts/CityPage.astro. The locations hub links here because this file exists.
+import CityPage from '../../layouts/CityPage.astro';
+
+const page = {
+  city: 'Brussels', country: 'Belgium', path: '/locations/brussels',
+  title: 'Event Photographer in Brussels: Photo & Video - EnReal',
+  description: 'Event photo and video in Brussels: conferences, embassy and association events. Our Prague team travels to you; travel is included in every package.',
+  h1: 'Event photographer and videographer in Brussels',
+  intro: 'We are a Europe-based team of two photographers and one videographer, and we travel to events across Europe. We cover conferences, association meetings and embassy receptions in Brussels. Our recent work for international organisations, embassies and companies: the World Organisation for Animal Health’s conference at the CICG in Geneva, a Korean Embassy reception in Prague, UNICEF’s CESTY conference in Prague, and corporate conferences in Berlin, Frankfurt and Stockholm. Travel is included in every package.',
+  hero: { src: '/images/cases/woah/woah-18.webp', alt: 'High view over the tiered plenary rows with a pyramid slide on screen, WOAH conference in Geneva' },
+  venues: [],
+  eventTypes: [
+    {
+      title: 'Conferences and congresses',
+      image: { src: '/images/cases/tanium/tanium-11.webp', alt: 'Partner Academy session with a speaker by the screen and guests at round tables, Tanium Converge Frankfurt' },
+      text: 'None of this is Brussels work; each example names its city. Tanium’s Converge World Tour in Frankfurt (20 May 2025): keynotes, breakout rooms, the Partner Academy awards, sponsor stands and networking. GE Vernova’s forum on Germany’s energy future in Berlin (5 November 2025): keynotes at the lectern, a five-person panel, questions from the floor and a signing at the branded wall. In Stockholm, Zscaler’s One True Zero Live roadshow (19 March 2024).',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'International organisation meetings',
+      image: { src: '/images/cases/woah/woah-07.webp', alt: 'Delegate with a headset speaking from the floor into a desk microphone, WOAH conference in Geneva' },
+      text: 'At the CICG in Geneva, the World Organisation for Animal Health’s Global Conference on Biological Threat Reduction (28 to 30 October 2025) had plenaries, panels, side sessions at round tables and a poster session. We covered it as the event photographer. WOAH reports nearly 500 participants from 95 countries.',
+      link: { url: '/diplomatic-events', label: 'Diplomatic events' }
+    },
+    {
+      title: 'Embassy receptions',
+      image: { src: '/images/cases/korean-embassy-in-czech-republic/korean-embassy-in-czech-republic-16.webp', alt: 'Speaker in hanbok addressing guests from a glass lectern, Korean Embassy reception in Prague' },
+      text: 'In 2025 we photographed an evening reception for the Embassy of the Republic of Korea in Prague: hosts greeting guests at the door, the speeches from the lectern, a toast on stage and the conversation in the hall afterwards.',
+      link: { url: '/diplomatic-events', label: 'Diplomatic events' }
+    },
+    {
+      title: 'Humanitarian and public-sector conferences',
+      image: { src: '/images/cases/unicef/unicef-21.webp', alt: 'Five panellists on white sofas under the Hlasy mladých panel screen, UNICEF CESTY conference in Prague' },
+      text: 'UNICEF’s CESTY conference in Prague, on refugee youth and the Czech labour market, put ministries, employers, embassies and young people in one room. We photographed the speakers at the lectern, listeners using interpretation headsets and a panel of young speakers.',
+      link: { url: '/conference', label: 'Conference photography' }
+    },
+    {
+      title: 'Evening receptions after the sessions',
+      image: { src: '/images/cases/zscaler/zscaler-41.webp', alt: 'Room filling up with guests for evening drinks around high tables, Zscaler One True Zero Live Stockholm' },
+      text: 'At Zscaler’s roadshow in Stockholm we stayed on for the evening: guests arriving for drinks, high tables and networking.',
+      link: { url: '/brand-events', label: 'Brand event photography' }
+    }
+  ],
+  howItWorks: [
+    { title: 'Travel included', text: 'We travel to Brussels for each event. Travel is included in every package, so a Brussels event is priced like an event in any other European city.' },
+    { title: 'Delivery', text: 'Edited photos within three days. For press or same-day posts add express delivery: 30 edited photos within 12 hours. With video, a vertical reel arrives on the day of the event.' },
+    { title: 'Drones in Belgium', text: 'Drone coverage is a paid add-on. In Belgium, skeyes publishes the national map of drone geographical zones in its Droneguide app, and each zone has its own access conditions. Requests to fly in zones managed by skeyes or the military go through skeyes’ Drones & Aerial Activities platform. Tell us at booking and we check the map for your venue before we promise aerial shots.' },
+    { title: 'Team', text: 'Two photographers and one videographer. At the WOAH conference the programme ran in a main hall and in smaller side rooms at the same time; two photographers can cover both.' }
+  ],
+  highlight: {
+    slug: 'woah',
+    heading: 'WOAH at the CICG in Geneva',
+    text: 'In October 2025 WOAH held its Global Conference on Biological Threat Reduction at the CICG in Geneva, and we were the event photographer. WOAH’s partners included the European Union, and we photographed delegates at the sponsor wall with EU, UK, Canadian and Swiss logos. Funders and partners usually want to see their logo in the pictures, so tell us which ones must appear and we build them into the shot list. The set also includes wide frames of the tiered plenary hall, panels in armchairs, delegates listening through interpretation headsets and a poster session.',
+    image: { src: '/images/cases/woah/woah-10.webp', alt: 'Four delegates posing at the sponsor wall with EU, UK, Canada and Swiss logos, WOAH conference in Geneva' }
+  },
+  gallerySlugs: [],
+  feedbackSlug: 'woah',
+  faq: [
+    { question: 'How do we book you for an event in Brussels?', answer: 'Send us the date, the venue and the schedule, and we confirm availability and send a quote with travel included. Before the day we go through the shot list with you: the speakers and guests to cover, the sponsor and partner logos you need in frame, and who on your side approves the photos. Our conference, embassy and international-organisation work from Geneva, Prague, Berlin, Frankfurt and Stockholm is in the portfolio.' },
+    { question: 'Do you charge for travel to events in Brussels?', answer: 'No. Travel is included in every package, so a Brussels event costs the same as one in any other European city.' },
+    { question: 'Which Brussels venues can you work at?', answer: 'Any of them. Two of the main ones: SQUARE Brussels Convention Centre is at Mont des Arts, B-1000 Brussels, lists auditoriums for up to 1,200 people, halls from about 100 to more than 1,000 people and studios for up to 100, and says Brussels-Central station is a short walk across the Mont des Arts gardens (its FAQ says 2 minutes). SQUARE also lists metro lines 1 and 5 and several tram and bus lines with stops at Mont des Arts, so guests and our kit can arrive without a car. Brussels Expo says it was created after the 1935 World Expo, calls itself the Belgian market leader in exhibition space, and lists over 12,000 parking spaces, with a footbridge from its Parking C to the Palaces. Its agenda lists trade fairs such as Cybersec Europe and Art Brussels, and it offers organisers technical data sheets. Send us the venue and we plan the shoot around it: we ask for the floor plan, the schedule and which rooms run in parallel.' },
+    { question: 'Can you fly a drone at an event in Brussels?', answer: 'Drone coverage is a paid add-on. The skeyes Droneguide app shows Belgium’s drone geographical zones and their access conditions, and requests in zones managed by skeyes or the military go through its Drones & Aerial Activities platform. We check the map for your venue first and tell you before we quote aerial shots. If you want aerial shots, tell us early.' },
+    { question: 'Can you cover an embassy reception or an association conference in Brussels?', answer: 'Yes. It is the same kind of work we did for the Korean Embassy in Prague and WOAH in Geneva: official guests, speeches, side sessions and networking, photographed with the event name and branding in frame. If your event has several rooms running at once, for example a plenary and breakout sessions, send the programme and we tell you how the two photographers and the videographer would split the day.' }
+  ],
+  cta: 'Planning an event in Brussels? Send us the date, the venue and a rough schedule, and we will check our availability and send a quote with travel already included.'
+};
+---
+
+<CityPage {...page} ogImage="portfolio/woah" moreTitle="More of our work in Belgium" />

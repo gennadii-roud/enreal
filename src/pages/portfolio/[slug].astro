@@ -1,0 +1,596 @@
+---
+import Button from '$lib/components/Button.svelte';
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Image from '$lib/components/Image.svelte';
+import { caseUrl, getCases, videoPoster, type PortfolioCase } from '$lib/server/cases';
+import { withImageSizes } from '$lib/server/imageSizes';
+import { caseSchema } from '$lib/seo/schema';
+
+export const getStaticPaths = (async () => {
+	const cases = await getCases();
+	return cases.map((item, i) => ({
+		params: { slug: item.slug },
+		// The next three cases in the portfolio order (wrapping around), for "More projects"
+		props: { item, more: [1, 2, 3].map((step) => cases[(i + step) % cases.length]) }
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	item: PortfolioCase;
+	more: PortfolioCase[];
+}
+
+const { item, more } = Astro.props;
+const { copy } = item;
+const Content = copy ? (await render(copy)).Content : null;
+
+const isVideo = item.type === 'video';
+const service = copy?.data.service ?? (isVideo ? 'videography' : 'photography');
+const serviceLabel = { videography: 'Event videography', commercial: 'Commercial photography', photography: 'Event photography' }[service];
+const where = [item.place, item.location].filter(Boolean).join(', ');
+const mediaId = item.videoUrl?.match(/medias\/([a-z0-9]+)/)?.[1];
+
+const poster = isVideo ? videoPoster(item.video?.src) : undefined;
+const [cover, ...gallery] = await withImageSizes([
+	isVideo ? { src: poster, alt: `${item.title}, ${where}` } : { ...item.image, alt: item.image?.alt || `${item.title}, ${where}` },
+	// The cover is shown first, so leave it out of the gallery below
+	...(item.popupImages ?? []).filter((image) => isVideo || image.src !== item.image?.src)
+] as ImageAttributes[]);
+
+const eventName = copy?.data.eventName && copy.data.eventName !== item.title ? copy.data.eventName : undefined;
+// The H1 reads "<client> <event>": drop the client's name from the event line when the event already starts with it
+// ("DHL" + "DHL Super Stars…" → "DHL" + "Super Stars…")
+const eventLine =
+	eventName && eventName.toLowerCase().startsWith(`${item.title.toLowerCase()} `)
+		? eventName.slice(item.title.length).trim()
+		: eventName;
+const summary =
+	copy?.data.summary ??
+	`${serviceLabel} for ${item.title} in ${where}${item.date ? `, ${item.date}` : ''}, by EnReal Studio.`;
+// Keep titles short enough not to be cut in search results (~65 characters)
+const city = item.location?.split(',')[0] ?? '';
+const title = [`${item.title}: ${serviceLabel} in ${city} - EnReal`, `${item.title}, ${city} - EnReal`, `${item.title} - EnReal`].find(
+	(candidate, i, all) => candidate.length <= 60 || i === all.length - 1
+)!;
+
+const facts = [
+	{ label: 'Client', value: item.title },
+	eventName ? { label: 'Event', value: eventName } : null,
+	{ label: 'Where', value: where },
+	item.date ? { label: 'When', value: item.date } : null,
+	copy?.data.industry ? { label: 'Industry', value: copy.data.industry } : null,
+	{ label: 'What we did', value: service === 'videography' ? 'Videography' : service === 'commercial' ? 'Commercial photography' : 'Photography' }
+].filter((fact): fact is { label: string; value: string } => Boolean(fact?.value));
+
+// Story rows for the photo column: 1, 2 or 3 photos side by side, varied per case but stable between builds
+// (seeded from the slug). A portrait photo never fills a row on its own.
+type Photo = ImageAttributes & { ratio: number };
+const photos: Photo[] = gallery
+	.filter((image) => image.src)
+	.map((image) => ({ ...image, ratio: Number(image.width) / Number(image.height) || 1.5 }));
+
+let seed = [...item.slug].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7);
+const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+
+const rows: Photo[][] = [];
+let last = 0;
+for (let i = 0; i < photos.length; ) {
+	let size = [1, 2, 2, 3][Math.floor(random() * 4)];
+	if (size === last && size !== 2) size = 2;
+	if (size === 1 && photos[i].ratio < 1) size = 2;
+	const row = photos.slice(i, i + size);
+	rows.push(row);
+	last = row.length;
+	i += row.length;
+}
+
+const moreImages = await withImageSizes(
+	more.map((other) => ({
+		...(other.type === 'video' ? { src: videoPoster(other.video?.src) } : other.image),
+		alt: `${other.title}, ${other.location}`
+	})) as ImageAttributes[]
+);
+---
+
+<Layout
+	{title}
+	description={summary}
+	ogImage={`portfolio/${item.slug}`}
+	pageType={isVideo ? 'WebPage' : 'ImageGallery'}
+	breadcrumb={[{ name: 'Portfolio', path: '/portfolio' }, { name: item.title, path: caseUrl(item.slug) }]}
+	preloadImage={cover?.src}
+	preloadSrcset={cover?.srcset}
+	schema={[
+		caseSchema(Astro.site!, {
+			path: caseUrl(item.slug),
+			name: eventName ? `${item.title}: ${eventName}` : item.title,
+			description: summary,
+			image: cover?.src,
+			client: item.title,
+			location: where,
+			service: serviceLabel,
+			images: gallery.map((image) => image.src!).filter(Boolean),
+			video:
+				isVideo && mediaId
+					? {
+							name: eventName ? `${item.title}: ${eventName}` : `${item.title} event film`,
+							description: summary,
+							thumbnail: poster,
+							embedUrl: `https://fast.wistia.net/embed/iframe/${mediaId}`,
+							uploadDate: item.date
+						}
+					: undefined
+		})
+	]}
+	logoDark
+	back={{ url: '/portfolio', label: 'All work' }}
+>
+	<article class="case-page section">
+		<div class:list={["center case-page__layout", { "case-page__layout--video": isVideo }]}>
+			<!-- Right on desktop: a short overview that stays in view while the photos scroll past -->
+			<aside class="case-page__panel">
+				<a href="/portfolio" class="case-page__back hide-tablet-up">← All work</a>
+				<div class="case-page__meta">
+					<span class="case-page__tag">{serviceLabel}</span>
+					<span>{where}</span>
+					{item.date && <span>{item.date}</span>}
+				</div>
+				<h1 class="case-page__title">
+					{item.title}
+					{eventLine && <span class="case-page__event">{eventLine}</span>}
+				</h1>
+				<p class="case-page__lead">{summary}</p>
+				<div class="case-page__bottom">
+				<dl class="case-page__facts">
+					{
+						facts.map((fact) => (
+							<div class="case-page__fact">
+								<dt>{fact.label}</dt>
+								<dd>{fact.value}</dd>
+							</div>
+						))
+					}
+				</dl>
+				<div class="case-page__action">
+					<Button className="case-page__cta" data-open-form>Check availability</Button>
+				</div>
+				</div>
+			</aside>
+
+			<div class="case-page__media">
+				{
+					isVideo && mediaId ? (
+						<div class="case-page__video">
+							<link rel="preconnect" href="https://fast.wistia.com" />
+							<link rel="preconnect" href="https://embed-ssl.wistia.com" />
+							<script is:inline src="https://fast.wistia.com/player.js" async />
+							<script is:inline src={`https://fast.wistia.com/embed/${mediaId}.js`} async type="module" />
+							<wistia-player media-id={mediaId} aspect="1.7778" class="case-page__player">
+								{cover?.src && <Image data={cover} sizes="(min-width: 1024px) 66vw, 100vw" className="full-image" priority />}
+							</wistia-player>
+						</div>
+					) : (
+						<div class="case-page__row">
+							<div class="case-page__photo" style={`--ratio: ${Number(cover?.width) / Number(cover?.height) || 1.5}`}>
+								<Image data={cover} sizes="(min-width: 1024px) 66vw, 100vw" className="full-image" priority />
+							</div>
+						</div>
+					)
+				}
+				{
+					rows.map((row) => (
+						<div class="case-page__row">
+							{row.map((photo) => (
+								<div class="case-page__photo" style={`--ratio: ${photo.ratio}`}>
+									<Image
+										data={photo}
+										sizes={`(min-width: 1024px) ${Math.round(66 / row.length)}vw, ${Math.round(100 / row.length)}vw`}
+										className="full-image"
+									/>
+								</div>
+							))}
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</article>
+
+	{
+		Content && (
+			<section class="case-story section">
+				<div class="center case-story__inner">
+					<h2 class="case-story__heading">About the project</h2>
+					<div class="case-story__body">
+						<Content />
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="case-more section">
+		<div class="center">
+			<div class="case-more__top">
+				<h2 class="case-more__heading">More projects</h2>
+				<a href="/portfolio" class="case-more__all">All work →</a>
+			</div>
+			<ul class="case-more__list">
+				{
+					more.map((other, i) => (
+						<li>
+							<a href={caseUrl(other.slug)} class="case-more__card">
+								<div class="case-more__image">
+									<Image data={moreImages[i]} sizes="(min-width: 1024px) 33vw, 100vw" className="full-image" />
+								</div>
+								<h3 class="case-more__title">{other.title}</h3>
+								<span class="case-more__details">
+									{[other.location, other.date].filter(Boolean).join(' · ')}
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	// Keep the overview panel as wide as the header navigation (see .case-page__layout)
+	const nav = document.querySelector<HTMLElement>('.header-nav');
+	const layout = document.querySelector<HTMLElement>('.case-page__layout');
+	if (nav && layout) {
+		const sync = () => {
+			const width = nav.getBoundingClientRect().width;
+			if (width > 0) layout.style.setProperty('--header-nav-width', `${width}px`);
+		};
+		sync();
+		new ResizeObserver(sync).observe(nav);
+	}
+</script>
+
+<style lang="scss">
+	.case-page {
+		padding-top: 11rem;
+
+		@include media(laptop-up) {
+			padding-top: var(--page-top);
+		}
+
+		&__layout {
+			display: grid;
+			gap: 3rem;
+			grid-template-columns: minmax(0, 1fr);
+
+			@include media(laptop-up) {
+				align-items: start;
+				gap: 3rem;
+				grid-template-columns: minmax(0, 2fr) minmax(32rem, 1fr);
+			}
+
+			// Desktop: the panel is exactly as wide as the header navigation above it, so both left edges line up
+			// (--header-nav-width is measured by the script at the bottom; 68.2rem is the same width as a fallback)
+			@include media(desktop-up) {
+				grid-template-columns: minmax(0, 1fr) var(--header-nav-width, 68.2rem);
+			}
+		}
+
+		// Overview column: pinned under the header on desktop. Kept short so it never needs its own scroll:
+		// the wheel always scrolls the page, and the photos move under it
+		&__panel {
+			display: flex;
+			flex-direction: column;
+			gap: 2rem;
+
+			@include media(laptop-up) {
+				grid-column: 2;
+				grid-row: 1;
+				position: sticky;
+				top: 8rem;
+			}
+
+			// On load the panel fills the screen from the page top down, so the button is fully visible with a small
+			// margin under it; on scroll it moves up to its sticky spot under the header and stays there. A minimum,
+			// not a fixed height, so on short screens the content is never squeezed or cut
+			@include media(laptop-up) {
+				min-height: calc(100vh - var(--page-top) - 3rem);
+				min-height: calc(100dvh - var(--page-top) - 3rem);
+			}
+		}
+
+		&__bottom {
+			display: flex;
+			flex-direction: column;
+			gap: 2rem;
+			margin-top: auto;
+		}
+
+		&__media {
+			display: grid;
+			gap: 0.5rem;
+
+			@include media(laptop-up) {
+				grid-column: 1;
+				grid-row: 1;
+			}
+		}
+
+		&__back {
+			color: var(--grey);
+			align-self: flex-start;
+
+			@media (hover: hover) {
+				&:hover {
+					color: var(--black);
+				}
+			}
+		}
+
+		&__meta {
+			align-items: center;
+			color: var(--grey);
+			display: flex;
+			flex-wrap: wrap;
+			font-size: var(--fs-xs);
+			gap: 1rem 1.6rem;
+		}
+
+		&__tag {
+			background-color: var(--grey-light);
+			border-radius: 10rem;
+			color: var(--black);
+			padding: 0.5rem 1rem;
+		}
+
+		&__title {
+			font-size: var(--fs-xl);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			line-height: 1.05;
+
+			@include media(laptop-up) {
+				font-size: var(--fs-2xl);
+			}
+		}
+
+		&__event {
+			color: var(--grey);
+			display: block;
+			font-size: var(--fs-m);
+			font-weight: 500;
+			letter-spacing: 0;
+			line-height: 1.25;
+			margin-top: 1rem;
+		}
+
+		&__lead {
+			font-size: var(--fs-m);
+			line-height: 1.3;
+		}
+
+		&__facts {
+			border-top: 1px solid var(--grey-light);
+			display: grid;
+			gap: 1.2rem 2rem;
+			grid-template-columns: repeat(2, 1fr);
+			padding-top: 2rem;
+
+			dt {
+				color: var(--grey);
+				font-size: var(--fs-xs);
+				margin-bottom: 0.3rem;
+			}
+		}
+
+		&__action {
+			padding-top: 0.4rem;
+		}
+
+		// The shared Button, stretched to the panel width
+		:global(.case-page__cta) {
+			width: 100%;
+		}
+
+		&__video {
+			aspect-ratio: 16 / 9;
+			background-color: var(--black);
+			border-radius: 0.5rem;
+			overflow: hidden;
+			width: 100%;
+		}
+
+		// Video cases: the left column is a black stage as tall as the panel, with the film centred in it
+		&__layout--video {
+			@include media(laptop-up) {
+				align-items: stretch;
+			}
+
+			.case-page__panel {
+				@include media(laptop-up) {
+					align-self: start;
+				}
+			}
+
+			.case-page__media {
+				align-content: center;
+				background-color: var(--black);
+				border-radius: 0.5rem;
+				padding: 1.5rem;
+
+				@include media(laptop-up) {
+					padding: 3rem;
+				}
+			}
+		}
+
+		// Fixed 16:9 box before and after the Wistia player upgrades, so nothing shifts
+		&__player {
+			aspect-ratio: 16 / 9;
+			display: block;
+			height: 100%;
+			overflow: hidden;
+			width: 100%;
+		}
+
+		// Justified row: each photo grows by its aspect ratio, so all photos in a row share one height
+		&__row {
+			display: flex;
+			gap: 0.5rem;
+		}
+
+		&__photo {
+			aspect-ratio: var(--ratio);
+			border-radius: 0.5rem;
+			flex: var(--ratio) 1 0;
+			min-width: 0;
+			overflow: hidden;
+		}
+	}
+
+	.case-story {
+		&__inner {
+			border-top: 1px solid var(--grey-light);
+			display: grid;
+			gap: 2rem;
+			padding-top: 3rem;
+
+			@include media(laptop-up) {
+				column-gap: 3rem;
+				grid-template-columns: 2fr 3fr 4fr 4fr;
+				padding-top: 4rem;
+			}
+		}
+
+		&__heading {
+			color: var(--grey);
+			font-size: var(--fs-xs);
+
+			@include media(laptop-up) {
+				grid-column: 1 / 3;
+			}
+		}
+
+		&__body {
+			line-height: 1.5;
+			max-width: 76rem;
+
+			@include media(laptop-up) {
+				font-size: var(--fs-m);
+				grid-column: 3 / 5;
+				line-height: 1.45;
+			}
+
+			:global(p + p),
+			:global(ul),
+			:global(ol) {
+				margin-top: 1.4rem;
+			}
+
+			:global(h2) {
+				font-size: var(--fs-l);
+				font-weight: 500;
+				letter-spacing: -0.02em;
+				line-height: 1.2;
+				margin: 3.2rem 0 1rem;
+
+				@include media(laptop-up) {
+					font-size: var(--fs-xl);
+					margin-top: 4.8rem;
+				}
+			}
+
+			:global(a) {
+				text-decoration: underline;
+				text-underline-offset: 0.15em;
+			}
+		}
+	}
+
+	.case-more {
+		&__top {
+			align-items: baseline;
+			border-top: 1px solid var(--grey-light);
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 2.4rem;
+			padding-top: 3rem;
+
+			@include media(laptop-up) {
+				margin-bottom: 3.2rem;
+				padding-top: 4rem;
+			}
+		}
+
+		&__heading {
+			font-size: var(--fs-xl);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+
+			@include media(tablet-up) {
+				font-size: 5rem;
+			}
+
+			@include media(laptop-up) {
+				font-size: var(--fs-4xl);
+			}
+		}
+
+		&__all {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+
+		&__list {
+			display: grid;
+			gap: 3rem 1.5rem;
+			list-style: none;
+			padding: 0;
+
+			@include media(tablet-up) {
+				grid-template-columns: repeat(3, 1fr);
+			}
+		}
+
+		&__card {
+			display: grid;
+			gap: 1rem;
+		}
+
+		&__image {
+			aspect-ratio: 1.72;
+			border-radius: 0.5rem;
+			margin-bottom: 0.4rem;
+			overflow: hidden;
+
+			:global(img) {
+				transition: transform 0.6s ease;
+			}
+		}
+
+		&__title {
+			font-size: var(--fs-l);
+			font-weight: 500;
+			letter-spacing: -0.01em;
+			line-height: 1.1;
+		}
+
+		&__details {
+			color: var(--grey);
+			font-size: var(--fs-xs);
+		}
+
+		@media (hover: hover) {
+			&__card:hover &__image :global(img) {
+				transform: scale(1.04);
+			}
+
+			&__card:hover &__title {
+				text-decoration: underline;
+				text-underline-offset: 0.12em;
+			}
+		}
+	}
+</style>

@@ -28,6 +28,8 @@ declare global {
 		url?: string;
 		type?: 'submenu' | 'popup';
 		submenu?: { label: string; url: string }[];
+		/** Shown as a separate black button next to the desktop menu bar (e.g. contact) */
+		cta?: boolean;
 	}
 
 	interface ContactDataProps {
@@ -56,6 +58,8 @@ declare global {
 		index?: number;
 		priority?: boolean;
 		type: 'image' | 'video';
+		/** Case page at /portfolio/<slug>; when set, the card links there */
+		slug?: string;
 		video?: VideoAttributes;
 		videoUrl?: string;
 		play?: boolean;
@@ -75,6 +79,8 @@ declare global {
 	interface TestimonialsProps {
 		quote?: string;
 		author?: string;
+		/** Where the words come from, e.g. a Google review or a letter */
+		source?: { label: string; url: string };
 	}
 
 	interface GridContentItem {

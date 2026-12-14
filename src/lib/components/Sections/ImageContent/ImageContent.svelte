@@ -86,6 +86,7 @@
         height: auto;
         object-fit: contain;
         display: block;
+        border-radius: .5rem;
       }
     }
 
@@ -98,7 +99,7 @@
     &__item-title {
       margin-bottom: 1rem;
       font-size: 2.4rem;
-			font-weight: 600;
+			font-weight: 500;
     }
 
     &__item-title a {

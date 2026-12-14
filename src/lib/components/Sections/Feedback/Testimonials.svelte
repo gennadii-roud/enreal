@@ -33,7 +33,17 @@
 						<div class="testimonials__quote">{item.quote}</div>
 					{/if}
 					{#if item.author}
-						<div class="testimonials__author">- {item.author}</div>
+						<div class="testimonials__author">
+							- {item.author}
+							{#if item.source}
+								<a
+									href={item.source.url}
+									class="testimonials__source"
+									target={item.source.url.startsWith('http') ? '_blank' : undefined}
+									rel={item.source.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+								>{item.source.label}</a>
+							{/if}
+						</div>
 					{/if}
 				</div>
 				{/snippet}
@@ -108,6 +118,20 @@
       @include media(tablet-up) {
         font-size: 2.4rem;
         margin-bottom: 2rem;
+      }
+    }
+
+    &__source {
+      display: block;
+      font-size: var(--fs-xs);
+      margin-top: .6rem;
+      opacity: .6;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+      transition: opacity .2s;
+
+      &:hover {
+        opacity: 1;
       }
     }
 

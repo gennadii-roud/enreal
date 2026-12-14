@@ -22,7 +22,8 @@
 					<Title tag="h1">{title}</Title>
 				{/if}
 				{#if text}
-					<p class="thank-you__text">{text}</p>
+					<!-- Static copy written in the page source (it may contain links), never user input -->
+					<p class="thank-you__text">{@html text}</p>
 				{/if}
 				{#if link}
 					<Button url={link.url} color="white">{link.label}</Button>
@@ -33,6 +34,11 @@
 </div>
 
 <style lang="scss">
+  .thank-you__text :global(a) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
   .thank-you {
     background-color: var(--black);
     color: var(--white);

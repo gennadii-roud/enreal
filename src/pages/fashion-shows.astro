@@ -43,55 +43,82 @@ const faqItems = [
 	serviceName="Fashion show photography & videography"
 	serviceType="Fashion show photography and videography"
 	hero={{
-		title: 'Fashion show photography & videography across Europe',
-		text: '<p>Professional photo and video coverage of fashion shows, backstage moments, presentations, and fashion week events across Europe.</p>',
+		title: 'Fashion show photography and videography in Europe',
+		intro:
+			'We photograph and film runway shows, hair and beauty shows, backstage and the evening around them, across Europe. Recent stage work includes Redken Symposium in Berlin and World of Dance Prague. Travel is included in every package.',
 		image: { src: '/images/service-hero-image-fashion-shows.webp', alt: 'Model on the runway at a fashion show photographed by EnReal' }
 	}}
-	cta="Focused on capturing style, movement, and atmosphere as they happen, <i>with precise and consistent visual coverage.</i>"
-	sections={[
-		{
-			title: 'Fashion show photography',
-			image: { src: '/images/service-fashion-shows-image-01.webp', alt: 'Runway look photographed at a fashion show' },
-			text: `
-				<p>We understand the fast pace and high standards of fashion shows. That’s why we focus on photography that delivers speed, precision, and editorial consistency.</p>
-				<ul>
-					<li>30 express photos within 12 hours for media, press, and social platforms</li>
-					<li>Discreet, professional photographers experienced in runway and backstage environments</li>
-					<li>Consistent, editorial-quality imagery aligned with your brand and collection</li>
-					<li>Flexible coverage from backstage preparations to runway highlights and afterparties</li>
-				</ul>
-				<p>Photography that supports both immediate publication and long-term brand use.</p>
-			`
-		},
-		{
-			title: 'Fashion show videography',
-			image: { src: '/images/service-fashion-shows-image-02.webp', alt: 'Backstage preparation filmed before a fashion show' },
-			text: `
-				<p>Fashion shows require more than coverage. They require structured video documentation with a clear visual identity.</p>
-				<p>We capture runway presentations, backstage preparation, front-row reactions, and the full atmosphere of your show. From motion on the runway to detail-driven backstage energy, our videography provides a complete visual record of your collection for media, campaigns, and brand communication.</p>
-				<p>Whether your show takes place in Paris, Milan, Berlin, or an emerging fashion destination, we’ve got you covered. We work across all EU countries. No additional travel costs. No hidden fees. No logistical complexity.</p>
-				<p>Consistent, high-quality video coverage wherever your show happens.</p>
-			`
-		},
-		{
-			title: 'How we cover<br> a show',
-			image: { src: '/images/image-content-04.webp', alt: 'Fashion show runway photographed by EnReal' },
-			text: `
-				<p>Shows move fast, so we plan positions with you before the doors open: a fixed spot at the end of the runway for full-length looks, and - with a second photographer - another angle for movement and detail.</p>
-				<p>We arrive early for backstage: hair, make-up, fittings and the last checks before the first look. After the show we stay for the guests, the designer’s walk and the afterparty, so the gallery tells the whole story of the collection, not only the runway.</p>
-				<p>Video follows the same plan, with a vertical reel on the same day for social media and an aftermovie that shows the collection, the guests and the room.</p>
-			`
-		},
-		{
-			title: 'Our background<br> in fashion',
-			image: { src: '/images/team-image-02.webp', alt: 'Dina Deykun, EnReal co-founder and photographer' },
-			text: `
-				<p>Dina Deykun, one of our founders, worked as lead photographer for fashion brands before EnReal, and Anton Filonenko has covered fashion shows and international productions across Europe.</p>
-				<p>That background is why we treat a show as editorial work: light, movement and styling come first, and every look is photographed so it can be used by the brand, the press and the people who made it.</p>
-				<p>We are based in Prague and travel to shows anywhere in Europe, with travel costs included. <a href="/about">Meet the team</a> or <a href="/prices">compare packages</a>.</p>
-			`
-		}
-	]}
+	coverage={{
+		heading: 'What we cover at fashion shows',
+		items: [
+			{
+				title: 'Runway and stage',
+				image: { src: '/images/service-fashion-shows-image-01.webp', alt: 'Redken Symposium in Berlin: a full arena in front of the stage' },
+				text: 'Full-length looks from a fixed spot at the end of the runway and, with a second photographer, another angle for movement and detail. At Redken Symposium On Tour in Berlin we photographed two days of hair shows and stage education.',
+				case: 'redken'
+			},
+			{
+				title: 'Backstage',
+				image: { src: '/images/service-fashion-shows-image-02.webp', alt: 'Backstage preparation before a fashion show' },
+				text: 'We arrive early for hair, make-up, fittings and the last checks before the first look, so the gallery tells the story of the collection, not only the runway.'
+			},
+			{
+				title: 'Beauty and hair brands',
+				image: { src: '/images/cases/stellas-for-beauty/stellas-for-beauty-19.webp', alt: 'The Stella’s stand at FOR BEAUTY, PVA EXPO PRAHA' },
+				text: 'Products, demos and the people who use them. We photographed the Stella’s nail materials stand at FOR BEAUTY, PVA EXPO PRAHA, in April and October 2026, and the Beauty Me Cosmo salon opening in Prague.',
+				case: 'stellas-for-beauty'
+			},
+			{
+				title: 'Dance and performance',
+				image: { src: '/images/cases/world-of-dance-prague/world-of-dance-prague-05.webp', alt: 'Performance at World of Dance Prague 2026' },
+				text: 'Movement, stage light and the crowd. At World of Dance Prague in June 2026 we covered the team showcases, solos, the All Styles 1vs1 battles and the prize giving.',
+				case: 'world-of-dance-prague'
+			},
+			{
+				title: 'Guests, front row and afterparty',
+				image: { src: '/images/image-content-04.webp', alt: 'Model on the runway at a fashion show photographed by EnReal' },
+				text: 'After the show we stay for the guests, the designer’s walk and the afterparty. Video follows the same plan, with a vertical reel on the same day and an aftermovie that shows the collection, the guests and the room.'
+			}
+		]
+	}}
+	gallery={{ heading: 'Our fashion, beauty and stage work', cases: ['world-of-dance-prague', 'the-synthony-prague', 'caligula-ivan-franko-theatre'] }}
+	feedbackCase="stellas-for-beauty"
+	steps={{
+		heading: 'How we cover a fashion show',
+		items: [
+			{
+				icon: 'list',
+				title: 'Positions planned',
+				text: 'Shows move fast, so we plan positions with you before the doors open: the end of the runway for full-length looks, and a second angle for movement and detail.'
+			},
+			{
+				icon: 'camera',
+				title: 'Editorial eye',
+				text: 'Dina Deykun, one of our founders, worked as lead photographer for fashion brands before EnReal. Light, movement and styling come first, and every look is photographed so the brand and the press can use it.'
+			},
+			{
+				icon: 'clock',
+				title: 'Press-ready fast',
+				text: 'With the express add-on, 30 edited photos reach the press and your social team within 12 hours. With video, a vertical reel on the same day.'
+			},
+			{
+				icon: 'pin',
+				title: 'Travel included',
+				text: 'Travel costs are included in every package, so a show in Milan or Berlin costs the same as one in Prague.'
+			}
+		]
+	}}
+	highlight={{
+		case: 'redken',
+		title: 'Redken Symposium in Berlin',
+		image: { src: '/images/cases/redken/redken-26.webp', alt: 'Redken Symposium On Tour 2024 in Berlin' },
+		text: 'Redken brought Symposium On Tour to Berlin in 2024: two days of hair shows and stage education, the Redken Lab and an evening party. We photographed the stage, the work up close and the audience, and stayed for the party.'
+	}}
 	packagesCta="We follow the flow of fashion events. <i>Movement, details, and atmosphere without interruption - captured as it happens.</i>"
-	{faqItems}
+	more={{
+		heading: 'More fashion, beauty and stage work',
+		cases: ['redken', 'stellas-for-beauty', 'beauty-me-cosmo', 'world-of-dance-prague']
+	}}
+	faq={{ title: 'FAQ: fashion show photography', items: faqItems }}
+	ctaText="Planning a show? Send us the date, the venue and the running order, and we'll check our availability and send a quote with travel already included."
 />
